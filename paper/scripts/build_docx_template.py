@@ -17,6 +17,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+from docx.text.paragraph import Paragraph
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -31,8 +32,21 @@ MAIL = "【通讯邮箱】"
 MAJOR = "【专业】"
 ADVISOR = "【指导教师】"
 DEG_TITLE = "【职称】"
-REPO_PH = "【GitHub 仓库链接】"
-SRC_PH = "【源代码清单】"
+REPO_URL = "https://github.com/Lmn2791113/AI_project"
+SRC_LIST = (
+    "项目源代码：" + REPO_URL + "（公开仓库）。目录清单："
+    "`configs/`（`node5_smoke.json`、`node7_systems.json`、`node8_full.json`、`node9_test.json`）；"
+    "`src/data/`（`download_mintaka.py`、`filter_mintaka.py`、`make_smoke_and_spotcheck.py`）；"
+    "`src/snapshot/`（`qlever_client.py`、`fetch_subgraph.py`、`subgraph_query.py`、`verify_snapshot.py`）；"
+    "`src/pipeline/`（`astar.py`、`full.py`、`subgraph.py`、`ranking.py`、`evaluate.py`、"
+    "`official_metrics.py`、`run_node8.py`、`run_node9.py`）；"
+    "`src/api/app.py`；`frontend/streamlit_app.py`；"
+    "`scripts/`（`run_node2_pipeline.sh`、`run_node3_snapshot.sh`、`run_node5_smoke.sh`、"
+    "`run_node7_dev.sh`、`run_node8_api.sh`、`run_node9_test.sh`、`run_streamlit.sh`）；"
+    "`tests/`（`node2_verify.py`、`node5_pipeline_test.py`、`node7_test.py`、`node8_api_test.py`、"
+    "`node8_default_b3_verify.py`、`node9_test.py`）；"
+    "`assets/fonts/`（`NotoSansDevanagari-Regular.ttf`）。"
+)
 
 SONG = "SimSun"   # 宋体（英文名，Word 中显示为宋体；PDF 替换为衬线中文字体）
 HEI = "SimHei"    # 黑体
@@ -179,6 +193,10 @@ def header_row_rule(row):
 doc = Document(TPL)
 body = doc.element.body
 
+# 清除模板文档属性中的作者信息（dc:creator / cp:lastModifiedBy 原为模板作者 Jenny）
+doc.core_properties.author = ""
+doc.core_properties.last_modified_by = ""
+
 # 1) 封面文字替换（保留模板段落与字体：宋体 15pt 字段、黑体 22pt 副标题）
 cover_map = {
     "基于语义感知的多标签图像融合方法": TITLE,
@@ -227,7 +245,14 @@ for p in doc.paragraphs:
     elif t.startswith("Github网址"):
         for r in p.runs[1:]:
             r._element.getparent().remove(r._element)
-        p.runs[0].text = "Github网址：   " + REPO_PH
+        p.runs[0].text = "Github网址："
+        # 完整 URL 超出字段行宽：另起一段承载 URL，沿用同一段落属性以对齐字段标签
+        url_el = copy.deepcopy(p._element)
+        p._element.addnext(url_el)
+        url_p = Paragraph(url_el, p._parent)
+        for r in url_p.runs[1:]:
+            r._element.getparent().remove(r._element)
+        url_p.runs[0].text = REPO_URL
     elif t.startswith("拟投期刊"):
         for r in p.runs[1:]:
             r._element.getparent().remove(r._element)
@@ -244,7 +269,7 @@ idx_college = next((i for i, p in enumerate(cover_ps) if p.text.strip().startswi
 if idx_college:
     removed_blank = 0
     for p in reversed(cover_ps[:idx_college]):
-        if removed_blank >= 2:
+        if removed_blank >= 3:  # 3 段：Github 字段换行后多占一行，需再压缩一段空行
             break
         if not p.text.strip():
             p._element.getparent().remove(p._element)
@@ -339,7 +364,7 @@ while i < len(lines):
             rp = doc.add_paragraph()
             rp.alignment = WD_ALIGN_PARAGRAPH.LEFT
             set_spacing(rp, 6, 0, 1.15, left=24, hanging=24)
-            add_runs(rp, "项目源代码：" + SRC_PH, east=SONG, size=10.5)
+            add_runs(rp, SRC_LIST, east=SONG, size=10.5)
             skip_refs = True
             i += 1
             continue
