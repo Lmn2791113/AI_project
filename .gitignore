@@ -13,6 +13,8 @@ venv/
 # 大体积原始数据与快照（不入库；manifest 保留）
 data/raw/
 data/snapshot/*.jsonl
+# 精确例外：dev 快照随仓库发布（干净克隆即可离线跑 API/冒烟/单测）；train/test/labels 仍不入库
+!data/snapshot/dev.jsonl
 cache/
 
 # 逐条预测 / trace / 延迟日志（可由脚本复现；汇总 json 保留）
