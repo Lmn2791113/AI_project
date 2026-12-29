@@ -10,11 +10,18 @@ venv/
 .env.*
 *.key
 
-# 大体积原始数据与快照（不入库；manifest 保留）
-data/raw/
+# 大体积原始数据与快照（train 不入库，仅用于重建；manifest 保留）
 data/snapshot/*.jsonl
-# 精确例外：dev 快照随仓库发布（干净克隆即可离线跑 API/冒烟/单测）；train/test/labels 仍不入库
+# 精确例外：dev/test/labels 快照随仓库发布（干净克隆即可离线跑 API/前端/冒烟/单测）
 !data/snapshot/dev.jsonl
+!data/snapshot/test.jsonl
+!data/snapshot/labels.jsonl
+# 原始数据默认不入库，仅发布冒烟与官方 kg 对账所需的两份（evaluate.py、mintaka_dev.json）
+data/raw/*
+!data/raw/mintaka/
+data/raw/mintaka/*
+!data/raw/mintaka/evaluate.py
+!data/raw/mintaka/mintaka_dev.json
 cache/
 
 # 逐条预测 / trace / 延迟日志（可由脚本复现；汇总 json 保留）

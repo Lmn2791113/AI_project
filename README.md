@@ -30,9 +30,9 @@ P1 低于 B3 的负面结果如实报告，不做包装。
 ```
 configs/                    # 冻结配置：node5 冒烟、node7 系统、node8 服务/校准、node9 评价
 data/processed/             # 五条件筛选后的 train/dev/test JSONL（772/98/220，已入库；脚本可重建）
-data/snapshot/              # 离线 1—2 跳快照 + manifest（dev.jsonl 已入库；train/test/labels.jsonl 不入库）
+data/snapshot/              # 离线 1—2 跳快照 + manifest（dev/test/labels 已入库；train.jsonl 不入库）
 data/smoke/dev_smoke20.jsonl# 20 条冒烟样例（入库小样例）
-data/raw/                   # Mintaka 原始数据与官方 evaluate.py（不入库，下载脚本自动获取）
+data/raw/                   # Mintaka 原始数据（仅 evaluate.py 与 mintaka_dev.json 入库，其余下载脚本自动获取）
 frontend/streamlit_app.py   # Streamlit 前端（真实 HTTP 调后台）
 src/api/app.py              # FastAPI 后台（/api/health、/api/ask、/api/config）
 src/pipeline/               # 装载、子图、A*、排序、校准、各节点运行入口
@@ -43,19 +43,22 @@ tests/                      # 单测、API 契约、前端冒烟、独立验收�
 results/                    # 指标、模型、predictions、run_meta、人评数据
 docs/                       # 计划书、决策（DEC-02）、验收门槛、系统说明、人工评价
 assets/  reports/           # 字体资产与生成清单
-paper/  course_materials/   # 论文与课程材料（外部交付，不随本仓库提交）
+paper/                      # 论文成品（docx/pdf）与生成脚本（已入库）
+course_materials/           # 课程材料（外部交付，不入库；见 §7）
 ```
 
 ## 3. 环境与安装
 
 - Python 3.13（开发环境 3.13.5）；全部依赖见 `requirements.txt`（API/前端/测试同表）。
 - **随仓库发布，克隆即有**：`data/processed/mintaka_{train,dev,test}_hi_multihop_entity.jsonl` 与
-  `data/processed/ids/`、`data/snapshot/dev.jsonl`、`data/snapshot/manifest.json`、`data/smoke/dev_smoke20.jsonl`。
-- **不随仓库发布，需本地重建**（命令见 §7）：`data/snapshot/{train,test}.jsonl`、`data/snapshot/labels.jsonl`、
-  `data/raw/mintaka/*`。其中 `data/raw` 由下载脚本自动获取，sha256 与 `reports/download_manifest.json` 记录一致。
-- 因此**仅 dev 快照的干净克隆**可直接跑节点 5/7/8/9 的模型侧单测，但冒烟脚本与 API 还需要
-  `labels.jsonl`（金标索引）与 `test.jsonl`（服务按 `snapshot_splits=["dev","test"]` 加载），
-  缺失时表现为 503 或 API 契约测试失败——这是数据前置条件，不是代码缺陷，详见 §8。
+  `data/processed/ids/`、`data/snapshot/{dev,test}.jsonl`、`data/snapshot/labels.jsonl`、
+  `data/snapshot/manifest.json`、`data/smoke/dev_smoke20.jsonl`，以及冒烟官方对账所需的
+  `data/raw/mintaka/{evaluate.py,mintaka_dev.json}`。
+- **不随仓库发布**：`data/snapshot/train.jsonl`（仅用于重建/训练，见 §7）与 `data/raw/mintaka/` 的其余文件
+  （`mintaka_train.json`、`mintaka_test.json`、`SHA256SUMS`；由下载脚本自动获取，sha256 与
+  `reports/download_manifest.json` 记录一致）。
+- 因此**干净克隆默认可跑**：API、前端、20 条冒烟（含官方 kg 对账）、86 项单测（服务按
+  `snapshot_splits=["dev","test"]` 加载 dev+test 快照，冒烟与 API 共用 `labels.jsonl` 金标索引）。
 
 ```bash
 python3 -m venv .venv
@@ -149,7 +152,8 @@ curl -X POST http://127.0.0.1:8000/api/ask -H 'Content-Type: application/json' \
 bash scripts/run_node2_pipeline.sh     # data/raw/mintaka → data/processed/*.jsonl 与 results/table1_stats.*
 ```
 
-`data/raw/mintaka/*`（`mintaka_{train,dev,test}.json` 与官方 `evaluate.py`）不入库，但**可由上述脚本自动获取**：
+`data/raw/mintaka/` 中只有 `evaluate.py` 与 `mintaka_dev.json` 随仓库发布（20 条冒烟的官方 kg 对账需要）；
+其余文件（`mintaka_train.json`、`mintaka_test.json`、`SHA256SUMS`）不入库，**可由上述脚本自动获取**：
 脚本先调用 `src/data/download_mintaka.py` 从 `amazon-science/mintaka`（`resolved_commit` 逐文件记录）下载，
 并把每个文件的 sha256 写入 `reports/download_manifest.json` 与 `data/raw/mintaka/SHA256SUMS`；
 本地实测 4 个文件的 sha256 与 `reports/download_manifest.json` 记录**完全一致**，可 `sha256sum -c` 复核。
@@ -161,9 +165,10 @@ bash scripts/run_node3_snapshot.sh     # 在线抓取 1—2 跳（QPS≤1），�
 bash scripts/run_node3_snapshot.sh --offline   # 离线：仅用 cache 重组装并自检，不发请求
 ```
 
-- **只有 `dev.jsonl` 随仓库发布**；完整评价（test 220 指标、`labels.jsonl` 金标索引、train 校准）
-  所需的 `train/test/labels.jsonl` 不入库，请用同一脚本**联网重建**：`bash scripts/run_node3_snapshot.sh`
-  （离线缓存不足时 `--offline` 不能替代；重建后与 `manifest.json` 中的索引 ID/条数对齐）。
+- `dev/test/labels.jsonl` 随仓库发布（干净克隆即可跑 API/前端/冒烟/单测）；**只有 `train.jsonl` 不入库**，
+  它仅用于训练与完整重建。完整重建（含 train）用同一脚本联网执行：
+  `bash scripts/run_node3_snapshot.sh`（离线缓存不足时 `--offline` 不能替代；重建后与 `manifest.json`
+  中的索引 ID/条数对齐）。
 
 - 快照元信息（索引 ID、三元组数、抓取窗口、截断统计）见 `data/snapshot/manifest.json`：
   `index_id=wikidata-dump-2026-11-23-git024e571`，抓取窗口 2026-12-27，1,090 条样本，cap 4,000/1,200。
@@ -173,13 +178,8 @@ bash scripts/run_node3_snapshot.sh --offline   # 离线：仅用 cache 重组装
 
 ## 8. 如何跑冒烟与单测
 
-**前置条件（先读）**：仓库只发布 `data/snapshot/dev.jsonl`，`labels.jsonl` 与 `test.jsonl` 需按 §7 联网重建。
-在**仅 dev 快照的干净克隆**（已 `pip install -r requirements.txt`）实测：
-
-- `② 全量单测`：**69 / 86 通过，17 项失败**，失败全部集中在 `tests/node8_api_test.py`（19 项中 17 项）：
-  `labels.jsonl`（金标索引，冒烟与 API 共用）与 `test.jsonl`（服务按 `snapshot_splits=["dev","test"]` 加载）
-  缺失，API 返回 503 `snapshot_not_loaded`；**补齐 `dev+test+labels` 后同一命令 86 项全绿**（实测）。
-- `① 20 条冒烟`：同样需要 `labels.jsonl`，缺失时在 `loader.load_labels_for` 处 `FileNotFoundError`。
+**干净克隆默认可跑**：`dev/test/labels.jsonl` 与 `data/processed/*.jsonl` 均随仓库发布，
+装好依赖后 ①20 条冒烟、②86 项单测、③API 契约 19 项与前端真实 HTTP 4 项全部通过（实测，见下）。
 
 ```bash
 # ① 20 条冒烟（OFFLINE=1）：官方 kg 指标 + 失败分布 + 确定性检查
@@ -192,10 +192,10 @@ OFFLINE=1 .venv/bin/python -m unittest discover -s tests -p "*_test.py"
 ③ 别名单跑：API 契约 19 项 / 前端真实 HTTP 4 项 / 默认 B3 与节点 9 一致性抽查 20 条
 
 ```bash
-OFFLINE=1 .venv/bin/python -m unittest tests.node8_api_test -v        # 需 test.jsonl + labels.jsonl
-OFFLINE=1 .venv/bin/python -m unittest tests.node8_frontend_smoke -v  # 需 test.jsonl + labels.jsonl
+OFFLINE=1 .venv/bin/python -m unittest tests.node8_api_test -v
+OFFLINE=1 .venv/bin/python -m unittest tests.node8_frontend_smoke -v
 # 不可直接运行：额外依赖 results/predictions_b3_test.jsonl（节点 9 产物，默认不在仓库），
-# 需先 bash scripts/run_node9_test.sh 再执行；此外同样需要 test.jsonl + labels.jsonl。
+# 需先 bash scripts/run_node9_test.sh 再执行。
 OFFLINE=1 .venv/bin/python tests/node8_default_b3_verify.py
 ```
 
@@ -212,7 +212,7 @@ bash scripts/run_node9_test.sh  # test 220 一次性评价（禁止二次评价�
 
 ## 9. 结果与论文对应关系
 
-论文（`paper/`，外部交付，不随本仓库提交）中的每个数字都可在下列产物中核对：
+论文（`paper/`，已入库：docx/pdf 成品与生成脚本）中的每个数字都可在下列产物中核对：
 
 | 论文位置 | 内容 | 仓库产物 |
 |---|---|---|
