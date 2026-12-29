@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-12-27T13:17:41.607+08:00",
+  "name_index": "Complete Wikidata, TTL from https://dumps.wikimedia.org/wikidatawiki/entities (latest-all.ttl.bz2 from 23.11.2026 munged, latest-lexemes.ttl.bz2 from 27.11.2026), updated LIVE",
+  "git_hash": "024e571",
+  "num_triples": 18002750367,
+  "server_version": "v0.7.0-159-g024e57107e",
+  "pinned_note": "抓取窗口内的一次 stats 读数（2026-12-27T13:17:41+08:00，与 manifest v1.1.0 版本记录一致）；该索引标注 updated LIVE，三元组数会随后续更新增长，故锁定为索引观测基准"
+}

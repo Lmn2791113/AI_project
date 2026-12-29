@@ -1,0 +1,317 @@
+{
+  "run_id": "n7-20261227-b1b2b3p1-083c7faae359",
+  "node": 7,
+  "status": "success",
+  "started_at": "2026-12-27T17:30:04.142+08:00",
+  "finished_at": "2026-12-27T17:30:24.824+08:00",
+  "duration_ms": 20682,
+  "offline": true,
+  "git_commit": null,
+  "git": {
+    "is_git_repo": false,
+    "git_commit": null,
+    "worktree_dirty": null,
+    "git_state": "unversioned",
+    "note": "工作根不是 git 工作树；按 plan_spec S8-11 以 code_fingerprint_sha256 + config_sha256 替代，git init 与 v0.1 tag 归节点 8",
+    "code_fingerprint_sha256": "aaeba85ad3293c46d3c416c4f00af6100515bea25e3b564bd8168a6e12a32ebf",
+    "fingerprint_files": [
+      "src/pipeline/run_node7.py",
+      "src/pipeline/loader.py",
+      "src/pipeline/subgraph.py",
+      "src/pipeline/astar.py",
+      "src/pipeline/ranking.py",
+      "src/pipeline/template_answer.py",
+      "src/pipeline/evaluate.py",
+      "src/pipeline/official_metrics.py",
+      "scripts/run_node7_dev.sh"
+    ]
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "src/pipeline/run_node7.py"
+    ],
+    "env": {
+      "OFFLINE": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONIOENCODING": "utf-8"
+    }
+  },
+  "errors": {},
+  "data_version": {
+    "manifest_version": "1.2.0",
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "data_version": {
+      "processed_files": {
+        "dev": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+        "test": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+        "train": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca"
+      },
+      "raw_files": {
+        "mintaka_train.json": "c417cdb0631ae075ff366ec814a7c09bf8542c3aeb0d2a5483e33c7a50f1dff7",
+        "mintaka_dev.json": "2970c155e656d3d869afa79137c67ba7b6c07ec17c40cdd0ffc4eacf00488148",
+        "mintaka_test.json": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+        "evaluate.py": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b"
+      }
+    },
+    "snapshot_splits": {
+      "dev": {
+        "file": "dev.jsonl",
+        "records": 98,
+        "sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5"
+      },
+      "test": {
+        "file": "test.jsonl",
+        "records": 220,
+        "sha256": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1"
+      },
+      "train": {
+        "file": "train.jsonl",
+        "records": 772,
+        "sha256": "c5e57a6c5610363203808c5e3c1f5cacfff7e513155e03c7d1fb5fa14b576162"
+      }
+    },
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "processed_sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+    "snapshot_sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054"
+  },
+  "config": {
+    "path": "configs/node7_systems.json",
+    "sha256": "30121ae0d95f12f8598767dcf3243e5b3ee0b677744a1d64a8365fbea3f8e1be",
+    "cues_source_config": "configs/node5_smoke.json",
+    "cues_source_sha256": "8839db5c772f1700def4233756f4e59fe2ddc8783d1f89751e74d22d70b4394d",
+    "body": {
+      "config_version": "1.0.0",
+      "node": 7,
+      "name": "node7_baselines_and_astar",
+      "system_id": "n7-b1b2b3p1",
+      "offline": true,
+      "seed": 20261227,
+      "paths": {
+        "processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+        "snapshot": "data/snapshot/dev.jsonl",
+        "manifest": "data/snapshot/manifest.json",
+        "labels": "data/snapshot/labels.jsonl",
+        "official_evaluate": "data/raw/mintaka/evaluate.py",
+        "official_dev": "data/raw/mintaka/mintaka_dev.json",
+        "cues_source_config": "configs/node5_smoke.json",
+        "results_dir": "results"
+      },
+      "caps": {
+        "max_edges": 4000,
+        "max_candidates": 1200,
+        "note": "B1/B2/B3/P1 共用同一 cap（沿用节点 5 的 4,000 边 / 1,200 候选，见 plan_spec S10.1）；cap 先于排序生效。B1 只建 1 跳边，B2/B3/P1 建 1—2 跳边，三者预算口径一致。"
+      },
+      "subgraph": {
+        "max_hops": 2,
+        "dedup_seeds": true,
+        "exclude_seed_from_candidates": true,
+        "require_simple_path": true,
+        "edge_order": "hop1_by_seed_order_then_p_o;hop2_by_mid_p_o",
+        "candidate_order": "path_support_desc_hop_asc_qid_asc"
+      },
+      "astar": {
+        "w_len": 1.0,
+        "w_rel": 1.0,
+        "max_hops": 2,
+        "h_mode": "remaining_hops",
+        "h_scale": 1.0,
+        "max_expansions": 6000,
+        "sim_rel": "binary_cue_predicate",
+        "h0_check": true,
+        "note": "w_len=1.0、w_rel=1.0、max_expansions=6000 为冻结常数（plan_spec S10.2），节点 7 不做权重搜索；h(n)=(max_hops-depth)·1.0，h_mode=zero 时退化为 Dijkstra。sim_rel 取谓词是否命中问题关系线索（0/1）。max_expansions 取 6000：dev 单条状态数上界约 4,000（受 4,000 边 cap 约束）并留余量，运行后核对无记录命中该上限。"
+      },
+      "cue_source": {
+        "config": "configs/node5_smoke.json",
+        "cues_path": "template_answer.answer_cues",
+        "weights_path": "template_answer.weights",
+        "note": "关系线索词典与评分权重直接复用节点 5 v1 的冻结值（同一份配置），节点 7 不新增、不调参；B3 排序用线索分，P1 用线索命中算 sim_rel。"
+      },
+      "systems": {
+        "B1": {
+          "label": "一跳邻域 + 排序",
+          "subgraph": "hop1",
+          "max_hops": 1,
+          "ranking": [
+            "support_desc",
+            "hop_asc",
+            "qid_asc"
+          ],
+          "raw_score": "path_support",
+          "uses_cues": false
+        },
+        "B2": {
+          "label": "多跳候选子图 + 排序",
+          "subgraph": "hop12",
+          "max_hops": 2,
+          "ranking": [
+            "support_desc",
+            "hop_asc",
+            "qid_asc"
+          ],
+          "raw_score": "path_support",
+          "uses_cues": false
+        },
+        "B3": {
+          "label": "语义检索增强子图（同 B2 边集 + 关系线索加权）",
+          "subgraph": "hop12",
+          "max_hops": 2,
+          "ranking": [
+            "cue_score_desc",
+            "support_desc",
+            "hop_asc",
+            "qid_asc"
+          ],
+          "raw_score": "cue_score",
+          "uses_cues": true
+        },
+        "P1": {
+          "label": "候选子图 + A* 证据路径（多跳题只接受 depth=2 答案池）",
+          "subgraph": "hop12",
+          "max_hops": 2,
+          "ranking": [
+            "cue_score_desc",
+            "path_cost_asc",
+            "hop_desc",
+            "qid_asc"
+          ],
+          "raw_score": "cue_score",
+          "uses_cues": true,
+          "search": "astar",
+          "answer_pool": "depth2_then_depth1",
+          "answer_pool_note": "2026-12-27 修订：多跳题目标只接受 depth=2 的候选，没有 depth=2 目标时才回退 depth=1；A* 收集全部 depth=2 目标（受 max_expansions / cap 约束），不在首个目标停止。排序统一走 ranking.rank：线索分（同 B3）→ A* 路径代价（低者优先）→ 2 跳先验（hop_desc）→ QID。"
+        }
+      },
+      "evaluation": {
+        "metric": "Hits@1",
+        "mode": "kg",
+        "source": "official",
+        "official_script": "data/raw/mintaka/evaluate.py",
+        "normalize": "strip_upper",
+        "multi_answer": "any",
+        "note": "主指标由官方 evaluate.py 的 kg 模式计算 Hits@1/EM/F1；自实现归一化 Hits@1 仅用于逐条对账。"
+      },
+      "outputs": {
+        "metrics": "results/node7_dev_metrics.json",
+        "failures": "results/node7_failure_cases.md",
+        "run_meta": "results/node7_run_meta.json",
+        "astar_trace": "results/node7_p1_astar_trace.jsonl",
+        "astar_runs": "results/node7_p1_astar_runs.jsonl",
+        "timing": "results/node7_timing.json",
+        "latency": "results/node7_latency.jsonl",
+        "predictions_dir": "results"
+      }
+    },
+    "cue_weights": {
+      "last_hop_match": 2.0,
+      "middle_hop_match": 1.0,
+      "first_hop_match": 1.0
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "implementation": "cpython",
+    "platform": "linux",
+    "env_OFFLINE": "1",
+    "env_PYTHONHASHSEED": "0",
+    "network_used": false,
+    "third_party_dependencies": [
+      "pandas",
+      "regex"
+    ],
+    "pandas": "3.0.5",
+    "regex": "2026.12.10"
+  },
+  "seed": 20261227,
+  "counts": {
+    "records": 98,
+    "systems": 4,
+    "hits": {
+      "B1": 0,
+      "B2": 0,
+      "B3": 9,
+      "P1": 8
+    },
+    "errors": {
+      "B1": 0,
+      "B2": 0,
+      "B3": 0,
+      "P1": 0
+    }
+  },
+  "checks": {
+    "determinism": "pass",
+    "answer_leak": "pass",
+    "astar_h0_equals_dijkstra": "pass",
+    "astar_h0_top1_cost_equal": "pass",
+    "cap_effective": "pass",
+    "max_expansions_not_hit": "pass",
+    "official_metrics_available": {
+      "B1": true,
+      "B2": true,
+      "B3": true,
+      "P1": true
+    },
+    "official_vs_self": {
+      "B1": true,
+      "B2": true,
+      "B3": true,
+      "P1": true
+    },
+    "b2_b3_same_candidate_set": "pass"
+  },
+  "outputs": [
+    {
+      "path": "results/node7_dev_metrics.json",
+      "sha256": "f26c4223788f49daa5c3fcc1563e5587ee0c3d0bd2ba89015422fcc36a933f8f",
+      "bytes": 691797
+    },
+    {
+      "path": "results/node7_failure_cases.md",
+      "sha256": "73fbc30afd0e2acacd9ca8ecd7eb3bd70ab14e8dec93881b882b36aa07a42ea2",
+      "bytes": 8559
+    },
+    {
+      "path": "results/node7_timing.json",
+      "sha256": "882fbb55b6cead6ca5f00b90f5da7f6249154be35c32e1724d209720d7928cb5",
+      "bytes": 1448
+    },
+    {
+      "path": "results/node7_latency.jsonl",
+      "sha256": "e0ca152f300dcc9cfced234811b77ba307f095b4334e6ada43741bc965ce3ce3",
+      "bytes": 47681
+    },
+    {
+      "path": "results/node7_p1_astar_trace.jsonl",
+      "sha256": "55129034430ef1bd0a504e83b7b3878d6a526c5e32ff21e56d30853709058c32",
+      "bytes": 26090196
+    },
+    {
+      "path": "results/node7_p1_astar_runs.jsonl",
+      "sha256": "cc2d84347ae30aebfa352cabcd5943d934b4c23598c0fed82b5b586b14b4a5a1",
+      "bytes": 73641
+    },
+    {
+      "path": "results/predictions_b1_dev.jsonl",
+      "sha256": "d1c5fec9c3dbf185d7cc57413fee6ef3d712122bb5a153196fec2e01d6c440b0",
+      "bytes": 42025
+    },
+    {
+      "path": "results/predictions_b2_dev.jsonl",
+      "sha256": "3afc5ea72d8fff1f3b6194003a10bf13bc6dc52f02b1b550f7320a196e857b6b",
+      "bytes": 40597
+    },
+    {
+      "path": "results/predictions_b3_dev.jsonl",
+      "sha256": "68cf2626d0f620083be8fc1441af0ab722b81036ac8e1a7ca5bddcde327ec640",
+      "bytes": 42208
+    },
+    {
+      "path": "results/predictions_p1_dev.jsonl",
+      "sha256": "1f03a3c6441e3fa84ad020fb85968964ca7a1bfe44ee3ef62a030d7e94abee74",
+      "bytes": 42585
+    }
+  ],
+  "note": "run_meta 自身不纳入 outputs 哈希；metrics/timing 不含时间戳，同代码同数据重复运行应逐字节一致；trace 与 predictions 的 latency_ms 随运行变化。测试集未使用。"
+}

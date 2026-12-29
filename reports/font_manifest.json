@@ -1,0 +1,55 @@
+{
+  "purpose": "节点 3 天城文渲染验收（计划书 §3.6 第 3 条、plan_spec S6-3）",
+  "generated_at": "2026-12-27T02:00:13+08:00",
+  "generated_by": "scripts/build_devanagari_sample.py",
+  "font": {
+    "family": "Noto Sans Devanagari",
+    "file": "assets/fonts/NotoSansDevanagari-Regular.ttf",
+    "source_url": "https://github.com/notofonts/devanagari/releases/download/NotoSansDevanagari-v2.006/NotoSansDevanagari-v2.006.zip",
+    "source_detail": {
+      "zip_url": "https://github.com/notofonts/devanagari/releases/download/NotoSansDevanagari-v2.006/NotoSansDevanagari-v2.006.zip",
+      "zip_sha256": "4c582c103f0a42836338df07148b23a0aa080cce8393ddc4364af87eb22ebd85",
+      "member": "NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-Regular.ttf",
+      "downloaded_at": "2026-12-27T02:00:05+08:00"
+    },
+    "release_tag": "NotoSansDevanagari-v2.006",
+    "license": "SIL Open Font License 1.1",
+    "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/OFL.txt",
+    "license_file": "assets/fonts/NotoSansDevanagari-OFL.txt",
+    "bytes": 244284,
+    "sha256": "306b53ecfb182a504dd8a7446093c316387d2fd8dc350d0792ed1753fe0996cd",
+    "version": {
+      "family": "Noto Sans Devanagari",
+      "style": "Regular",
+      "fontversion_raw": "131465"
+    },
+    "installed_to": "~/.local/share/fonts/NotoSansDevanagari-Regular.ttf",
+    "fc_match": "NotoSansDevanagari-Regular.ttf: \"Noto Sans Devanagari\" \"Regular\""
+  },
+  "renderer": {
+    "engine": "chromium --headless=new --print-to-pdf",
+    "binary": "/usr/bin/google-chrome",
+    "version": "Google Chrome 157.0.8103.38",
+    "html_source": "<TMP>/devanagari_sample.html"
+  },
+  "output": {
+    "pdf": "results/devanagari_sample.pdf",
+    "pdf_bytes": 62394,
+    "pdf_sha256": "02136835fad7a7536da91d25bd74278b1d8295b80154b659d89f5ec357bc47d5",
+    "pages": 1,
+    "png": "results/devanagari_sample.png",
+    "png_sha256": "9ae74cac9e0fb9ccb91a9cdd73104cb4f938c18234c5f61e69f89ad1e94895b3",
+    "content": "data/smoke/dev_smoke20.jsonl 的 20 条 dev 印地语问题（含 qid 与英文对照）"
+  },
+  "pdffonts": {
+    "embedded": true,
+    "raw": [
+      "name                                 type              encoding         emb sub uni object ID",
+      "------------------------------------ ----------------- ---------------- --- --- --- ---------",
+      "AAAAAA+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes      4  0",
+      "BAAAAA+DejaVuSans                    CID TrueType      Identity-H       yes yes yes      5  0",
+      "CAAAAA+NotoSansDevanagari-Regular    CID TrueType      Identity-H       yes yes yes      6  0"
+    ]
+  },
+  "note": "本文件只做字体整形与嵌入验收；未发起任何 Wikidata 请求，未写 data/snapshot/。"
+}

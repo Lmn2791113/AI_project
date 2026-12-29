@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "test_run_count": 1,
+      "run_id": "n9-20261227-test-16033be3d706",
+      "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+      "started_at": "2026-12-27T19:41:57.424+08:00",
+      "finished_at": "2026-12-27T19:43:05.818+08:00",
+      "records": 220,
+      "systems": 8,
+      "allow_rerun": false,
+      "source": "backfill：按 node9_run_meta.json 补录，未重新评价 test"
+    }
+  ],
+  "note": "S1 台账：二次 test 评价必须显式 --allow-rerun，并追加 test_run_count=2；禁止静默重跑"
+}

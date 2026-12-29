@@ -1,0 +1,1697 @@
+{
+  "schema_version": "1.0.0",
+  "node": 8,
+  "run_id": "n8-20261227-full-53e33e522e12",
+  "stage": "full_calibration_abstention_dev",
+  "dataset": {
+    "train_records": 772,
+    "dev_records": 98,
+    "train_processed": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+    "dev_processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "train_snapshot": "data/snapshot/train.jsonl",
+    "dev_snapshot": "data/snapshot/dev.jsonl",
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "manifest_version": "1.2.0",
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "test_set_used": false
+  },
+  "features": {
+    "names": [
+      "path_cost_norm",
+      "path_len_norm",
+      "margin_rel",
+      "qa_sim"
+    ],
+    "config": {
+      "names": [
+        "path_cost_norm",
+        "path_len_norm",
+        "margin_rel",
+        "qa_sim"
+      ],
+      "w_len": 1.0,
+      "w_rel": 1.0,
+      "margin_epsilon": 1e-09,
+      "path_len_norm": {
+        "definition": "min_path_len(candidate)/2",
+        "values": [
+          0.5,
+          1.0
+        ],
+        "note": "v1.1.9 修订：取候选在 cap 后子图中的最短证据路径长度；存在 1 跳替代路径时=0.5，否则=1.0。原 len(top.path)/2 在 depth=2 池内恒为 1.0，导致该维退化。"
+      },
+      "note": "四特征固定 4 维（S10.3），不得扩维；path_cost_norm 的分母 2·(w_len+w_rel)=4 与冻结代价一致。",
+      "qa_sim": {
+        "mode": "char_ngram_jaccard_plus_cue_hit",
+        "ngram": 3,
+        "label_langs": [
+          "hi",
+          "en",
+          "mul"
+        ],
+        "weight_label": 0.5,
+        "weight_cue": 0.5,
+        "normalize": "lowercase_strip_whitespace",
+        "note": "S10.3 无向量模型时的替代实现：0.5×问题与答案标签（hi→en→mul 取最大）字符 3-gram Jaccard + 0.5×top1 证据路径是否命中问题关系线索；范围 [0,1]。"
+      }
+    },
+    "ranges": {
+      "train": {
+        "path_cost_norm": {
+          "n": 772,
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.871114
+        },
+        "path_len_norm": {
+          "n": 772,
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.954663
+        },
+        "margin_rel": {
+          "n": 772,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.096503
+        },
+        "qa_sim": {
+          "n": 772,
+          "min": 0.0,
+          "max": 0.638298,
+          "mean": 0.219108
+        }
+      },
+      "dev": {
+        "path_cost_norm": {
+          "n": 98,
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.864796
+        },
+        "path_len_norm": {
+          "n": 98,
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.943878
+        },
+        "margin_rel": {
+          "n": 98,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.105442
+        },
+        "qa_sim": {
+          "n": 98,
+          "min": 0.0,
+          "max": 0.627451,
+          "mean": 0.243543
+        }
+      }
+    }
+  },
+  "training": {
+    "split": "train",
+    "records": 772,
+    "positives": 28,
+    "base_rate": 0.036269,
+    "p1_hits": 28,
+    "p1_hits@1": 0.036269,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "stratify_by": "category",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "C_final": 10.0,
+    "C_counts": {
+      "10.0": 5
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 617,
+        "n_valid": 155,
+        "C": 10.0,
+        "valid_positives": 7,
+        "categories": {
+          "books": 20,
+          "geography": 22,
+          "history": 22,
+          "movies": 11,
+          "music": 11,
+          "politics": 24,
+          "sports": 24,
+          "videogames": 21
+        }
+      },
+      {
+        "fold": 1,
+        "n_train": 617,
+        "n_valid": 155,
+        "C": 10.0,
+        "valid_positives": 5,
+        "categories": {
+          "books": 20,
+          "geography": 22,
+          "history": 21,
+          "movies": 12,
+          "music": 11,
+          "politics": 24,
+          "sports": 24,
+          "videogames": 21
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 618,
+        "n_valid": 154,
+        "C": 10.0,
+        "valid_positives": 6,
+        "categories": {
+          "books": 19,
+          "geography": 22,
+          "history": 22,
+          "movies": 12,
+          "music": 10,
+          "politics": 24,
+          "sports": 23,
+          "videogames": 22
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 618,
+        "n_valid": 154,
+        "C": 10.0,
+        "valid_positives": 7,
+        "categories": {
+          "books": 20,
+          "geography": 21,
+          "history": 22,
+          "movies": 12,
+          "music": 10,
+          "politics": 24,
+          "sports": 23,
+          "videogames": 22
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 618,
+        "n_valid": 154,
+        "C": 10.0,
+        "valid_positives": 3,
+        "categories": {
+          "books": 20,
+          "geography": 21,
+          "history": 22,
+          "movies": 11,
+          "music": 10,
+          "politics": 24,
+          "sports": 24,
+          "videogames": 22
+        }
+      }
+    ],
+    "calibration_mode": "none",
+    "calibration": {
+      "mode": "none"
+    },
+    "ece_threshold": 0.05,
+    "oof": {
+      "brier": 0.030197,
+      "ece": {
+        "ece": 0.007318,
+        "bins": [
+          {
+            "lo": 0.0,
+            "hi": 0.2,
+            "n": 724,
+            "avg_conf": 0.023083,
+            "accuracy": 0.019337
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 48,
+            "avg_conf": 0.230474,
+            "accuracy": 0.291667
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          }
+        ],
+        "n": 772,
+        "n_bins": 5
+      },
+      "ece_after": {
+        "ece": 0.007318,
+        "bins": [
+          {
+            "lo": 0.0,
+            "hi": 0.2,
+            "n": 724,
+            "avg_conf": 0.023083,
+            "accuracy": 0.019337
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 48,
+            "avg_conf": 0.230474,
+            "accuracy": 0.291667
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          }
+        ],
+        "n": 772,
+        "n_bins": 5
+      }
+    },
+    "model": {
+      "coef": [
+        -7.411083534171943,
+        1.1858181105567713,
+        1.8894759411544368,
+        2.668202922457747
+      ],
+      "intercept": -0.5073216594914387,
+      "C": 10.0,
+      "classes": [
+        0,
+        1
+      ]
+    },
+    "sklearn_vs_manual_max_abs_diff": 8.326672684688674e-17
+  },
+  "threshold": {
+    "tau": 0.0,
+    "min_coverage": 0.6,
+    "objective": "min_answered_error",
+    "grid": {
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01,
+      "n": 101
+    },
+    "selected": {
+      "tau": 0.0,
+      "coverage": 1.0,
+      "abstain_rate": 0.0,
+      "answered": 98,
+      "hits_answered": 8,
+      "answered_precision": 0.081633,
+      "answered_error": 0.918367,
+      "hits_end_to_end": 0.081633,
+      "meets_coverage": true
+    },
+    "sensitivity": [
+      {
+        "tau": 0.0,
+        "coverage": 1.0,
+        "abstain_rate": 0.0,
+        "answered": 98,
+        "hits_answered": 8,
+        "answered_precision": 0.081633,
+        "answered_error": 0.918367,
+        "hits_end_to_end": 0.081633,
+        "delta": -0.05,
+        "meets_coverage": true
+      },
+      {
+        "tau": 0.0,
+        "coverage": 1.0,
+        "abstain_rate": 0.0,
+        "answered": 98,
+        "hits_answered": 8,
+        "answered_precision": 0.081633,
+        "answered_error": 0.918367,
+        "hits_end_to_end": 0.081633,
+        "delta": 0.0,
+        "meets_coverage": true
+      },
+      {
+        "tau": 0.05,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "delta": 0.05,
+        "meets_coverage": false
+      }
+    ],
+    "curve": [
+      {
+        "tau": 0.0,
+        "coverage": 1.0,
+        "abstain_rate": 0.0,
+        "answered": 98,
+        "hits_answered": 8,
+        "answered_precision": 0.081633,
+        "answered_error": 0.918367,
+        "hits_end_to_end": 0.081633,
+        "meets_coverage": true
+      },
+      {
+        "tau": 0.01,
+        "coverage": 0.479592,
+        "abstain_rate": 0.520408,
+        "answered": 47,
+        "hits_answered": 8,
+        "answered_precision": 0.170213,
+        "answered_error": 0.829787,
+        "hits_end_to_end": 0.081633,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.02,
+        "coverage": 0.438776,
+        "abstain_rate": 0.561224,
+        "answered": 43,
+        "hits_answered": 7,
+        "answered_precision": 0.162791,
+        "answered_error": 0.837209,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.03,
+        "coverage": 0.173469,
+        "abstain_rate": 0.826531,
+        "answered": 17,
+        "hits_answered": 7,
+        "answered_precision": 0.411765,
+        "answered_error": 0.588235,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.04,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.05,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.06,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.07,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.08,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.09,
+        "coverage": 0.142857,
+        "abstain_rate": 0.857143,
+        "answered": 14,
+        "hits_answered": 7,
+        "answered_precision": 0.5,
+        "answered_error": 0.5,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.1,
+        "coverage": 0.112245,
+        "abstain_rate": 0.887755,
+        "answered": 11,
+        "hits_answered": 7,
+        "answered_precision": 0.636364,
+        "answered_error": 0.363636,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.11,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.12,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.13,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.14,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.15,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.16,
+        "coverage": 0.102041,
+        "abstain_rate": 0.897959,
+        "answered": 10,
+        "hits_answered": 7,
+        "answered_precision": 0.7,
+        "answered_error": 0.3,
+        "hits_end_to_end": 0.071429,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.17,
+        "coverage": 0.05102,
+        "abstain_rate": 0.94898,
+        "answered": 5,
+        "hits_answered": 5,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.05102,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.18,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.19,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.2,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.21,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.22,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.23,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.24,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.25,
+        "coverage": 0.040816,
+        "abstain_rate": 0.959184,
+        "answered": 4,
+        "hits_answered": 4,
+        "answered_precision": 1.0,
+        "answered_error": 0.0,
+        "hits_end_to_end": 0.040816,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.26,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.27,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.28,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.29,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.3,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.31,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.32,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.33,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.34,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.35,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.36,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.37,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.38,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.39,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.4,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.41,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.42,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.43,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.44,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.45,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.46,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.47,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.48,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.49,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.5,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.51,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.52,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.53,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.54,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.55,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.56,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.57,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.58,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.59,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.6,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.61,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.62,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.63,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.64,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.65,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.66,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.67,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.68,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.69,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.7,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.71,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.72,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.73,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.74,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.75,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.76,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.77,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.78,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.79,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.8,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.81,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.82,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.83,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.84,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.85,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.86,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.87,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.88,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.89,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.9,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.91,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.92,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.93,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.94,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.95,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.96,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.97,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.98,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 0.99,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      },
+      {
+        "tau": 1.0,
+        "coverage": 0.0,
+        "abstain_rate": 1.0,
+        "answered": 0,
+        "hits_answered": 0,
+        "answered_precision": null,
+        "answered_error": 1.0,
+        "hits_end_to_end": 0.0,
+        "meets_coverage": false
+      }
+    ],
+    "feasible_taus": [
+      0.0
+    ],
+    "operating_point_feasible": false,
+    "fine_grid": {
+      "step": 0.001,
+      "n": 1001,
+      "feasible_taus": [
+        0.0,
+        0.001
+      ],
+      "n_positive_feasible": 1,
+      "error_reducing_feasible_taus": [],
+      "n_error_reducing": 0,
+      "samples_tau_le_0_01": [
+        {
+          "tau": 0.0,
+          "coverage": 1.0,
+          "answered_error": 0.918367
+        },
+        {
+          "tau": 0.001,
+          "coverage": 1.0,
+          "answered_error": 0.918367
+        },
+        {
+          "tau": 0.002,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.003,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.004,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.005,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.006,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.007,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.008,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.009,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        },
+        {
+          "tau": 0.01,
+          "coverage": 0.479592,
+          "answered_error": 0.829787
+        }
+      ],
+      "note": "0.001 细网格复核：可行集含 τ=0 与 τ=0.001，但 τ>0 时已答错误率均不低于整体错误率，故不存在带来净收益的有效操作点（operating_point_feasible=false）"
+    },
+    "high_confidence_error_equals_overall": true,
+    "operating_point_note": "τ=0 时全部记录被回答（coverage=1.0），high_confidence_error_rate 等于整体错误率 0.918367；S10.4 的 coverage≥0.6 操作点不可行，只给出 τ 曲线，不声称拒答降低了高置信错误率。",
+    "diagnosis": "coverage≥0.6 的可行 τ 集合为 [0.0]（共 1 个 0.01 网格点；0.001 细网格可行 τ=[0.0, 0.001]）；已校准置信度大量集中在 0.001—0.01，τ=0.01 时覆盖率已降至 0.479592。因此 dev 拒答率为 0 是置信度分布 + P1 准确率（8/98）的直接结果，不是拒答实现缺陷；若放宽覆盖率，τ=0.05 时已答精度升至 0.5。"
+  },
+  "dev": {
+    "records": 98,
+    "p1_baseline": {
+      "hits": 8,
+      "hits@1": 0.081633,
+      "official": {
+        "hits@1": 0.0816,
+        "em": 0.0816,
+        "f1": 0.0816,
+        "n": 98
+      }
+    },
+    "full": {
+      "answered": 98,
+      "coverage": 1.0,
+      "abstained": 0,
+      "abstain_rate": 0.0,
+      "hits_answered": 8,
+      "hits@1_answered": 0.081633,
+      "high_confidence_error_rate": 0.918367,
+      "high_confidence_error_note": "τ=0 时全部记录被回答，该值等于整体错误率；仅作 τ 曲线端点，不表示拒答有效",
+      "hits@1_end_to_end": 0.081633,
+      "official": {
+        "hits@1": 0.0816,
+        "em": 0.0816,
+        "f1": 0.0816,
+        "n": 98
+      },
+      "official_stdout": "Exact Match: 0.0816\nF1: 0.0816\nHits@1: 0.0816",
+      "brier": 0.055277,
+      "ece": {
+        "ece": 0.047319,
+        "bins": [
+          {
+            "lo": 0.0,
+            "hi": 0.2,
+            "n": 94,
+            "avg_conf": 0.02485,
+            "accuracy": 0.042553
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 4,
+            "avg_conf": 0.256714,
+            "accuracy": 1.0
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "n": 0,
+            "avg_conf": null,
+            "accuracy": null
+          }
+        ],
+        "n": 98,
+        "n_bins": 5
+      },
+      "probabilities": {
+        "n": 98,
+        "mean": 0.034314,
+        "min": 0.00119,
+        "p25": 0.00119,
+        "median": 0.00119,
+        "p75": 0.028039,
+        "max": 0.256714
+      },
+      "delta_vs_p1": {
+        "hits_answered_minus_p1_hits": 0,
+        "hits_end_to_end_minus_p1": 0.0
+      }
+    }
+  },
+  "artifacts": {
+    "model": "results/node8_calibration_model.json",
+    "model_sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+    "predictions": "results/predictions_full_dev.jsonl",
+    "request_log": "results/node8_request_log.jsonl",
+    "train_oof": "results/node8_train_oof.json"
+  },
+  "checks": {
+    "offline": "pass",
+    "frozen_constants": "pass",
+    "cap_effective": "pass",
+    "max_expansions_not_hit": "pass",
+    "feature_range_0_1": "pass",
+    "path_len_norm_not_degenerate": "pass",
+    "determinism_dev": "pass",
+    "answer_leak": "pass",
+    "calibration_determinism": "pass",
+    "official_vs_self_label": "pass",
+    "tau_coverage": "pass",
+    "official_metrics_available": {
+      "train": true,
+      "dev": true,
+      "full_dev": true
+    }
+  },
+  "notes": [
+    "四特征固定 4 维（S10.3）：path_cost_norm=path_cost/4、path_len_norm=path_len/2、margin_rel=(s1-s2)/(s1+1e-9)、qa_sim=0.5×字符 3-gram Jaccard(问题, 答案标签 hi/en/mul 取最大)+0.5×证据路径线索命中。",
+    "qa_sim 未使用向量模型（环境无句向量模型），按 S10.3 的替代实现并将实现方式写入 config 与本文件。",
+    "train 772 按 category 分层 5 折 OOF；内层 3 折用 neg_log_loss 选 C∈{0.01,0.1,1,10}；OOF ECE<0.05 直接用 LR 概率，否则在 OOF 上叠 Platt；最终模型用各折众数 C 在全 train 重拟合。",
+    "dev 在覆盖率≥0.6 约束下取已答错误率最低的 τ；Full 拒答记录预测为 None，官方 kg 口径计入错误，故同时报告 hits@1_answered 与 hits@1_end_to_end。",
+    "测试集 220 条（192 个唯一起始实体、211 条单答案）未使用；本节点只在 train 772 校准、dev 98 选 τ 与报告。",
+    "metrics 不写入时间戳与逐条 latency，同代码同数据重复运行应逐字节一致；请求/拒答日志另存。"
+  ]
+}

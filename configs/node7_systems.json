@@ -1,0 +1,104 @@
+{
+  "config_version": "1.0.0",
+  "node": 7,
+  "name": "node7_baselines_and_astar",
+  "system_id": "n7-b1b2b3p1",
+  "offline": true,
+  "seed": 20261227,
+  "paths": {
+    "processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "snapshot": "data/snapshot/dev.jsonl",
+    "manifest": "data/snapshot/manifest.json",
+    "labels": "data/snapshot/labels.jsonl",
+    "official_evaluate": "data/raw/mintaka/evaluate.py",
+    "official_dev": "data/raw/mintaka/mintaka_dev.json",
+    "cues_source_config": "configs/node5_smoke.json",
+    "results_dir": "results"
+  },
+  "caps": {
+    "max_edges": 4000,
+    "max_candidates": 1200,
+    "note": "B1/B2/B3/P1 共用同一 cap（沿用节点 5 的 4,000 边 / 1,200 候选，见 plan_spec S10.1）；cap 先于排序生效。B1 只建 1 跳边，B2/B3/P1 建 1—2 跳边，三者预算口径一致。"
+  },
+  "subgraph": {
+    "max_hops": 2,
+    "dedup_seeds": true,
+    "exclude_seed_from_candidates": true,
+    "require_simple_path": true,
+    "edge_order": "hop1_by_seed_order_then_p_o;hop2_by_mid_p_o",
+    "candidate_order": "path_support_desc_hop_asc_qid_asc"
+  },
+  "astar": {
+    "w_len": 1.0,
+    "w_rel": 1.0,
+    "max_hops": 2,
+    "h_mode": "remaining_hops",
+    "h_scale": 1.0,
+    "max_expansions": 6000,
+    "sim_rel": "binary_cue_predicate",
+    "h0_check": true,
+    "note": "w_len=1.0、w_rel=1.0、max_expansions=6000 为冻结常数（plan_spec S10.2），节点 7 不做权重搜索；h(n)=(max_hops-depth)·1.0，h_mode=zero 时退化为 Dijkstra。sim_rel 取谓词是否命中问题关系线索（0/1）。max_expansions 取 6000：dev 单条状态数上界约 4,000（受 4,000 边 cap 约束）并留余量，运行后核对无记录命中该上限。"
+  },
+  "cue_source": {
+    "config": "configs/node5_smoke.json",
+    "cues_path": "template_answer.answer_cues",
+    "weights_path": "template_answer.weights",
+    "note": "关系线索词典与评分权重直接复用节点 5 v1 的冻结值（同一份配置），节点 7 不新增、不调参；B3 排序用线索分，P1 用线索命中算 sim_rel。"
+  },
+  "systems": {
+    "B1": {
+      "label": "一跳邻域 + 排序",
+      "subgraph": "hop1",
+      "max_hops": 1,
+      "ranking": ["support_desc", "hop_asc", "qid_asc"],
+      "raw_score": "path_support",
+      "uses_cues": false
+    },
+    "B2": {
+      "label": "多跳候选子图 + 排序",
+      "subgraph": "hop12",
+      "max_hops": 2,
+      "ranking": ["support_desc", "hop_asc", "qid_asc"],
+      "raw_score": "path_support",
+      "uses_cues": false
+    },
+    "B3": {
+      "label": "语义检索增强子图（同 B2 边集 + 关系线索加权）",
+      "subgraph": "hop12",
+      "max_hops": 2,
+      "ranking": ["cue_score_desc", "support_desc", "hop_asc", "qid_asc"],
+      "raw_score": "cue_score",
+      "uses_cues": true
+    },
+    "P1": {
+      "label": "候选子图 + A* 证据路径（多跳题只接受 depth=2 答案池）",
+      "subgraph": "hop12",
+      "max_hops": 2,
+      "ranking": ["cue_score_desc", "path_cost_asc", "hop_desc", "qid_asc"],
+      "raw_score": "cue_score",
+      "uses_cues": true,
+      "search": "astar",
+      "answer_pool": "depth2_then_depth1",
+      "answer_pool_note": "2026-12-27 修订：多跳题目标只接受 depth=2 的候选，没有 depth=2 目标时才回退 depth=1；A* 收集全部 depth=2 目标（受 max_expansions / cap 约束），不在首个目标停止。排序统一走 ranking.rank：线索分（同 B3）→ A* 路径代价（低者优先）→ 2 跳先验（hop_desc）→ QID。"
+    }
+  },
+  "evaluation": {
+    "metric": "Hits@1",
+    "mode": "kg",
+    "source": "official",
+    "official_script": "data/raw/mintaka/evaluate.py",
+    "normalize": "strip_upper",
+    "multi_answer": "any",
+    "note": "主指标由官方 evaluate.py 的 kg 模式计算 Hits@1/EM/F1；自实现归一化 Hits@1 仅用于逐条对账。"
+  },
+  "outputs": {
+    "metrics": "results/node7_dev_metrics.json",
+    "failures": "results/node7_failure_cases.md",
+    "run_meta": "results/node7_run_meta.json",
+    "astar_trace": "results/node7_p1_astar_trace.jsonl",
+    "astar_runs": "results/node7_p1_astar_runs.jsonl",
+    "timing": "results/node7_timing.json",
+    "latency": "results/node7_latency.jsonl",
+    "predictions_dir": "results"
+  }
+}

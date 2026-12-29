@@ -1,0 +1,214 @@
+{
+  "generated_by": "tests/node8_default_b3_verify.py",
+  "base_url": "http://127.0.0.1:38381",
+  "default_values": {
+    "default_system": "B3",
+    "available_systems": [
+      "B1",
+      "B2",
+      "B3",
+      "P1",
+      "Full"
+    ],
+    "astar_enabled": false,
+    "calibration_enabled": false
+  },
+  "sample_size": 20,
+  "sample_qids": [
+    "00823c3a",
+    "0f78281a",
+    "1e37b049",
+    "286d66d0",
+    "376635f2",
+    "462136e5",
+    "4ded8418",
+    "5bd63af8",
+    "6b28a5cc",
+    "7b5fc631",
+    "839ae432",
+    "906b8b7f",
+    "9e2e84fb",
+    "a82c3239",
+    "b35b218e",
+    "bcae6ee8",
+    "c3e5e7b8",
+    "d2121d0c",
+    "db07d841",
+    "f46f9461"
+  ],
+  "checks": {
+    "health_ok": true,
+    "config_default_system": true,
+    "config_available_systems": true,
+    "config_astar_disabled": true,
+    "config_calibration_disabled": true,
+    "b3_matches_node9_20": true,
+    "b3_sample_size": true,
+    "full_still_available": true,
+    "p1_still_available": true
+  },
+  "cases": [
+    {
+      "qid": "00823c3a",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q432473",
+      "node9_b3_pred": "Q432473",
+      "match": true
+    },
+    {
+      "qid": "0f78281a",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "node9_b3_pred": "Q1860",
+      "match": true
+    },
+    {
+      "qid": "1e37b049",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1775415",
+      "node9_b3_pred": "Q1775415",
+      "match": true
+    },
+    {
+      "qid": "286d66d0",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q123527578",
+      "node9_b3_pred": "Q123527578",
+      "match": true
+    },
+    {
+      "qid": "376635f2",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q148",
+      "node9_b3_pred": "Q148",
+      "match": true
+    },
+    {
+      "qid": "462136e5",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q105970894",
+      "node9_b3_pred": "Q105970894",
+      "match": true
+    },
+    {
+      "qid": "4ded8418",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q235539",
+      "node9_b3_pred": "Q235539",
+      "match": true
+    },
+    {
+      "qid": "5bd63af8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q602358",
+      "node9_b3_pred": "Q602358",
+      "match": true
+    },
+    {
+      "qid": "6b28a5cc",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1235697",
+      "node9_b3_pred": "Q1235697",
+      "match": true
+    },
+    {
+      "qid": "7b5fc631",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "node9_b3_pred": "Q30",
+      "match": true
+    },
+    {
+      "qid": "839ae432",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1545217",
+      "node9_b3_pred": "Q1545217",
+      "match": true
+    },
+    {
+      "qid": "906b8b7f",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "node9_b3_pred": "Q30",
+      "match": true
+    },
+    {
+      "qid": "9e2e84fb",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q145",
+      "node9_b3_pred": "Q145",
+      "match": true
+    },
+    {
+      "qid": "a82c3239",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1033",
+      "node9_b3_pred": "Q1033",
+      "match": true
+    },
+    {
+      "qid": "b35b218e",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1065571",
+      "node9_b3_pred": "Q1065571",
+      "match": true
+    },
+    {
+      "qid": "bcae6ee8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q237251",
+      "node9_b3_pred": "Q237251",
+      "match": true
+    },
+    {
+      "qid": "c3e5e7b8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "node9_b3_pred": "Q30",
+      "match": true
+    },
+    {
+      "qid": "d2121d0c",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1121436",
+      "node9_b3_pred": "Q1121436",
+      "match": true
+    },
+    {
+      "qid": "db07d841",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "node9_b3_pred": "Q1860",
+      "match": true
+    },
+    {
+      "qid": "f46f9461",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "node9_b3_pred": "Q1860",
+      "match": true
+    }
+  ],
+  "status": "pass",
+  "source_predictions": "results/predictions_b3_test.jsonl"
+}

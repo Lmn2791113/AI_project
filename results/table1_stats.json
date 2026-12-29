@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.0.1",
+  "generated_at": "2026-12-27T01:50:16+08:00",
+  "generated_by": "src/data/filter_mintaka.py",
+  "plan_ref": "计划书 v1.1 §3.1/§3.2/§3.4/§7.3；docs/plan_spec.md S1/S2.2/S5",
+  "language": "hi",
+  "license": "CC BY 4.0",
+  "dataset": "Mintaka (Sen, Aji & Saffari, COLING 2022)",
+  "repo_url": "https://github.com/amazon-science/mintaka",
+  "download_date": "2026-12-27",
+  "evaluate_script_sha256": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b",
+  "raw_files": {
+    "mintaka_train.json": {
+      "sha256": "c417cdb0631ae075ff366ec814a7c09bf8542c3aeb0d2a5483e33c7a50f1dff7",
+      "bytes": 33642833
+    },
+    "mintaka_dev.json": {
+      "sha256": "2970c155e656d3d869afa79137c67ba7b6c07ec17c40cdd0ffc4eacf00488148",
+      "bytes": 4864482
+    },
+    "mintaka_test.json": {
+      "sha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+      "bytes": 9607585
+    }
+  },
+  "official_counts": {
+    "train": 14000,
+    "dev": 2000,
+    "test": 4000
+  },
+  "complexity_types": {
+    "train": {
+      "comparative": 1400,
+      "count": 1400,
+      "difference": 1400,
+      "generic": 2800,
+      "intersection": 1400,
+      "multihop": 1400,
+      "ordinal": 1400,
+      "superlative": 1400,
+      "yesno": 1400
+    },
+    "dev": {
+      "comparative": 200,
+      "count": 200,
+      "difference": 200,
+      "generic": 400,
+      "intersection": 200,
+      "multihop": 200,
+      "ordinal": 200,
+      "superlative": 200,
+      "yesno": 200
+    },
+    "test": {
+      "comparative": 400,
+      "count": 400,
+      "difference": 400,
+      "generic": 800,
+      "intersection": 400,
+      "multihop": 400,
+      "ordinal": 400,
+      "superlative": 400,
+      "yesno": 400
+    }
+  },
+  "filter_funnel": {
+    "train": [
+      {
+        "step": "total",
+        "condition": "输入（官方划分原样）",
+        "count": 14000
+      },
+      {
+        "step": "cond1_hi",
+        "condition": "条件 1：translations.hi 非空",
+        "count": 14000
+      },
+      {
+        "step": "cond2_multihop",
+        "condition": "条件 2：complexityType == multihop",
+        "count": 1400
+      },
+      {
+        "step": "cond3_entity",
+        "condition": "条件 3：answer.answerType == entity",
+        "count": 814
+      },
+      {
+        "step": "cond4_question_entity_qid",
+        "condition": "条件 4：questionEntity 含 entityType=entity 且以 Q 开头的 name",
+        "count": 812
+      },
+      {
+        "step": "cond5_answer_qid",
+        "condition": "条件 5：answer.answer 含以 Q 开头的 name（最终条数）",
+        "count": 772
+      }
+    ],
+    "dev": [
+      {
+        "step": "total",
+        "condition": "输入（官方划分原样）",
+        "count": 2000
+      },
+      {
+        "step": "cond1_hi",
+        "condition": "条件 1：translations.hi 非空",
+        "count": 2000
+      },
+      {
+        "step": "cond2_multihop",
+        "condition": "条件 2：complexityType == multihop",
+        "count": 200
+      },
+      {
+        "step": "cond3_entity",
+        "condition": "条件 3：answer.answerType == entity",
+        "count": 101
+      },
+      {
+        "step": "cond4_question_entity_qid",
+        "condition": "条件 4：questionEntity 含 entityType=entity 且以 Q 开头的 name",
+        "count": 100
+      },
+      {
+        "step": "cond5_answer_qid",
+        "condition": "条件 5：answer.answer 含以 Q 开头的 name（最终条数）",
+        "count": 98
+      }
+    ],
+    "test": [
+      {
+        "step": "total",
+        "condition": "输入（官方划分原样）",
+        "count": 4000
+      },
+      {
+        "step": "cond1_hi",
+        "condition": "条件 1：translations.hi 非空",
+        "count": 4000
+      },
+      {
+        "step": "cond2_multihop",
+        "condition": "条件 2：complexityType == multihop",
+        "count": 400
+      },
+      {
+        "step": "cond3_entity",
+        "condition": "条件 3：answer.answerType == entity",
+        "count": 229
+      },
+      {
+        "step": "cond4_question_entity_qid",
+        "condition": "条件 4：questionEntity 含 entityType=entity 且以 Q 开头的 name",
+        "count": 229
+      },
+      {
+        "step": "cond5_answer_qid",
+        "condition": "条件 5：answer.answer 含以 Q 开头的 name（最终条数）",
+        "count": 220
+      }
+    ]
+  },
+  "excluded_by_reason": {
+    "train": {
+      "missing_hi_translation": 0,
+      "not_multihop": 12600,
+      "non_entity_answer": 586,
+      "no_question_entity_qid": 2,
+      "missing_gold_answer": 40,
+      "no_answer_qid": 0
+    },
+    "dev": {
+      "missing_hi_translation": 0,
+      "not_multihop": 1800,
+      "non_entity_answer": 99,
+      "no_question_entity_qid": 1,
+      "missing_gold_answer": 2,
+      "no_answer_qid": 0
+    },
+    "test": {
+      "missing_hi_translation": 0,
+      "not_multihop": 3600,
+      "non_entity_answer": 171,
+      "no_question_entity_qid": 0,
+      "missing_gold_answer": 9,
+      "no_answer_qid": 0
+    }
+  },
+  "strict_counts": {
+    "train": 772,
+    "dev": 98,
+    "test": 220
+  },
+  "unique_seed_entities": {
+    "train": 519,
+    "dev": 98,
+    "test": 192
+  },
+  "category_distribution": {
+    "train": {
+      "movies": 58,
+      "music": 52,
+      "sports": 118,
+      "books": 99,
+      "geography": 108,
+      "politics": 120,
+      "videogames": 108,
+      "history": 109
+    },
+    "dev": {
+      "movies": 4,
+      "music": 5,
+      "sports": 14,
+      "books": 12,
+      "geography": 16,
+      "politics": 17,
+      "videogames": 14,
+      "history": 16
+    },
+    "test": {
+      "movies": 15,
+      "music": 13,
+      "sports": 34,
+      "books": 26,
+      "geography": 33,
+      "politics": 41,
+      "videogames": 31,
+      "history": 27
+    }
+  },
+  "answer_qid_count_distribution": {
+    "train": {
+      "1": 741,
+      "2": 25,
+      "3": 6
+    },
+    "dev": {
+      "1": 92,
+      "2": 6
+    },
+    "test": {
+      "1": 211,
+      "2": 7,
+      "3": 2
+    }
+  },
+  "gold_entity_count_distribution": {
+    "train": {
+      "1": 594,
+      "2": 155,
+      "3": 21,
+      "4": 2
+    },
+    "dev": {
+      "1": 73,
+      "2": 21,
+      "3": 3,
+      "4": 1
+    },
+    "test": {
+      "1": 172,
+      "2": 42,
+      "3": 5,
+      "4": 1
+    }
+  },
+  "gold_entity_count_distribution_dedup": {
+    "train": {
+      "1": 599,
+      "2": 151,
+      "3": 20,
+      "4": 2
+    },
+    "dev": {
+      "1": 74,
+      "2": 20,
+      "3": 3,
+      "4": 1
+    },
+    "test": {
+      "1": 173,
+      "2": 42,
+      "3": 4,
+      "4": 1
+    }
+  },
+  "id_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "raw_id_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "union_ids": 20000,
+  "official_total_sum": 20000,
+  "official_total_expected": 20000,
+  "processed_union_ids": 1090,
+  "fallback_applied": false,
+  "fallback_reason": "test=220 >= 150",
+  "fallback_test_min": 150,
+  "answer_hi_label_coverage": {
+    "train": {
+      "with_hi": 414,
+      "total": 772,
+      "ratio": 0.536269
+    },
+    "dev": {
+      "with_hi": 55,
+      "total": 98,
+      "ratio": 0.561224
+    },
+    "test": {
+      "with_hi": 107,
+      "total": 220,
+      "ratio": 0.486364
+    }
+  },
+  "label_hi_missing": {
+    "train": {
+      "missing": 378,
+      "total": 809,
+      "ratio": 0.467244
+    },
+    "dev": {
+      "missing": 47,
+      "total": 104,
+      "ratio": 0.451923
+    },
+    "test": {
+      "missing": 122,
+      "total": 231,
+      "ratio": 0.528139
+    }
+  },
+  "excluded_missing_gold_answer": {
+    "train": 40,
+    "dev": 2,
+    "test": 9
+  },
+  "contract_notes": {
+    "gold_entities": "仅收 entityType=entity 且 name 以 Q 开头的元素；保序，重复 QID 保留原样，去重由建图侧按集合处理（S2.2 字段契约第 1 条）",
+    "answer_qids": "仅收以 Q 开头的 name；保序，不做人为去重（S2.2 字段契约第 2 条）",
+    "answer_labels": "dict，按 answer_qids 顺序构造，键序列与 answer_qids 完全一致（S2.2）",
+    "qid_form": "QID 形态按 S1 表达式 str(name).startswith(\"Q\") 判定；另统计 ^Q\\d+$ 不匹配数，实测为 0",
+    "non_qid_entity_removed": {
+      "train": {
+        "records": 7,
+        "elements": 8
+      },
+      "dev": {
+        "records": 0,
+        "elements": 0
+      },
+      "test": {
+        "records": 2,
+        "elements": 2
+      }
+    },
+    "non_qid_answer_removed": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "gold_duplicates_kept": {
+      "train": 6,
+      "dev": 1,
+      "test": 2
+    },
+    "q_prefixed_non_numeric": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "nfc_changed": {
+      "train": 127,
+      "dev": 14,
+      "test": 37
+    }
+  },
+  "plan_vs_computed": {
+    "dev_multihop": {
+      "plan_value": 200,
+      "computed": 200,
+      "diff": 0
+    },
+    "dev_strict": {
+      "plan_value": 98,
+      "computed": 98,
+      "diff": 0
+    },
+    "strict_counts_vs_spec": {
+      "train": {
+        "spec_value": 772,
+        "computed": 772,
+        "diff": 0
+      },
+      "dev": {
+        "spec_value": 98,
+        "computed": 98,
+        "diff": 0
+      },
+      "test": {
+        "spec_value": 220,
+        "computed": 220,
+        "diff": 0
+      }
+    },
+    "unique_seed_vs_spec": {
+      "train": {
+        "spec_value": 519,
+        "computed": 519,
+        "diff": 0
+      },
+      "dev": {
+        "spec_value": 98,
+        "computed": 98,
+        "diff": 0
+      },
+      "test": {
+        "spec_value": 192,
+        "computed": 192,
+        "diff": 0
+      }
+    }
+  },
+  "selfcheck": {
+    "validation_before_write": true,
+    "assertions_passed": true,
+    "processed_file_sha256": {
+      "train": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca",
+      "dev": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+      "test": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282"
+    },
+    "ids_file_sha256": {
+      "train": "1f68de9b6d44d813a0e5e81cab37b5e64d8410e371ac88637d630d5918f96ad3",
+      "dev": "eb585ca9e7c1b7422af2a5842e0bee7de5b72f52b9e79f410d62f6d4dc869730",
+      "test": "7279cc7ee0dd835d9e07a1ec31cb3fe9c463d8929c1163759a6308c36515db57"
+    },
+    "field_order": [
+      "qid",
+      "question_hi",
+      "question_en",
+      "gold_entities",
+      "answer_qids",
+      "answer_labels",
+      "category",
+      "complexity",
+      "split"
+    ],
+    "excluded_missing_answer_list": "results/excluded_missing_answer.jsonl",
+    "excluded_missing_answer_records": 51
+  },
+  "outputs": {
+    "train": {
+      "file": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+      "ids_file": "data/processed/ids/train_ids.txt",
+      "records": 772,
+      "sha256": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca",
+      "ids_sha256": "1f68de9b6d44d813a0e5e81cab37b5e64d8410e371ac88637d630d5918f96ad3"
+    },
+    "dev": {
+      "file": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+      "ids_file": "data/processed/ids/dev_ids.txt",
+      "records": 98,
+      "sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+      "ids_sha256": "eb585ca9e7c1b7422af2a5842e0bee7de5b72f52b9e79f410d62f6d4dc869730"
+    },
+    "test": {
+      "file": "data/processed/mintaka_test_hi_multihop_entity.jsonl",
+      "ids_file": "data/processed/ids/test_ids.txt",
+      "records": 220,
+      "sha256": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+      "ids_sha256": "7279cc7ee0dd835d9e07a1ec31cb3fe9c463d8929c1163759a6308c36515db57"
+    }
+  }
+}

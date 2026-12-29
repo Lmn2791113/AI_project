@@ -1,0 +1,515 @@
+{
+  "node": 7,
+  "mode": "independent_acceptance_readonly",
+  "verdict": "通过",
+  "blocking_failures": [],
+  "started_at": "2026-12-27T17:42:24+08:00",
+  "elapsed_seconds": 68.71,
+  "work_copy": "<TMP>/n7_verify",
+  "python": "3.13.5",
+  "results": [
+    {
+      "id": "R0",
+      "title": "副本两次运行退出码",
+      "expected": "两次 rc=0",
+      "actual": "0 / 0",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D1",
+      "title": "两次运行逐字节一致（稳定产物 8 个）",
+      "expected": "0 差异",
+      "actual": "差异=无",
+      "verdict": "PASS",
+      "note": "timing/latency 设计内含耗时，一致={'timing': False, 'latency': False}，不计入稳定集"
+    },
+    {
+      "id": "D2",
+      "title": "副本复跑与工作根既有产物一致",
+      "expected": "0 差异",
+      "actual": "差异=无",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "K1",
+      "title": "官方 evaluate.py kg 指标",
+      "expected": "B1/B2/B3/P1 = 0/0/0.0918/0.0816",
+      "actual": "0.0000 / 0.0000 / 0.0918 / 0.0816",
+      "verdict": "PASS",
+      "note": "B1: 0/98；B2: 0/98；B3: 9/98；P1: 8/98"
+    },
+    {
+      "id": "K2",
+      "title": "答案池：存在 2 跳路径即入池",
+      "expected": "金标入池 38/98；池排除 4；depth2=98",
+      "actual": "入池 38/98；排除 4；depth2=98",
+      "verdict": "PASS",
+      "note": "排除=['165527c2', '2652ec2b', '9afa8edd', '9ed43646']；6 条双路径均在池=['02edf56a', '1dcacf3d', '1dd67401', '5308a78a', '795c7599', 'c0d02e79']"
+    },
+    {
+      "id": "K3",
+      "title": "失败 9 类互斥（以 P1 为准）",
+      "expected": "8+4+29+27+30=98，其余 0",
+      "actual": "{\"hit\": 8, \"no_subgraph\": 0, \"cap_dropped\": 0, \"pool_excluded\": 4, \"truncated\": 29, \"beyond_2hop_or_nontruthy\": 27, \"in_nodes_not_on_path\": 0, \"ranking_error\": 30, \"other\": 0} 合计 98",
+      "verdict": "PASS",
+      "note": "9 类重算逐条一致；排序错 30 条均在池内=True"
+    },
+    {
+      "id": "K4",
+      "title": "cap 4,000/1,200 同图同预算",
+      "expected": "0 违规；B2/B3/P1 同图；金标 cap 丢弃 0",
+      "actual": "违规 0；同图差异 0；重建差异 0；金标丢弃 {'B1': 0, 'B2': 0, 'B3': 0, 'P1': 0}",
+      "verdict": "PASS",
+      "note": "B2 均值 edges=1600.622 candidates=968.857（metrics 记录 1600.622/968.857）"
+    },
+    {
+      "id": "K5",
+      "title": "h=0 与独立 Dijkstra 失配 0",
+      "expected": "0/0/0",
+      "actual": "h对h0=0；h0对Dijkstra=0；top1代价=0",
+      "verdict": "PASS",
+      "note": "逐题对全部可达节点的 best_cost 比对，容差 1e-9"
+    },
+    {
+      "id": "K6",
+      "title": "逐节点 trace 与 expanded_count 对齐",
+      "expected": "126,947 行；逐题相等；seq/f/g/h 成立",
+      "actual": "行数 126947；runs 合计 126947；逐题不符 0",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "K7",
+      "title": "run_meta 与双指纹",
+      "expected": "fingerprint/config/数据/产物哈希全部复算一致；unversioned",
+      "actual": "指纹一致=True；run_id 一致=True；产物哈希一致=True；checks 全 pass=True",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "K8",
+      "title": "未使用 test 划分",
+      "expected": "test_set_used=false；dev 98 条",
+      "actual": "test_set_used=False；records=98",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "K9",
+      "title": "官方 vs 自实现逐条对账",
+      "expected": "四系统 agreement=true，mismatches=[]",
+      "actual": "agreement=True；mismatches={'B1': 0, 'B2': 0, 'B3': 0, 'P1': 0}",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "K10",
+      "title": "答案隔离（删 processed 答案字段复跑）",
+      "expected": "四系统 predictions 逐字节不变；answer_leak=pass",
+      "actual": "pred 不变={'B1': True, 'B2': True, 'B3': True, 'P1': True}；answer_leak=pass；rc=0",
+      "verdict": "PASS",
+      "note": "official_vs_self 在删答案后预期为 false（自实现无金标），不影响隔离判定"
+    },
+    {
+      "id": "K11",
+      "title": "单元测试",
+      "expected": "31 项通过",
+      "actual": "Ran 31 tests；rc=0",
+      "verdict": "PASS",
+      "note": ""
+    }
+  ],
+  "details": {
+    "work_copy": "<TMP>/n7_verify",
+    "python": "3.13.5",
+    "run1": {
+      "rc": 0,
+      "seconds": 20.17
+    },
+    "run2": {
+      "rc": 0,
+      "seconds": 19.48
+    },
+    "run1_stdout": "run_id: n7-20261227-b1b2b3p1-083c7faae359\nB1: Hits@1(kg)=0.0 EM=0.0 F1=0.0 覆盖=10/98 top1跳数={'1': 98} 平均耗时=0.689ms\nB2: Hits@1(kg)=0.0 EM=0.0 F1=0.0 覆盖=42/98 top1跳数={'2': 14, '1': 84} 平均耗时=6.965ms\nB3: Hits@1(kg)=0.0918 EM=0.0918 F1=0.0918 覆盖=42/98 top1跳数={'2': 54, '1': 44} 平均耗时=8.871ms\nP1: Hits@1(kg)=0.0816 EM=0.0816 F1=0.0816 覆盖=42/98 top1跳数={'2': 98} 平均耗时=15.758ms 平均扩展=1295.378\nvariant_diff: B1/B2 覆盖 10 vs 42；B2/B3 top1 差异 41 条\nchecks: determinism=pass；answer_leak=pass；astar_h0_equals_dijkstra=pass；astar_h0_top1_cost_equal=pass；cap_effective=pass；max_expansions_not_hit=pass；b2_b3_same_candidate_set=pass\n产物: results/node7_dev_metrics.json、results/node7_timing.json、results/node7_p1_astar_trace.jsonl、results/node7_run_meta.json、4 个 predictions\n",
+    "run2_stdout": "run_id: n7-20261227-b1b2b3p1-083c7faae359\nB1: Hits@1(kg)=0.0 EM=0.0 F1=0.0 覆盖=10/98 top1跳数={'1': 98} 平均耗时=0.69ms\nB2: Hits@1(kg)=0.0 EM=0.0 F1=0.0 覆盖=42/98 top1跳数={'2': 14, '1': 84} 平均耗时=7.025ms\nB3: Hits@1(kg)=0.0918 EM=0.0918 F1=0.0918 覆盖=42/98 top1跳数={'2': 54, '1': 44} 平均耗时=8.672ms\nP1: Hits@1(kg)=0.0816 EM=0.0816 F1=0.0816 覆盖=42/98 top1跳数={'2': 98} 平均耗时=15.982ms 平均扩展=1295.378\nvariant_diff: B1/B2 覆盖 10 vs 42；B2/B3 top1 差异 41 条\nchecks: determinism=pass；answer_leak=pass；astar_h0_equals_dijkstra=pass；astar_h0_top1_cost_equal=pass；cap_effective=pass；max_expansions_not_hit=pass；b2_b3_same_candidate_set=pass\n产物: results/node7_dev_metrics.json、results/node7_timing.json、results/node7_p1_astar_trace.jsonl、results/node7_run_meta.json、4 个 predictions\n",
+    "run1_hashes": {
+      "metrics": "f26c4223788f49daa5c3fcc1563e5587ee0c3d0bd2ba89015422fcc36a933f8f",
+      "failures": "73fbc30afd0e2acacd9ca8ecd7eb3bd70ab14e8dec93881b882b36aa07a42ea2",
+      "timing": "442c277fe6f16f7051f0c90e4ebb29ecfc5e439c2b1fc2747911b5703a3a27e4",
+      "latency": "eac660889a7ac1ede75354ef49338c8f5542bc0ba87cb1e6fd8066995b9bec64",
+      "trace": "55129034430ef1bd0a504e83b7b3878d6a526c5e32ff21e56d30853709058c32",
+      "runs": "cc2d84347ae30aebfa352cabcd5943d934b4c23598c0fed82b5b586b14b4a5a1",
+      "run_meta": "d08ba642426f81b1c9eaef8c0a27371dec6be6c8ef2b2632263bbdea3622e3a0",
+      "pred_b1": "d1c5fec9c3dbf185d7cc57413fee6ef3d712122bb5a153196fec2e01d6c440b0",
+      "pred_b2": "3afc5ea72d8fff1f3b6194003a10bf13bc6dc52f02b1b550f7320a196e857b6b",
+      "pred_b3": "68cf2626d0f620083be8fc1441af0ab722b81036ac8e1a7ca5bddcde327ec640",
+      "pred_p1": "1f03a3c6441e3fa84ad020fb85968964ca7a1bfe44ee3ef62a030d7e94abee74"
+    },
+    "run2_hashes": {
+      "metrics": "f26c4223788f49daa5c3fcc1563e5587ee0c3d0bd2ba89015422fcc36a933f8f",
+      "failures": "73fbc30afd0e2acacd9ca8ecd7eb3bd70ab14e8dec93881b882b36aa07a42ea2",
+      "timing": "42b649d40861c7639b8272d1b4429cb46280e740b9c564fe0a9eb70acffb1593",
+      "latency": "5587474704bbe455080106dba000d322bd06ea2bc0cad1ef5829bec6a13b8c33",
+      "trace": "55129034430ef1bd0a504e83b7b3878d6a526c5e32ff21e56d30853709058c32",
+      "runs": "cc2d84347ae30aebfa352cabcd5943d934b4c23598c0fed82b5b586b14b4a5a1",
+      "run_meta": "65aa244246e0662cc0234b3ad7c1e1f3a72700ec2f094b9f0f0e682687aacdb5",
+      "pred_b1": "d1c5fec9c3dbf185d7cc57413fee6ef3d712122bb5a153196fec2e01d6c440b0",
+      "pred_b2": "3afc5ea72d8fff1f3b6194003a10bf13bc6dc52f02b1b550f7320a196e857b6b",
+      "pred_b3": "68cf2626d0f620083be8fc1441af0ab722b81036ac8e1a7ca5bddcde327ec640",
+      "pred_p1": "1f03a3c6441e3fa84ad020fb85968964ca7a1bfe44ee3ef62a030d7e94abee74"
+    },
+    "official": {
+      "B1": {
+        "stdout": "Exact Match: 0.0000\nF1: 0.0000\nHits@1: 0.0000",
+        "parsed": {
+          "Exact Match": "0.0000",
+          "F1": "0.0000",
+          "Hits@1": "0.0000"
+        },
+        "own_hits": "0/98",
+        "expected_fraction": "0/98",
+        "subset_size": 98,
+        "rc": 0
+      },
+      "B2": {
+        "stdout": "Exact Match: 0.0000\nF1: 0.0000\nHits@1: 0.0000",
+        "parsed": {
+          "Exact Match": "0.0000",
+          "F1": "0.0000",
+          "Hits@1": "0.0000"
+        },
+        "own_hits": "0/98",
+        "expected_fraction": "0/98",
+        "subset_size": 98,
+        "rc": 0
+      },
+      "B3": {
+        "stdout": "Exact Match: 0.0918\nF1: 0.0918\nHits@1: 0.0918",
+        "parsed": {
+          "Exact Match": "0.0918",
+          "F1": "0.0918",
+          "Hits@1": "0.0918"
+        },
+        "own_hits": "9/98",
+        "expected_fraction": "9/98",
+        "subset_size": 98,
+        "rc": 0
+      },
+      "P1": {
+        "stdout": "Exact Match: 0.0816\nF1: 0.0816\nHits@1: 0.0816",
+        "parsed": {
+          "Exact Match": "0.0816",
+          "F1": "0.0816",
+          "Hits@1": "0.0816"
+        },
+        "own_hits": "8/98",
+        "expected_fraction": "8/98",
+        "subset_size": 98,
+        "rc": 0
+      }
+    },
+    "analysis_qids": 98,
+    "pool": {
+      "gold_in_pool": 38,
+      "pool_excluded": [
+        "165527c2",
+        "2652ec2b",
+        "9afa8edd",
+        "9ed43646"
+      ],
+      "pool_mode": {
+        "2": 98,
+        "1": 0
+      },
+      "pool_size_mismatch": [],
+      "both_1hop_and_2hop_gold_in_pool": [
+        "02edf56a",
+        "1dcacf3d",
+        "1dd67401",
+        "5308a78a",
+        "795c7599",
+        "c0d02e79"
+      ],
+      "per_item_gold_in_pool": 38,
+      "per_item_pool_excluded": 4
+    },
+    "failure": {
+      "B1": {
+        "counts": {
+          "hit": 0,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 37,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 24,
+          "ranking_error": 10,
+          "other": 0
+        },
+        "total": 98,
+        "recompute_mismatch": []
+      },
+      "B2": {
+        "counts": {
+          "hit": 0,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 42,
+          "other": 0
+        },
+        "total": 98,
+        "recompute_mismatch": []
+      },
+      "B3": {
+        "counts": {
+          "hit": 9,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 33,
+          "other": 0
+        },
+        "total": 98,
+        "recompute_mismatch": []
+      },
+      "P1": {
+        "counts": {
+          "hit": 8,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 4,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 30,
+          "other": 0
+        },
+        "total": 98,
+        "recompute_mismatch": []
+      }
+    },
+    "p1_ranking_error_all_in_pool": true,
+    "cap": {
+      "caps": {
+        "max_edges": 4000,
+        "max_candidates": 1200,
+        "note": "B1/B2/B3/P1 共用同一 cap（沿用节点 5 的 4,000 边 / 1,200 候选，见 plan_spec S10.1）；cap 先于排序生效。B1 只建 1 跳边，B2/B3/P1 建 1—2 跳边，三者预算口径一致。"
+      },
+      "violations": [],
+      "same_graph_mismatch": [],
+      "rebuilt_vs_per_item_mismatch": [],
+      "b1_hop2_edges": 0,
+      "b1_hop2_candidates": 0,
+      "gold_dropped_by_cap": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "P1": 0
+      },
+      "mean_edges_B2": 1600.622,
+      "mean_candidates_B2": 968.857
+    },
+    "h0": {
+      "h_vs_zero_mismatch": 0,
+      "zero_vs_dijkstra_mismatch": 0,
+      "top1_cost_mismatch": 0,
+      "sample": []
+    },
+    "trace": {
+      "lines": 126947,
+      "run_total": 126947,
+      "per_qid_mismatch": [],
+      "missing_qids": [],
+      "extra_qids": [],
+      "seq_continuous": true,
+      "f_equals_g_plus_h": true,
+      "h_equals_2_minus_depth": true,
+      "depth_within_2": true,
+      "qids": 98,
+      "metrics_expanded_total": 126947.0
+    },
+    "run_meta": {
+      "run_id": "n7-20261227-b1b2b3p1-083c7faae359",
+      "expected_run_id": "n7-20261227-b1b2b3p1-083c7faae359",
+      "fingerprint": "aaeba85ad3293c46d3c416c4f00af6100515bea25e3b564bd8168a6e12a32ebf",
+      "fingerprint_match": true,
+      "fingerprint_files": [
+        "src/pipeline/run_node7.py",
+        "src/pipeline/loader.py",
+        "src/pipeline/subgraph.py",
+        "src/pipeline/astar.py",
+        "src/pipeline/ranking.py",
+        "src/pipeline/template_answer.py",
+        "src/pipeline/evaluate.py",
+        "src/pipeline/official_metrics.py",
+        "scripts/run_node7_dev.sh"
+      ],
+      "config_sha_match": true,
+      "cues_sha_match": true,
+      "data_hashes_match": true,
+      "outputs_hashes_match": true,
+      "checks_all_pass": true,
+      "status": "success",
+      "git_state": "unversioned",
+      "git_commit": null,
+      "counts": {
+        "records": 98,
+        "systems": 4,
+        "hits": {
+          "B1": 0,
+          "B2": 0,
+          "B3": 9,
+          "P1": 8
+        },
+        "errors": {
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "P1": 0
+        }
+      }
+    },
+    "answer_isolation": {
+      "pred_identical": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "P1": true
+      },
+      "runtime_answer_leak_check": "pass",
+      "leak_run_rc": 0,
+      "leak_run_checks": {
+        "determinism": "pass",
+        "answer_leak": "pass",
+        "astar_h0_equals_dijkstra": "pass",
+        "astar_h0_top1_cost_equal": "pass",
+        "cap_effective": "pass",
+        "max_expansions_not_hit": "pass",
+        "official_metrics_available": {
+          "B1": true,
+          "B2": true,
+          "B3": true,
+          "P1": true
+        },
+        "official_vs_self": {
+          "B1": true,
+          "B2": true,
+          "B3": false,
+          "P1": false
+        },
+        "b2_b3_same_candidate_set": "pass"
+      },
+      "leak_official_vs_self": {
+        "B1": true,
+        "B2": true,
+        "B3": false,
+        "P1": false
+      },
+      "note": "删答案后自实现金标为空，B3/P1 的 official_vs_self 预期为 false（自实现 0/98 vs 官方 9/98、8/98）；但 status 聚合只统计字符串型 checks，故复跑 rc 仍为 0。判据是 predictions 逐字节不变与 checks.answer_leak=pass，两者均成立。"
+    },
+    "unit_tests": {
+      "count": 31,
+      "rc": 0,
+      "tail": "k\ntest_one_hop_has_lower_cost_but_pool_keeps_two_hop_candidates (node7_test.TestAStar.test_one_hop_has_lower_cost_but_pool_keeps_two_hop_candidates)\nS10.2 ③ + M1：A* 里 1 跳代价更低，但\"有 2 跳路径\"的节点仍入池（取 2 跳状态）。 ... ok\ntest_pool_collects_all_depth2_goals (node7_test.TestAStar.test_pool_collects_all_depth2_goals) ... ok\ntest_pool_falls_back_to_depth1 (node7_test.TestAStar.test_pool_falls_back_to_depth1) ... ok\ntest_pool_ranking_tie_break (node7_test.TestAStar.test_pool_ranking_tie_break) ... ok\ntest_shortest_path_optimal (node7_test.TestAStar.test_shortest_path_optimal) ... ok\ntest_b1_has_no_hop2_edges (node7_test.TestCap.test_b1_has_no_hop2_edges) ... ok\ntest_edge_and_candidate_cap (node7_test.TestCap.test_edge_and_candidate_cap) ... ok\ntest_shared_cap_values (node7_test.TestCap.test_shared_cap_values) ... ok\ntest_pool_excluded_precedes_ranking (node7_test.TestFailureTaxonomy.test_pool_excluded_precedes_ranking) ... ok\ntest_prediction_unchanged_when_answer_fields_change (node7_test.TestNoAnswerLeak.test_prediction_unchanged_when_answer_fields_change) ... ok\ntest_task_input_has_no_answer_fields (node7_test.TestNoAnswerLeak.test_task_input_has_no_answer_fields) ... ok\ntest_b3_cue_ranking (node7_test.TestRanking.test_b3_cue_ranking) ... ok\ntest_tie_is_stable (node7_test.TestRanking.test_tie_is_stable) ... ok\ntest_unknown_key_rejected (node7_test.TestRanking.test_unknown_key_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 0.005s\n\nOK\n"
+    },
+    "metrics_snapshot": {
+      "B1": {
+        "hits@1_official": 0.0,
+        "em_official": 0.0,
+        "f1_official": 0.0,
+        "hits@1_self": {
+          "numerator": 0,
+          "denominator": 98,
+          "value": 0.0
+        },
+        "coverage": "10/98",
+        "failure_summary": {
+          "hit": 0,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 37,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 24,
+          "ranking_error": 10,
+          "other": 0
+        }
+      },
+      "B2": {
+        "hits@1_official": 0.0,
+        "em_official": 0.0,
+        "f1_official": 0.0,
+        "hits@1_self": {
+          "numerator": 0,
+          "denominator": 98,
+          "value": 0.0
+        },
+        "coverage": "42/98",
+        "failure_summary": {
+          "hit": 0,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 42,
+          "other": 0
+        }
+      },
+      "B3": {
+        "hits@1_official": 0.0918,
+        "em_official": 0.0918,
+        "f1_official": 0.0918,
+        "hits@1_self": {
+          "numerator": 9,
+          "denominator": 98,
+          "value": 0.091837
+        },
+        "coverage": "42/98",
+        "failure_summary": {
+          "hit": 9,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 0,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 33,
+          "other": 0
+        }
+      },
+      "P1": {
+        "hits@1_official": 0.0816,
+        "em_official": 0.0816,
+        "f1_official": 0.0816,
+        "hits@1_self": {
+          "numerator": 8,
+          "denominator": 98,
+          "value": 0.081633
+        },
+        "coverage": "42/98",
+        "failure_summary": {
+          "hit": 8,
+          "no_subgraph": 0,
+          "cap_dropped": 0,
+          "pool_excluded": 4,
+          "truncated": 29,
+          "beyond_2hop_or_nontruthy": 27,
+          "in_nodes_not_on_path": 0,
+          "ranking_error": 30,
+          "other": 0
+        }
+      }
+    }
+  }
+}

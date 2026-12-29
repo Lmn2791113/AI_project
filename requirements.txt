@@ -1,0 +1,10 @@
+# 运行时与测试依赖（Python 3.13）
+# API / 前端 / 测试统一使用本清单：.venv/bin/pip install -r requirements.txt
+# 测试使用标准库 unittest，不额外需要 pytest。
+fastapi==0.141.1
+uvicorn==0.44.0
+streamlit==1.57.0
+httpx==0.28.1
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5

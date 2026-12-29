@@ -1,0 +1,399 @@
+{
+  "run_id": "n5-20261229-cuepath-v0-6ef49f033a15",
+  "node": 5,
+  "status": "success",
+  "started_at": "2026-12-29T14:30:35.076+08:00",
+  "finished_at": "2026-12-29T14:30:39.945+08:00",
+  "duration_ms": 4525,
+  "offline": true,
+  "git_commit": "0d95f59e066625cdd1a208773a4318840c1f3afc",
+  "git": {
+    "is_git_repo": true,
+    "git_commit": "0d95f59e066625cdd1a208773a4318840c1f3afc",
+    "worktree_dirty": true,
+    "code_fingerprint_sha256": "57afdc94b517c410a6d1b27929a8dcba23a41fe3c6c80f837172bbdbae8d2a89",
+    "fingerprint_files": [
+      "src/pipeline/run_node5.py",
+      "src/pipeline/loader.py",
+      "src/pipeline/subgraph.py",
+      "src/pipeline/template_answer.py",
+      "src/pipeline/evaluate.py",
+      "src/pipeline/official_metrics.py",
+      "scripts/run_node5_smoke.sh"
+    ]
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "src/pipeline/run_node5.py"
+    ],
+    "env": {
+      "OFFLINE": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONIOENCODING": "utf-8"
+    }
+  },
+  "errors": [],
+  "data_version": {
+    "manifest_version": "1.2.0",
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "data_version": {
+      "processed_files": {
+        "dev": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+        "test": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+        "train": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca"
+      },
+      "raw_files": {
+        "mintaka_train.json": "c417cdb0631ae075ff366ec814a7c09bf8542c3aeb0d2a5483e33c7a50f1dff7",
+        "mintaka_dev.json": "2970c155e656d3d869afa79137c67ba7b6c07ec17c40cdd0ffc4eacf00488148",
+        "mintaka_test.json": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+        "evaluate.py": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b"
+      }
+    },
+    "snapshot_splits": {
+      "dev": {
+        "file": "dev.jsonl",
+        "records": 98,
+        "sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+        "bytes": 5297421
+      },
+      "test": {
+        "file": "test.jsonl",
+        "records": 220,
+        "sha256": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1",
+        "bytes": 11883493
+      },
+      "train": {
+        "file": "train.jsonl",
+        "records": 772,
+        "sha256": "c5e57a6c5610363203808c5e3c1f5cacfff7e513155e03c7d1fb5fa14b576162",
+        "bytes": 41116894
+      }
+    },
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054",
+    "smoke_sha256": "d40346722b2f2f756c0a960507354135d7f7dd6228560367ffa29b5113b8c4d3",
+    "processed_sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26"
+  },
+  "snapshot_hashes": {
+    "manifest": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "labels": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054",
+    "dev": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+    "test": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1",
+    "train": "c5e57a6c5610363203808c5e3c1f5cacfff7e513155e03c7d1fb5fa14b576162"
+  },
+  "config": {
+    "path": "configs/node5_smoke.json",
+    "sha256": "8839db5c772f1700def4233756f4e59fe2ddc8783d1f89751e74d22d70b4394d",
+    "body": {
+      "config_version": "1.1.0",
+      "node": 5,
+      "name": "node5_smoke_template_v0",
+      "system_id": "cuepath-v0",
+      "offline": true,
+      "seed": 20261227,
+      "paths": {
+        "processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+        "snapshot": "data/snapshot/dev.jsonl",
+        "manifest": "data/snapshot/manifest.json",
+        "labels": "data/snapshot/labels.jsonl",
+        "smoke": "data/smoke/dev_smoke20.jsonl",
+        "official_evaluate": "data/raw/mintaka/evaluate.py",
+        "official_dev": "data/raw/mintaka/mintaka_dev.json",
+        "results_dir": "results"
+      },
+      "subgraph": {
+        "max_hops": 2,
+        "seed_source": "processed.gold_entities",
+        "dedup_seeds": true,
+        "exclude_seed_from_candidates": true,
+        "require_simple_path": true,
+        "max_edges": 4000,
+        "max_candidates": 1200,
+        "edge_order": "seed_hop1_first_then_mid_p2_o2",
+        "candidate_order": "path_support_desc_hop_asc_qid_asc",
+        "cap_note": "计划书 §4.2 要求候选子图限制节点/边数并记录上限，§6.1 要求各系统相同答案候选上限。本配置的 max_edges/max_candidates 为节点 5—6 全系统共用预算：hop1 边优先全保留（按 (p,o) 排序），剩余预算给 hop2 边（按 (mid,p2,o2) 排序）；候选按（路径支持数降序、跳数升序、QID 升序）保留前 max_candidates 个。截断候选集合会丢弃部分可达金标，属于预算副作用，逐条记入失败证据。"
+      },
+      "template_answer": {
+        "rule_id": "relation_cue_path_match_v1",
+        "spec_note": "计划书 v1.1 §4.1/§4.5 只规定'候选子图 + 模板化答案（证据路径与答案实体标签）'，未给可执行细则；本配置把首版规则写死为：印地语关系线索词典（关系别名）匹配问题 → 候选路径谓词与线索的匹配度打分 → 同分按跳数/路径支持数/QID 排序 → 用答案实体标签套模板。v1 相对 v0 的修改：多跳题优先 2 跳末跳路径（2.0），1 跳命中只给 fallback 权重（1.0），避免 1 跳 2.0 分压过 2 跳。词典为人工关系别名，不含任何金标信息；权重为常量，非学习参数。",
+        "answer_cues": [
+          {
+            "cue_id": "party",
+            "patterns": [
+              "पार्टी",
+              "दल"
+            ],
+            "predicates": [
+              "P102"
+            ],
+            "note": "政党/党派"
+          },
+          {
+            "cue_id": "legislative_body",
+            "patterns": [
+              "निकाय"
+            ],
+            "predicates": [
+              "P194"
+            ],
+            "note": "立法/法定机构"
+          },
+          {
+            "cue_id": "spouse",
+            "patterns": [
+              "पत्नी"
+            ],
+            "predicates": [
+              "P26"
+            ],
+            "note": "配偶"
+          },
+          {
+            "cue_id": "child",
+            "patterns": [
+              "बेटी",
+              "बेटा"
+            ],
+            "predicates": [
+              "P40"
+            ],
+            "note": "子女"
+          },
+          {
+            "cue_id": "father",
+            "patterns": [
+              "पिता"
+            ],
+            "predicates": [
+              "P22"
+            ],
+            "note": "父亲"
+          },
+          {
+            "cue_id": "mother",
+            "patterns": [
+              "माता"
+            ],
+            "predicates": [
+              "P25"
+            ],
+            "note": "母亲"
+          },
+          {
+            "cue_id": "author",
+            "patterns": [
+              "लिखा",
+              "लिखने",
+              "लेखक"
+            ],
+            "predicates": [
+              "P50"
+            ],
+            "note": "作者/写作"
+          },
+          {
+            "cue_id": "book",
+            "patterns": [
+              "किताब",
+              "पुस्तक"
+            ],
+            "predicates": [
+              "P800"
+            ],
+            "note": "著作"
+          },
+          {
+            "cue_id": "director",
+            "patterns": [
+              "निर्देशक"
+            ],
+            "predicates": [
+              "P57"
+            ],
+            "note": "导演"
+          },
+          {
+            "cue_id": "capital",
+            "patterns": [
+              "राजधानी"
+            ],
+            "predicates": [
+              "P36",
+              "P1376"
+            ],
+            "note": "首都/行政中心"
+          },
+          {
+            "cue_id": "mountain",
+            "patterns": [
+              "पर्वत",
+              "पहाड़",
+              "शिखर"
+            ],
+            "predicates": [
+              "P610"
+            ],
+            "note": "山峰/最高点"
+          },
+          {
+            "cue_id": "building",
+            "patterns": [
+              "इमारत"
+            ],
+            "predicates": [
+              "P610",
+              "P2048"
+            ],
+            "note": "建筑物/高度"
+          },
+          {
+            "cue_id": "country",
+            "patterns": [
+              "देश"
+            ],
+            "predicates": [
+              "P495",
+              "P27",
+              "P17"
+            ],
+            "note": "国家"
+          },
+          {
+            "cue_id": "birth",
+            "patterns": [
+              "जन्म"
+            ],
+            "predicates": [
+              "P19",
+              "P569"
+            ],
+            "note": "出生地/出生日期"
+          },
+          {
+            "cue_id": "character",
+            "patterns": [
+              "बॉस",
+              "अंटागोनिस्ट"
+            ],
+            "predicates": [
+              "P674"
+            ],
+            "note": "游戏/作品角色"
+          },
+          {
+            "cue_id": "where",
+            "patterns": [
+              "कहां",
+              "कहाँ"
+            ],
+            "predicates": [
+              "P19",
+              "P131",
+              "P276",
+              "P17"
+            ],
+            "note": "地点疑问词"
+          }
+        ],
+        "weights": {
+          "last_hop_match": 2.0,
+          "middle_hop_match": 1.0,
+          "first_hop_match": 1.0
+        },
+        "ranking": {
+          "multihop_first": true,
+          "tie_order": [
+            "score_desc",
+            "two_hop_supported_first",
+            "hop_asc",
+            "path_support_desc",
+            "qid_asc"
+          ],
+          "fallback": "无任一关系线索命中时全部候选得分为 0，按 two_hop_supported_first → hop_asc → path_support_desc → qid_asc 排序"
+        },
+        "answer_template": "{label}（{qid}）",
+        "label_langs": [
+          "hi",
+          "en",
+          "mul"
+        ],
+        "max_evidence_paths": 3
+      },
+      "evaluation": {
+        "metric": "Hits@1",
+        "mode": "kg",
+        "source": "official",
+        "official_script": "data/raw/mintaka/evaluate.py",
+        "normalize": "strip_upper",
+        "multi_answer": "any",
+        "note": "主指标由官方 evaluate.py 的 kg 模式计算（calculate_h1/calculate_em/calculate_f1）；另用自实现归一化 Hits@1 逐条对账，二者必须一致。官方 kg 模式不做大小写/空白归一，但本项目预测与金标均为规范 QID。"
+      },
+      "outputs": {
+        "metrics": "results/first_metrics.json",
+        "failures": "results/failure_cases.md",
+        "run_meta": "results/run_meta.json",
+        "predictions": "results/predictions_cuepath-v0_dev.jsonl"
+      }
+    }
+  },
+  "config_sha256": "8839db5c772f1700def4233756f4e59fe2ddc8783d1f89751e74d22d70b4394d",
+  "candidate_budget": {
+    "max_edges": 4000,
+    "max_candidates": 1200,
+    "records_capped_edges": 1,
+    "records_capped_candidates": 8,
+    "gold_dropped_by_cap": [],
+    "edges_total_sum": 33614,
+    "edges_used_sum": 33402,
+    "candidates_total_sum": 25587,
+    "candidates_kept_sum": 19336,
+    "note": "计划书 §4.2 要求候选子图限制节点/边数并记录上限，§6.1 要求各系统相同答案候选上限。本配置的 max_edges/max_candidates 为节点 5—6 全系统共用预算：hop1 边优先全保留（按 (p,o) 排序），剩余预算给 hop2 边（按 (mid,p2,o2) 排序）；候选按（路径支持数降序、跳数升序、QID 升序）保留前 max_candidates 个。截断候选集合会丢弃部分可达金标，属于预算副作用，逐条记入失败证据。"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "implementation": "cpython",
+    "platform": "linux",
+    "cwd_relative_to_root": ".",
+    "env_OFFLINE": "1",
+    "env_PYTHONHASHSEED": "0",
+    "network_used": false,
+    "pandas": "3.0.5",
+    "regex": "2026.12.10"
+  },
+  "seed": 20261227,
+  "counts": {
+    "records_expected": 20,
+    "records_run": 20,
+    "hits": 6,
+    "failures": 14,
+    "errors": 0
+  },
+  "checks": {
+    "determinism": "pass",
+    "determinism_method": "同进程内重建全部预测并比较摘要（seed/边数/候选数/排序前 10/证据路径）",
+    "answer_leak": "pass",
+    "answer_leak_method": "删去 processed 记录的 answer_qids/answer_labels 后重算，预测摘要必须完全一致",
+    "official_metrics": "pass",
+    "official_vs_self": "pass",
+    "official_internal_consistency": "pass"
+  },
+  "outputs": [
+    {
+      "path": "results/first_metrics.json",
+      "sha256": "2416ac1708b197973b42426f2daf70a2e204ad2ecc3d6d09d7db1c7d899155b7",
+      "bytes": 64703
+    },
+    {
+      "path": "results/failure_cases.md",
+      "sha256": "28e842b7d20315484f15d25a3054bda010e57fe76adf45a005c0e0cc3a80702b",
+      "bytes": 10858
+    },
+    {
+      "path": "results/predictions_cuepath-v0_dev.jsonl",
+      "sha256": "8f95616d5f911c5cabed437692a0239a43681dae2f4de6a58248c06fdf89dd7b",
+      "bytes": 8039
+    }
+  ],
+  "note": "run_meta 自身不纳入 outputs 哈希；first_metrics.json 与 failure_cases.md 不含时间戳，同代码同数据重复运行应逐字节一致；predictions jsonl 仅 latency_ms 可随运行变化。"
+}

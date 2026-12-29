@@ -1,0 +1,312 @@
+{
+  "n_resamples": 1000,
+  "seed": 20261227,
+  "ci": [
+    2.5,
+    97.5
+  ],
+  "method": "percentile",
+  "paired_by": "qid",
+  "qid_order_sha256": "14e9528801480949499405fb6de4a42125d4aed73531b8de074dcf1def9f0ff9",
+  "qid_count": 220,
+  "systems": {
+    "B0": {
+      "hits1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "em": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "f1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "B1": {
+      "hits1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364
+      },
+      "em": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364
+      },
+      "f1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364
+      }
+    },
+    "B2": {
+      "hits1": {
+        "point": 0.009091,
+        "ci_low": 0.0,
+        "ci_high": 0.022727
+      },
+      "em": {
+        "point": 0.009091,
+        "ci_low": 0.0,
+        "ci_high": 0.022727
+      },
+      "f1": {
+        "point": 0.009091,
+        "ci_low": 0.0,
+        "ci_high": 0.022727
+      }
+    },
+    "B3": {
+      "hits1": {
+        "point": 0.072727,
+        "ci_low": 0.036364,
+        "ci_high": 0.109205
+      },
+      "em": {
+        "point": 0.068182,
+        "ci_low": 0.036364,
+        "ci_high": 0.104545
+      },
+      "f1": {
+        "point": 0.071212,
+        "ci_low": 0.036364,
+        "ci_high": 0.109091
+      }
+    },
+    "P1": {
+      "hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "em": {
+        "point": 0.05,
+        "ci_low": 0.022727,
+        "ci_high": 0.077273
+      },
+      "f1": {
+        "point": 0.05303,
+        "ci_low": 0.024242,
+        "ci_high": 0.083333
+      }
+    },
+    "Full": {
+      "hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "em": {
+        "point": 0.05,
+        "ci_low": 0.022727,
+        "ci_high": 0.081818
+      },
+      "f1": {
+        "point": 0.05303,
+        "ci_low": 0.025682,
+        "ci_high": 0.084848
+      }
+    },
+    "Abl-1": {
+      "hits1": {
+        "point": 0.072727,
+        "ci_low": 0.040909,
+        "ci_high": 0.109091
+      },
+      "em": {
+        "point": 0.068182,
+        "ci_low": 0.036364,
+        "ci_high": 0.104545
+      },
+      "f1": {
+        "point": 0.071212,
+        "ci_low": 0.040909,
+        "ci_high": 0.107576
+      }
+    },
+    "Abl-2": {
+      "hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "em": {
+        "point": 0.05,
+        "ci_low": 0.022727,
+        "ci_high": 0.077273
+      },
+      "f1": {
+        "point": 0.05303,
+        "ci_low": 0.025758,
+        "ci_high": 0.083333
+      }
+    }
+  },
+  "pairs": {
+    "P1_vs_B3": {
+      "hits1": {
+        "point": -0.018182,
+        "ci_low": -0.040909,
+        "ci_high": -0.004545,
+        "ci_crosses_zero": false
+      },
+      "em": {
+        "point": -0.018182,
+        "ci_low": -0.040909,
+        "ci_high": -0.004545,
+        "ci_crosses_zero": false
+      },
+      "f1": {
+        "point": -0.018182,
+        "ci_low": -0.040909,
+        "ci_high": -0.004545,
+        "ci_crosses_zero": false
+      }
+    },
+    "B0_vs_Full": {
+      "hits1": {
+        "point": -0.054545,
+        "ci_low": -0.086364,
+        "ci_high": -0.027273,
+        "ci_crosses_zero": false
+      },
+      "em": {
+        "point": -0.05,
+        "ci_low": -0.081818,
+        "ci_high": -0.022727,
+        "ci_crosses_zero": false
+      },
+      "f1": {
+        "point": -0.05303,
+        "ci_low": -0.083371,
+        "ci_high": -0.025758,
+        "ci_crosses_zero": false
+      }
+    },
+    "B1_vs_Full": {
+      "hits1": {
+        "point": -0.036364,
+        "ci_low": -0.072727,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "em": {
+        "point": -0.031818,
+        "ci_low": -0.068182,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "f1": {
+        "point": -0.034848,
+        "ci_low": -0.071212,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      }
+    },
+    "B2_vs_Full": {
+      "hits1": {
+        "point": -0.045455,
+        "ci_low": -0.081818,
+        "ci_high": -0.013636,
+        "ci_crosses_zero": false
+      },
+      "em": {
+        "point": -0.040909,
+        "ci_low": -0.072727,
+        "ci_high": -0.009091,
+        "ci_crosses_zero": false
+      },
+      "f1": {
+        "point": -0.043939,
+        "ci_low": -0.077273,
+        "ci_high": -0.013598,
+        "ci_crosses_zero": false
+      }
+    },
+    "B3_vs_Full": {
+      "hits1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "em": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "f1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      }
+    },
+    "P1_vs_Full": {
+      "hits1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "em": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "f1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      }
+    },
+    "Abl-1_vs_Full": {
+      "hits1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "em": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "f1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      }
+    },
+    "Abl-2_vs_Full": {
+      "hits1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "em": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "f1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      }
+    }
+  }
+}

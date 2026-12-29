@@ -1,0 +1,824 @@
+{
+  "schema": "node9_acceptance_result/1.0.0",
+  "node": 9,
+  "report_generated_at": "2026-12-27T20:03:51+08:00",
+  "tester": "测试工程师（独立验收，只验证不修改）",
+  "verified_repo_commit": "8b8ff9d3c409c7e176dbd69e4eb5663dd7aa4ad0",
+  "artifact_producing_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+  "environment": {
+    "os": "Linux 6.18.5",
+    "python": "Python 3.13.5",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.1.1",
+    "offline": true,
+    "verification_copy": "<TMP>/n9v（源仓库只读副本，未改动工作根）",
+    "elapsed_note": "全部检查在副本内执行；官方评价子进程按系统各起一次"
+  },
+  "data_anchors": {
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "test_processed_sha256": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+    "test_snapshot_sha256": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054",
+    "official_evaluate_sha256": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b",
+    "config_sha256": "107a5e7c5669ff7f95a69055894a7833511e08a1ab416384cded1a9c72df562c",
+    "full_model_sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+    "abl1_model_sha256": "6e60f8a03dee25970d88eec1dc4f617fa440daec8ce11a961cb4f4e2e6379ed6",
+    "n_test_records": 220,
+    "n_official_test_records": 4000
+  },
+  "test_run": {
+    "test_run_count": 1,
+    "ledger_entries": 1,
+    "ledger_entry": {
+      "test_run_count": 1,
+      "run_id": "n9-20261227-test-16033be3d706",
+      "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+      "started_at": "2026-12-27T19:41:57.424+08:00",
+      "finished_at": "2026-12-27T19:43:05.818+08:00",
+      "records": 220,
+      "systems": 8,
+      "allow_rerun": false,
+      "source": "backfill：按 node9_run_meta.json 补录，未重新评价 test"
+    },
+    "ledger_is_backfill": true,
+    "lock_mechanism_in_code": "results/node9_test_run.lock（open(...,'x') + atexit 清理）",
+    "lock_present_now": false,
+    "second_run_guard_exit_code": 3,
+    "second_run_guard_message": "test 已评价过 1 次；二次评价必须显式 --allow-rerun",
+    "allow_rerun_counter": 2,
+    "predictions_mtime": "2026-12-27 19:43:05（原始评价窗口 19:41:57—19:43:05）",
+    "metrics_mtime": "2026-12-27 19:55:18（只读重建）",
+    "rebuild": {
+      "at": "2026-12-27T19:55:18.831+08:00",
+      "script": "src/pipeline/run_node9_rebuild.py",
+      "source_run_id": "n9-20261227-test-16033be3d706",
+      "predictions_reused": true,
+      "test_reevaluated": false,
+      "regenerated": [
+        "results/node9_metrics.json",
+        "results/node9_bootstrap.json",
+        "results/node9_efficiency.json",
+        "results/node9_main_table.md",
+        "results/node9_summary.md"
+      ]
+    }
+  },
+  "system_definitions": {
+    "B0": {
+      "rule": "gold_entities[0]",
+      "checked": "220/220 一致，空 gold 0 条",
+      "evidence_path": "[] 且 raw_score=null（设计如此）"
+    },
+    "Abl-1": {
+      "pool": "同 P1（n_candidates 220/220 相等）",
+      "no_astar": "expansions mean=0.0",
+      "ranking": "cue_score_desc→support_desc→hop_asc→qid_asc（=B3 配置）",
+      "features": [
+        "margin_rel",
+        "qa_sim"
+      ],
+      "retrain_on": "train 772（5 折 OOF，n_train 617/618）",
+      "tau": "dev 98 选定 = 0.0",
+      "path_cost": "220/220 null"
+    },
+    "Abl-2": {
+      "equals_P1": "pred_qid/evidence_path/raw_score 220/220 相同",
+      "calibrated_conf": "220/220 null"
+    },
+    "Full": {
+      "frozen_model_sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+      "tau": 0.0,
+      "ranking_equals_P1": true,
+      "calibrated_conf": "220/220 有值",
+      "abstain": "0/220"
+    }
+  },
+  "metrics": {
+    "B0": {
+      "hits@1": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "n": 220,
+      "hits_count": 0,
+      "bootstrap_hits1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": null
+    },
+    "B1": {
+      "hits@1": 0.0182,
+      "em": 0.0182,
+      "f1": 0.0182,
+      "n": 220,
+      "hits_count": 4,
+      "bootstrap_hits1": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.127273
+    },
+    "B2": {
+      "hits@1": 0.0091,
+      "em": 0.0091,
+      "f1": 0.0091,
+      "n": 220,
+      "hits_count": 2,
+      "bootstrap_hits1": {
+        "point": 0.009091,
+        "ci_low": 0.0,
+        "ci_high": 0.022727
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.431818
+    },
+    "B3": {
+      "hits@1": 0.0727,
+      "em": 0.0682,
+      "f1": 0.0712,
+      "n": 220,
+      "hits_count": 16,
+      "bootstrap_hits1": {
+        "point": 0.072727,
+        "ci_low": 0.036364,
+        "ci_high": 0.109205
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.431818
+    },
+    "P1": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220,
+      "hits_count": 12,
+      "bootstrap_hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.409091
+    },
+    "Full": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220,
+      "hits_count": 12,
+      "bootstrap_hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.409091
+    },
+    "Abl-1": {
+      "hits@1": 0.0727,
+      "em": 0.0682,
+      "f1": 0.0712,
+      "n": 220,
+      "hits_count": 16,
+      "bootstrap_hits1": {
+        "point": 0.072727,
+        "ci_low": 0.040909,
+        "ci_high": 0.109091
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.409091
+    },
+    "Abl-2": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220,
+      "hits_count": 12,
+      "bootstrap_hits1": {
+        "point": 0.054545,
+        "ci_low": 0.027273,
+        "ci_high": 0.086364
+      },
+      "abstain_rate": 0.0,
+      "answer_pool_coverage": 0.409091
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 20261227,
+    "ci": [
+      2.5,
+      97.5
+    ],
+    "method": "percentile",
+    "paired_by": "qid",
+    "qid_count": 220,
+    "qid_order_sha256": "14e9528801480949499405fb6de4a42125d4aed73531b8de074dcf1def9f0ff9",
+    "pairs": {
+      "P1_vs_B3": {
+        "point": -0.018182,
+        "ci_low": -0.040909,
+        "ci_high": -0.004545,
+        "ci_crosses_zero": false
+      },
+      "B0_vs_Full": {
+        "point": -0.054545,
+        "ci_low": -0.086364,
+        "ci_high": -0.027273,
+        "ci_crosses_zero": false
+      },
+      "B1_vs_Full": {
+        "point": -0.036364,
+        "ci_low": -0.072727,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "B2_vs_Full": {
+        "point": -0.045455,
+        "ci_low": -0.081818,
+        "ci_high": -0.013636,
+        "ci_crosses_zero": false
+      },
+      "B3_vs_Full": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "P1_vs_Full": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      },
+      "Abl-1_vs_Full": {
+        "point": 0.018182,
+        "ci_low": 0.004545,
+        "ci_high": 0.036364,
+        "ci_crosses_zero": false
+      },
+      "Abl-2_vs_Full": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true
+      }
+    },
+    "reproduced_exactly": true
+  },
+  "abl1_vs_b3": {
+    "records": 220,
+    "pred_diff_count": 9,
+    "pred_diff_qids": [
+      "04543bc3",
+      "14ee3ef7",
+      "24aca597",
+      "451704fa",
+      "6a65e36f",
+      "78a31f7a",
+      "87781622",
+      "afc0cfc2",
+      "b68627e9"
+    ],
+    "diff_on_hit_count": 0,
+    "hit_sets_identical": true,
+    "hit_count": 16,
+    "note": "同池、无 A*、B3 排序 + 两特征；差异均为非命中互换，Abl-1 相对 Full 的 +1.8pp 是排序与特征的组合效应，不可单独归因路径特征"
+  },
+  "checks": {
+    "total": 68,
+    "passed": 68,
+    "failed": [],
+    "pass_rate": 1.0,
+    "items": {
+      "test_220_records": {
+        "pass": true,
+        "detail": 220
+      },
+      "snapshot_220": {
+        "pass": true,
+        "detail": 220
+      },
+      "qid_set_B0": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_B1": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_B2": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_B3": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_P1": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_Full": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_Abl-1": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "qid_set_Abl-2": {
+        "pass": true,
+        "detail": "rows=220"
+      },
+      "B0_equals_first_gold_entity": {
+        "pass": true,
+        "detail": "mismatch=0 empty_gold=0"
+      },
+      "Abl2_equals_P1": {
+        "pass": true,
+        "detail": "pred=True path=True score=True"
+      },
+      "Abl2_uncalibrated": {
+        "pass": true,
+        "detail": "calibrated_conf 全为 null"
+      },
+      "Full_ranking_equals_P1": {
+        "pass": true,
+        "detail": null
+      },
+      "Full_calibrated_conf_present": {
+        "pass": true,
+        "detail": "n=220"
+      },
+      "Full_tau_zero": {
+        "pass": true,
+        "detail": 0.0
+      },
+      "Full_model_sha_matches_metrics": {
+        "pass": true,
+        "detail": "14f4033e9f90"
+      },
+      "Full_no_abstain": {
+        "pass": true,
+        "detail": null
+      },
+      "operating_point_infeasible": {
+        "pass": true,
+        "detail": {
+          "Full": false,
+          "Abl-1": false
+        }
+      },
+      "Abl1_no_path_cost": {
+        "pass": true,
+        "detail": "non_null=0"
+      },
+      "Abl1_depth2": {
+        "pass": true,
+        "detail": [
+          2
+        ]
+      },
+      "Abl1_calibrated_conf_present": {
+        "pass": true,
+        "detail": null
+      },
+      "Abl1_ranking_equals_B3_config": {
+        "pass": true,
+        "detail": [
+          "cue_score_desc",
+          "support_desc",
+          "hop_asc",
+          "qid_asc"
+        ]
+      },
+      "Abl1_pool_candidates_equals_P1": {
+        "pass": true,
+        "detail": null
+      },
+      "Abl1_B3_diff_9": {
+        "pass": true,
+        "detail": 9
+      },
+      "Abl1_B3_diff_qids_match_artifact": {
+        "pass": true,
+        "detail": [
+          "04543bc3",
+          "14ee3ef7",
+          "24aca597",
+          "451704fa",
+          "6a65e36f",
+          "78a31f7a",
+          "87781622",
+          "afc0cfc2",
+          "b68627e9"
+        ]
+      },
+      "Abl1_B3_diff_non_hit": {
+        "pass": true,
+        "detail": "diff_on_hit=0"
+      },
+      "Abl1_B3_hit_sets_identical": {
+        "pass": true,
+        "detail": "abl1=16 b3=16"
+      },
+      "cap_max_candidates": {
+        "pass": true,
+        "detail": 1200
+      },
+      "fairness_cap": {
+        "pass": true,
+        "detail": null
+      },
+      "fairness_same_test_snapshot": {
+        "pass": true,
+        "detail": null
+      },
+      "fairness_config_same": {
+        "pass": true,
+        "detail": null
+      },
+      "no_tuning_on_test": {
+        "pass": true,
+        "detail": null
+      },
+      "ledger_single_entry": {
+        "pass": true,
+        "detail": [
+          1
+        ]
+      },
+      "ledger_run_id_matches": {
+        "pass": true,
+        "detail": null
+      },
+      "metrics_test_run_count_1": {
+        "pass": true,
+        "detail": null
+      },
+      "rebuild_no_reeval": {
+        "pass": true,
+        "detail": null
+      },
+      "no_lock_leftover": {
+        "pass": true,
+        "detail": null
+      },
+      "official_available": {
+        "pass": true,
+        "detail": null
+      },
+      "official_stdout_vs_per_item_5e-5": {
+        "pass": true,
+        "detail": {
+          "B0": 0.0,
+          "B1": 1.8e-05,
+          "B2": 9e-06,
+          "B3": 2.7e-05,
+          "P1": 4.5e-05,
+          "Full": 4.5e-05,
+          "Abl-1": 2.7e-05,
+          "Abl-2": 4.5e-05
+        }
+      },
+      "official_hits1_B0": {
+        "pass": true,
+        "detail": 0.0
+      },
+      "official_matches_metrics_B0": {
+        "pass": true,
+        "detail": "0.0/0.0/0.0 vs 0.0/0.0/0.0"
+      },
+      "official_hits1_B1": {
+        "pass": true,
+        "detail": 0.0182
+      },
+      "official_matches_metrics_B1": {
+        "pass": true,
+        "detail": "0.0182/0.0182/0.0182 vs 0.0182/0.0182/0.0182"
+      },
+      "official_hits1_B2": {
+        "pass": true,
+        "detail": 0.0091
+      },
+      "official_matches_metrics_B2": {
+        "pass": true,
+        "detail": "0.0091/0.0091/0.0091 vs 0.0091/0.0091/0.0091"
+      },
+      "official_hits1_B3": {
+        "pass": true,
+        "detail": 0.0727
+      },
+      "official_matches_metrics_B3": {
+        "pass": true,
+        "detail": "0.0727/0.0682/0.0712 vs 0.0727/0.0682/0.0712"
+      },
+      "official_hits1_P1": {
+        "pass": true,
+        "detail": 0.0545
+      },
+      "official_matches_metrics_P1": {
+        "pass": true,
+        "detail": "0.0545/0.05/0.053 vs 0.0545/0.05/0.053"
+      },
+      "official_hits1_Full": {
+        "pass": true,
+        "detail": 0.0545
+      },
+      "official_matches_metrics_Full": {
+        "pass": true,
+        "detail": "0.0545/0.05/0.053 vs 0.0545/0.05/0.053"
+      },
+      "official_hits1_Abl-1": {
+        "pass": true,
+        "detail": 0.0727
+      },
+      "official_matches_metrics_Abl-1": {
+        "pass": true,
+        "detail": "0.0727/0.0682/0.0712 vs 0.0727/0.0682/0.0712"
+      },
+      "official_hits1_Abl-2": {
+        "pass": true,
+        "detail": 0.0545
+      },
+      "official_matches_metrics_Abl-2": {
+        "pass": true,
+        "detail": "0.0545/0.05/0.053 vs 0.0545/0.05/0.053"
+      },
+      "bootstrap_reproduced_exactly": {
+        "pass": true,
+        "detail": "mismatches=[] n=0"
+      },
+      "bootstrap_qid_order_sha": {
+        "pass": true,
+        "detail": null
+      },
+      "bootstrap_1000_paired": {
+        "pass": true,
+        "detail": null
+      },
+      "P1_vs_B3_negative_sig": {
+        "pass": true,
+        "detail": "-0.018182 [-0.040909,-0.004545] -> pp [-4.09,-0.45]"
+      },
+      "B3_vs_Full_positive_sig": {
+        "pass": true,
+        "detail": "0.018182 [0.004545,0.036364] -> pp [0.45,3.64]"
+      },
+      "failure_sums_220": {
+        "pass": true,
+        "detail": {
+          "B0": 220,
+          "B1": 220,
+          "B2": 220,
+          "B3": 220,
+          "P1": 220,
+          "Full": 220,
+          "Abl-1": 220,
+          "Abl-2": 220
+        }
+      },
+      "gold_official_equals_processed": {
+        "pass": true,
+        "detail": "mismatch=0 official_n=4000"
+      },
+      "predictions_structurally_consistent": {
+        "pass": true,
+        "detail": {
+          "B0": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "B1": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "B2": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "B3": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "P1": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "Full": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "Abl-1": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          },
+          "Abl-2": {
+            "path_end": 0,
+            "answer_text": 0,
+            "label": 0
+          }
+        }
+      },
+      "abl1_no_astar_expansions": {
+        "pass": true,
+        "detail": {
+          "abl1": 0.0,
+          "p1": 1300.895,
+          "full": 1300.895
+        }
+      },
+      "wording_no_claim_of_gain": {
+        "pass": true,
+        "detail": {}
+      },
+      "summary_states_negative_result": {
+        "pass": true,
+        "detail": null
+      },
+      "artifact_hash_selfcheck": {
+        "pass": true,
+        "detail": []
+      }
+    }
+  },
+  "test_suite": {
+    "pytest": {
+      "command": ".venv/bin/python -m pytest tests -q",
+      "collected": 82,
+      "passed": 82,
+      "failed": 0,
+      "per_file": {
+        "node5_pipeline_test.py": 14,
+        "node7_test.py": 17,
+        "node8_api_test.py": 15,
+        "node8_test.py": 20,
+        "node9_test.py": 16
+      }
+    },
+    "frontend_smoke": {
+      "command": ".venv/bin/python -m unittest tests.node8_frontend_smoke",
+      "ran": 3,
+      "ok": 3,
+      "cases": [
+        "test_full_request_reaches_backend_and_renders",
+        "test_low_confidence_or_abstain_on_unsupported_question",
+        "test_mode_switch_to_baseline"
+      ]
+    }
+  },
+  "rebuild_reproducibility": {
+    "command": ".venv/bin/python src/pipeline/run_node9_rebuild.py（副本内）",
+    "byte_identical": [
+      "node9_bootstrap.json",
+      "node9_efficiency.json",
+      "node9_main_table.md",
+      "node9_summary.md"
+    ],
+    "identical_except_timestamp": [
+      "node9_metrics.json"
+    ],
+    "note": "重建不调用官方评价、不推理；命中数与 metrics 聚合逐系统对账通过"
+  },
+  "artifact_hash_selfcheck": {
+    "outputs": 18,
+    "mismatch": [],
+    "note": "run_meta.outputs 的 sha256/bytes 与磁盘文件逐项一致"
+  },
+  "wording": {
+    "forbidden_claim_found": false,
+    "only_negated_occurrences": [
+      "results/node9_summary.md:33 不宣称方法优于基线或拒答有效"
+    ],
+    "negative_result_stated": true
+  },
+  "open_items": [
+    {
+      "id": "O1",
+      "level": "建议",
+      "title": "台账为事后补录、运行期锁在评价之后加入",
+      "detail": "node9_test_run_ledger.json 的唯一条目 source=backfill；test 评价发生在 b91c360（S1 修复前），运行期无锁。一次性由唯一 run_id、predictions mtime 19:43、rebuild.test_reevaluated=false、以及与 4b79fb9 逐位相同的指标/CI 佐证，但无法由锁自证。",
+      "impact": "不阻断；二次评价现已被台账守卫拒绝（exit=3）"
+    },
+    {
+      "id": "O2",
+      "level": "建议",
+      "title": "run_meta 的 git_commit/code_fingerprint 指向评价代码而非重建代码",
+      "detail": "run_meta.git_commit=b91c360、code_fingerprint=5022ac9d（已复算与 b91c360 一致）；metrics/main_table/summary 由 8b8ff9d 的 run_node9_rebuild.py 重生成，当前工作树代码指纹为 d40f71a5。rebuild 块已记录来源与未重评，但缺 rebuild 代码指纹/提交。",
+      "impact": "不阻断（数值经重放与原始提交逐位一致）；影响外部追溯便利性"
+    },
+    {
+      "id": "O3",
+      "level": "建议",
+      "title": "official_consistent 检查口径弱于字面含义",
+      "detail": "run_node9.py 的 checks.official_consistent 仅判断 per_item 非空；official_metrics.consistent 因官方 stdout 只打印 4 位小数，在 1e-9 容差下 7/8 系统为 False。本次按 5e-5 容差对账，8/8 一致（最大偏差见表）。",
+      "impact": "不阻断；建议在 run_meta 注明容差或直接放宽到 5e-5"
+    },
+    {
+      "id": "O4",
+      "level": "建议",
+      "title": "test 预测文件不入库",
+      "detail": ".gitignore 忽略 results/*.jsonl，8 个 predictions 与 latency 仅在本地磁盘 + run_meta 哈希；外部复核需重跑推理或依赖副本。",
+      "impact": "不阻断；建议以 .jsonl.gz 或哈希清单形式随提交留存"
+    }
+  ],
+  "conclusion": {
+    "result": "pass",
+    "summary": "4 项验收点全部满足；68/68 检查通过；未关闭项 4 项均为建议级/追溯性，不阻断",
+    "acceptance_points": [
+      {
+        "id": "1",
+        "item": "test 只评价一次 + 八系统 220 条 + 各系统定义",
+        "result": "pass"
+      },
+      {
+        "id": "2",
+        "item": "官方 kg 指标 + 配对 bootstrap CI 与显著性",
+        "result": "pass"
+      },
+      {
+        "id": "3",
+        "item": "cap/test/金标准一致、无手改、无缺行、9/220 说明、措辞纪律",
+        "result": "pass"
+      },
+      {
+        "id": "4",
+        "item": "82 项单测 + 3 项前端冒烟 + 产物哈希自校验",
+        "result": "pass"
+      }
+    ]
+  },
+  "official_recompute": {
+    "B0": {
+      "hits@1": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "n": 220
+    },
+    "B1": {
+      "hits@1": 0.0182,
+      "em": 0.0182,
+      "f1": 0.0182,
+      "n": 220
+    },
+    "B2": {
+      "hits@1": 0.0091,
+      "em": 0.0091,
+      "f1": 0.0091,
+      "n": 220
+    },
+    "B3": {
+      "hits@1": 0.0727,
+      "em": 0.0682,
+      "f1": 0.0712,
+      "n": 220
+    },
+    "P1": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220
+    },
+    "Full": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220
+    },
+    "Abl-1": {
+      "hits@1": 0.0727,
+      "em": 0.0682,
+      "f1": 0.0712,
+      "n": 220
+    },
+    "Abl-2": {
+      "hits@1": 0.0545,
+      "em": 0.05,
+      "f1": 0.053,
+      "n": 220
+    }
+  },
+  "official_rounding_deviation": {
+    "B0": 0.0,
+    "B1": 1.8e-05,
+    "B2": 9e-06,
+    "B3": 2.7e-05,
+    "P1": 4.5e-05,
+    "Full": 4.5e-05,
+    "Abl-1": 2.7e-05,
+    "Abl-2": 4.5e-05
+  }
+}

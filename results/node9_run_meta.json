@@ -1,0 +1,329 @@
+{
+  "run_id": "n9-20261227-test-16033be3d706",
+  "node": 9,
+  "split": "test",
+  "status": "success",
+  "started_at": "2026-12-27T19:41:57.424+08:00",
+  "finished_at": "2026-12-27T19:43:05.818+08:00",
+  "duration_ms": 68393,
+  "offline": true,
+  "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+  "git": {
+    "is_git_repo": true,
+    "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+    "worktree_dirty": false,
+    "code_fingerprint_sha256": "5022ac9d2a548d76b372b01e2933c3da0c497eac22840649500b73077eda1fd1",
+    "fingerprint_files": [
+      "src/pipeline/run_node9.py",
+      "src/pipeline/run_node7.py",
+      "src/pipeline/run_node8.py",
+      "src/pipeline/full.py",
+      "src/pipeline/loader.py",
+      "src/pipeline/subgraph.py",
+      "src/pipeline/astar.py",
+      "src/pipeline/ranking.py",
+      "src/pipeline/template_answer.py",
+      "src/pipeline/evaluate.py",
+      "src/pipeline/official_metrics.py",
+      "scripts/run_node9_test.sh"
+    ]
+  },
+  "seed": 20261227,
+  "command": {
+    "argv": [
+      "python",
+      "src/pipeline/run_node9.py"
+    ],
+    "env": {
+      "OFFLINE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "data": {
+    "manifest_version": "1.2.0",
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "test_processed_sha256": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+    "test_snapshot_sha256": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1",
+    "train_processed_sha256": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca",
+    "dev_processed_sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054"
+  },
+  "config": {
+    "path": "configs/node9_test.json",
+    "sha256": "107a5e7c5669ff7f95a69055894a7833511e08a1ab416384cded1a9c72df562c",
+    "body": {
+      "config_version": "1.0.0",
+      "node": 9,
+      "name": "node9_test_evaluation_and_ablation",
+      "system_id": "n9-test",
+      "offline": true,
+      "seed": 20261227,
+      "paths": {
+        "test_processed": "data/processed/mintaka_test_hi_multihop_entity.jsonl",
+        "test_snapshot": "data/snapshot/test.jsonl",
+        "train_processed": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+        "train_snapshot": "data/snapshot/train.jsonl",
+        "dev_processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+        "dev_snapshot": "data/snapshot/dev.jsonl",
+        "manifest": "data/snapshot/manifest.json",
+        "labels": "data/snapshot/labels.jsonl",
+        "official_evaluate": "data/raw/mintaka/evaluate.py",
+        "official_train": "data/raw/mintaka/mintaka_train.json",
+        "official_dev": "data/raw/mintaka/mintaka_dev.json",
+        "official_test": "data/raw/mintaka/mintaka_test.json",
+        "cues_source_config": "configs/node5_smoke.json",
+        "systems_config": "configs/node7_systems.json",
+        "full_model": "results/node8_calibration_model.json",
+        "full_dev_metrics": "results/node8_dev_metrics.json",
+        "results_dir": "results"
+      },
+      "systems": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "P1",
+        "Full",
+        "Abl-1",
+        "Abl-2"
+      ],
+      "features": {
+        "w_len": 1.0,
+        "w_rel": 1.0,
+        "margin_epsilon": 1e-09,
+        "qa_sim": {
+          "mode": "char_ngram_jaccard_plus_cue_hit",
+          "ngram": 3,
+          "label_langs": [
+            "hi",
+            "en",
+            "mul"
+          ],
+          "weight_label": 0.5,
+          "weight_cue": 0.5,
+          "normalize": "lowercase_strip_whitespace"
+        }
+      },
+      "abl1": {
+        "label": "Full 去路径：候选池同 P1 的 depth2，无 A* 路径；B3 cue→support→hop 排序；2 特征校准",
+        "features": [
+          "margin_rel",
+          "qa_sim"
+        ],
+        "candidate_pool": "depth2_then_depth1",
+        "ranking": [
+          "cue_score_desc",
+          "support_desc",
+          "hop_asc",
+          "qid_asc"
+        ],
+        "calibration": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "stratify_by": "category",
+          "C": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "scoring": "neg_log_loss",
+          "ece_bins": 5,
+          "ece_threshold": 0.05,
+          "platt_C": 1.0
+        },
+        "tau": {
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01,
+          "min_coverage": 0.6,
+          "objective": "min_answered_error",
+          "tie_break": "higher_coverage_then_lower_tau"
+        }
+      },
+      "bootstrap": {
+        "n_resamples": 1000,
+        "seed": 20261227,
+        "ci": [
+          2.5,
+          97.5
+        ],
+        "method": "percentile",
+        "paired_by": "qid",
+        "note": "按 qid 配对重采样 1,000 次；差值 CI 跨 0 只能写“未见显著差异”。"
+      },
+      "outputs": {
+        "metrics": "node9_metrics.json",
+        "bootstrap": "node9_bootstrap.json",
+        "efficiency": "node9_efficiency.json",
+        "latency": "node9_latency.jsonl",
+        "main_table": "node9_main_table.md",
+        "summary": "node9_summary.md",
+        "failure_cases": "node9_failure_cases.md",
+        "run_meta": "node9_run_meta.json",
+        "abl1_model": "node9_abl1_calibration_model.json",
+        "abl1_dev_metrics": "node9_abl1_dev_metrics.json"
+      }
+    },
+    "systems_config_sha256": "30121ae0d95f12f8598767dcf3243e5b3ee0b677744a1d64a8365fbea3f8e1be",
+    "cues_source_sha256": "8839db5c772f1700def4233756f4e59fe2ddc8783d1f89751e74d22d70b4394d"
+  },
+  "full_model": {
+    "path": "results/node8_calibration_model.json",
+    "sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+    "tau": 0.0
+  },
+  "abl1_model": {
+    "path": "results/node9_abl1_calibration_model.json",
+    "sha256": "6e60f8a03dee25970d88eec1dc4f617fa440daec8ce11a961cb4f4e2e6379ed6",
+    "tau": 0.0
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 20261227,
+    "ci": [
+      2.5,
+      97.5
+    ],
+    "method": "percentile",
+    "paired_by": "qid",
+    "note": "按 qid 配对重采样 1,000 次；差值 CI 跨 0 只能写“未见显著差异”。"
+  },
+  "counts": {
+    "records": 220,
+    "systems": 8
+  },
+  "checks": {
+    "offline": "pass",
+    "no_missing_rows": "pass",
+    "predictions_complete": "pass",
+    "official_consistent": "pass",
+    "cap_effective": "pass",
+    "max_expansions_not_hit": "pass",
+    "full_model_frozen": "pass",
+    "abl1_tau_dev_coverage": "pass",
+    "ablation2_equals_p1": "pass",
+    "test_not_used_for_tuning": "pass",
+    "bootstrap_1000": "pass",
+    "git_clean_before_run": "pass"
+  },
+  "outputs": [
+    {
+      "path": "results/node9_metrics.json",
+      "sha256": "716f72078f343644269576b045e880836cd94bf9d54096e67b8aa919d80c044c",
+      "bytes": 25862
+    },
+    {
+      "path": "results/node9_bootstrap.json",
+      "sha256": "40ec62c27c8078e1d94406ac9b702898151ca5575034ad3812d54e98684d511a",
+      "bytes": 6428
+    },
+    {
+      "path": "results/node9_main_table.md",
+      "sha256": "115d11a0c9b0183e7b9793bc6108ff6c412fe4f3c350ff57e90852e4041cea0e",
+      "bytes": 2673
+    },
+    {
+      "path": "results/node9_summary.md",
+      "sha256": "c6c02b95684c7865a634ab87b4cae8398ec68a2443802d1d6cc49e5797ed9cb8",
+      "bytes": 2682
+    },
+    {
+      "path": "results/node9_failure_cases.md",
+      "sha256": "0a8ed5c1d92c8d69d934aac50dfcac9bcfefac4143ed0c97b79b595b56b304ab",
+      "bytes": 2435
+    },
+    {
+      "path": "results/node9_efficiency.json",
+      "sha256": "f288c4e518cc9c823e9d0331afa4db8c81e11cfd1034f7555d2f78126bf1a444",
+      "bytes": 5352
+    },
+    {
+      "path": "results/node9_latency.jsonl",
+      "sha256": "f3964d84d0a452d9308e445de39cc358c9b75df8bd7066e604072f9622d98232",
+      "bytes": 227279
+    },
+    {
+      "path": "results/node9_abl1_calibration_model.json",
+      "sha256": "6e60f8a03dee25970d88eec1dc4f617fa440daec8ce11a961cb4f4e2e6379ed6",
+      "bytes": 5245
+    },
+    {
+      "path": "results/node9_abl1_dev_metrics.json",
+      "sha256": "8e8899f50c8fd4496e727197923267f0e603d4980516c1d695638b586ee153b1",
+      "bytes": 2713
+    },
+    {
+      "path": "results/predictions_b0_test.jsonl",
+      "sha256": "7ebcef80ebb9bb977bbd975a64688a3bd3dd8b6fe37fb47059c627a56ebc9c97",
+      "bytes": 86830
+    },
+    {
+      "path": "results/predictions_b1_test.jsonl",
+      "sha256": "9b360d36a7b36b0e4c8aa8559e92bfee191fec718f8e974be64e45615af3bccb",
+      "bytes": 95263
+    },
+    {
+      "path": "results/predictions_b2_test.jsonl",
+      "sha256": "b7ee87d440488e3aba8fb6661a1416c7eff5330a273640752129c9e711709d3d",
+      "bytes": 91326
+    },
+    {
+      "path": "results/predictions_b3_test.jsonl",
+      "sha256": "1fd60664c6e997b1aa45d42e79168324dfc66a7eef38a26e722f686f018ebfa7",
+      "bytes": 94146
+    },
+    {
+      "path": "results/predictions_p1_test.jsonl",
+      "sha256": "de74c8071bce99b9b5aa4bb73dd3fec308b2bfae78bbfac83c919447eef9775b",
+      "bytes": 93651
+    },
+    {
+      "path": "results/predictions_full_test.jsonl",
+      "sha256": "f42644fa8953b76105fe5a30278de06a60338f53e87484c165b5c9a4ae042823",
+      "bytes": 94854
+    },
+    {
+      "path": "results/predictions_abl1_test.jsonl",
+      "sha256": "6fab4313d3540ee3deda2946c012061db95463a6cbcc2ae6bcb66b03bc7570cd",
+      "bytes": 98538
+    },
+    {
+      "path": "results/predictions_abl2_test.jsonl",
+      "sha256": "2d37612e8b926d6332c44531e36ddf35fd3e0d1c447a2daf558ac0a9b6215256",
+      "bytes": 94311
+    },
+    {
+      "path": "results/node9_test_run_ledger.json",
+      "sha256": "5a4e76f627b6afcbe1ff4b9418865dd389e2598e0fcdd94283cbfaa142735243",
+      "bytes": 555
+    }
+  ],
+  "test_run_count": 1,
+  "test_evaluation": {
+    "split": "test",
+    "records": 220,
+    "systems": 8,
+    "official_runs": 8,
+    "once": true,
+    "note": "本次为唯一一次 test 评价；Abl-1 只用 train 校准、dev 选 τ"
+  },
+  "note": "主表与 CI 全部由本脚本生成；未手工改数；test 只评价一次。",
+  "test_run_ledger": "results/node9_test_run_ledger.json",
+  "rebuild": {
+    "at": "2026-12-27T19:55:18.831+08:00",
+    "script": "src/pipeline/run_node9_rebuild.py",
+    "source_run_id": "n9-20261227-test-16033be3d706",
+    "predictions_reused": true,
+    "test_reevaluated": false,
+    "regenerated": [
+      "results/node9_metrics.json",
+      "results/node9_bootstrap.json",
+      "results/node9_efficiency.json",
+      "results/node9_main_table.md",
+      "results/node9_summary.md"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "config_version": "1.0.0",
+  "node": 8,
+  "name": "node8_full_calibration_and_service",
+  "system_id": "n8-full",
+  "offline": true,
+  "seed": 20261227,
+  "paths": {
+    "train_processed": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+    "train_snapshot": "data/snapshot/train.jsonl",
+    "dev_processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "dev_snapshot": "data/snapshot/dev.jsonl",
+    "test_processed": "data/processed/mintaka_test_hi_multihop_entity.jsonl",
+    "test_snapshot": "data/snapshot/test.jsonl",
+    "manifest": "data/snapshot/manifest.json",
+    "labels": "data/snapshot/labels.jsonl",
+    "official_evaluate": "data/raw/mintaka/evaluate.py",
+    "official_train": "data/raw/mintaka/mintaka_train.json",
+    "official_dev": "data/raw/mintaka/mintaka_dev.json",
+    "cues_source_config": "configs/node5_smoke.json",
+    "systems_config": "configs/node7_systems.json",
+    "results_dir": "results"
+  },
+  "features": {
+    "names": ["path_cost_norm", "path_len_norm", "margin_rel", "qa_sim"],
+    "w_len": 1.0,
+    "w_rel": 1.0,
+    "margin_epsilon": 1e-09,
+    "path_len_norm": {
+      "definition": "min_path_len(candidate)/2",
+      "values": [0.5, 1.0],
+      "note": "v1.1.9 修订：取候选在 cap 后子图中的最短证据路径长度；存在 1 跳替代路径时=0.5，否则=1.0。原 len(top.path)/2 在 depth=2 池内恒为 1.0，导致该维退化。"
+    },
+    "note": "四特征固定 4 维（S10.3），不得扩维；path_cost_norm 的分母 2·(w_len+w_rel)=4 与冻结代价一致。",
+    "qa_sim": {
+      "mode": "char_ngram_jaccard_plus_cue_hit",
+      "ngram": 3,
+      "label_langs": ["hi", "en", "mul"],
+      "weight_label": 0.5,
+      "weight_cue": 0.5,
+      "normalize": "lowercase_strip_whitespace",
+      "note": "S10.3 无向量模型时的替代实现：0.5×问题与答案标签（hi→en→mul 取最大）字符 3-gram Jaccard + 0.5×top1 证据路径是否命中问题关系线索；范围 [0,1]。"
+    }
+  },
+  "calibration": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "stratify_by": "category",
+    "C": [0.01, 0.1, 1.0, 10.0],
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "scoring": "neg_log_loss",
+    "ece_bins": 5,
+    "ece_threshold": 0.05,
+    "platt_C": 1.0,
+    "note": "train 772 按 category 分层 5 折 OOF；每折内层 3 折用 neg_log_loss 选 C；OOF ECE<0.05 直接用 LR 概率，否则叠 Platt。最终模型用各折出现次数最多的 C 在全 train 上重拟合（平局取较小 C）。",
+    "tau": {
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01,
+      "min_coverage": 0.6,
+      "objective": "min_answered_error",
+      "tie_break": "higher_coverage_then_lower_tau",
+      "sensitivity_delta": 0.05,
+      "note": "dev 98 上在覆盖率≥0.6 约束下取已答错误率最低的 τ；平局取更高覆盖、再取更小 τ；输出 τ±0.05 敏感性点与全网格曲线。"
+    }
+  },
+  "service": {
+    "version": "0.1.0",
+    "host": "127.0.0.1",
+    "port": 8000,
+    "snapshot_split": "dev",
+    "snapshot_splits": ["dev", "test"],
+    "default_system": "B3",
+    "language": "hi",
+    "modes": ["B1", "B2", "B3", "P1", "Full"],
+    "full_mode_uses": "P1",
+    "log_path": "results/api_requests.jsonl",
+    "note": "默认运行链路 B3（无 A*、无校准，cue→support→hop 排序，depth2 池）；P1/Full 保留为可选开关与消融配置。dev+test 快照用于回答与节点 9 预测一致性核对。服务只读本地快照与模型产物，不联网；OFFLINE=1 强制。日志逐行追加（请求与拒答均记录）。"
+  },
+  "outputs": {
+    "metrics": "results/node8_dev_metrics.json",
+    "model": "results/node8_calibration_model.json",
+    "train_oof": "results/node8_train_oof.json",
+    "predictions": "results/predictions_full_dev.jsonl",
+    "request_log": "results/node8_request_log.jsonl",
+    "run_meta": "results/node8_run_meta.json"
+  }
+}

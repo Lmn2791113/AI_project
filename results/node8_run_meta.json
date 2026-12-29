@@ -1,0 +1,242 @@
+{
+  "run_id": "n8-20261227-full-53e33e522e12",
+  "node": 8,
+  "status": "success",
+  "started_at": "2026-12-27T18:18:24.527+08:00",
+  "finished_at": "2026-12-27T18:18:51.509+08:00",
+  "duration_ms": 26981,
+  "offline": true,
+  "git_commit": "103dd8be7cc6cad4fe8af13239113063dc75292f",
+  "git": {
+    "is_git_repo": true,
+    "git_commit": "103dd8be7cc6cad4fe8af13239113063dc75292f",
+    "worktree_dirty": false,
+    "code_fingerprint_sha256": "c6a8fa5cb842694a6cbae771c0dc7aee50947e39fe71e22c75c2511f9116c03c",
+    "fingerprint_files": [
+      "src/pipeline/run_node8.py",
+      "src/pipeline/full.py",
+      "src/pipeline/run_node7.py",
+      "src/pipeline/loader.py",
+      "src/pipeline/subgraph.py",
+      "src/pipeline/astar.py",
+      "src/pipeline/ranking.py",
+      "src/pipeline/template_answer.py",
+      "src/pipeline/evaluate.py",
+      "src/pipeline/official_metrics.py",
+      "scripts/run_node8_dev.sh"
+    ]
+  },
+  "command": {
+    "argv": [
+      "python",
+      "src/pipeline/run_node8.py"
+    ],
+    "env": {
+      "OFFLINE": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONIOENCODING": "utf-8"
+    }
+  },
+  "data_version": {
+    "manifest_version": "1.2.0",
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "train_processed_sha256": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca",
+    "dev_processed_sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+    "train_snapshot_sha256": "c5e57a6c5610363203808c5e3c1f5cacfff7e513155e03c7d1fb5fa14b576162",
+    "dev_snapshot_sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054"
+  },
+  "config": {
+    "path": "configs/node8_full.json",
+    "sha256": "f35e87650878b86f70d493a03fc019676c14290f595ec1f9ec6f5b2957c91b7c",
+    "body": {
+      "config_version": "1.0.0",
+      "node": 8,
+      "name": "node8_full_calibration_and_service",
+      "system_id": "n8-full",
+      "offline": true,
+      "seed": 20261227,
+      "paths": {
+        "train_processed": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+        "train_snapshot": "data/snapshot/train.jsonl",
+        "dev_processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+        "dev_snapshot": "data/snapshot/dev.jsonl",
+        "manifest": "data/snapshot/manifest.json",
+        "labels": "data/snapshot/labels.jsonl",
+        "official_evaluate": "data/raw/mintaka/evaluate.py",
+        "official_train": "data/raw/mintaka/mintaka_train.json",
+        "official_dev": "data/raw/mintaka/mintaka_dev.json",
+        "cues_source_config": "configs/node5_smoke.json",
+        "systems_config": "configs/node7_systems.json",
+        "results_dir": "results"
+      },
+      "features": {
+        "names": [
+          "path_cost_norm",
+          "path_len_norm",
+          "margin_rel",
+          "qa_sim"
+        ],
+        "w_len": 1.0,
+        "w_rel": 1.0,
+        "margin_epsilon": 1e-09,
+        "path_len_norm": {
+          "definition": "min_path_len(candidate)/2",
+          "values": [
+            0.5,
+            1.0
+          ],
+          "note": "v1.1.9 修订：取候选在 cap 后子图中的最短证据路径长度；存在 1 跳替代路径时=0.5，否则=1.0。原 len(top.path)/2 在 depth=2 池内恒为 1.0，导致该维退化。"
+        },
+        "note": "四特征固定 4 维（S10.3），不得扩维；path_cost_norm 的分母 2·(w_len+w_rel)=4 与冻结代价一致。",
+        "qa_sim": {
+          "mode": "char_ngram_jaccard_plus_cue_hit",
+          "ngram": 3,
+          "label_langs": [
+            "hi",
+            "en",
+            "mul"
+          ],
+          "weight_label": 0.5,
+          "weight_cue": 0.5,
+          "normalize": "lowercase_strip_whitespace",
+          "note": "S10.3 无向量模型时的替代实现：0.5×问题与答案标签（hi→en→mul 取最大）字符 3-gram Jaccard + 0.5×top1 证据路径是否命中问题关系线索；范围 [0,1]。"
+        }
+      },
+      "calibration": {
+        "outer_folds": 5,
+        "inner_folds": 3,
+        "stratify_by": "category",
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 2000,
+        "scoring": "neg_log_loss",
+        "ece_bins": 5,
+        "ece_threshold": 0.05,
+        "platt_C": 1.0,
+        "note": "train 772 按 category 分层 5 折 OOF；每折内层 3 折用 neg_log_loss 选 C；OOF ECE<0.05 直接用 LR 概率，否则叠 Platt。最终模型用各折出现次数最多的 C 在全 train 上重拟合（平局取较小 C）。",
+        "tau": {
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01,
+          "min_coverage": 0.6,
+          "objective": "min_answered_error",
+          "tie_break": "higher_coverage_then_lower_tau",
+          "sensitivity_delta": 0.05,
+          "note": "dev 98 上在覆盖率≥0.6 约束下取已答错误率最低的 τ；平局取更高覆盖、再取更小 τ；输出 τ±0.05 敏感性点与全网格曲线。"
+        }
+      },
+      "service": {
+        "version": "0.1.0",
+        "host": "127.0.0.1",
+        "port": 8000,
+        "snapshot_split": "dev",
+        "language": "hi",
+        "modes": [
+          "B1",
+          "B2",
+          "B3",
+          "P1",
+          "Full"
+        ],
+        "full_mode_uses": "P1",
+        "log_path": "results/api_requests.jsonl",
+        "note": "服务只读本地快照与模型产物，不联网；OFFLINE=1 强制。日志逐行追加（请求与拒答均记录）。"
+      },
+      "outputs": {
+        "metrics": "results/node8_dev_metrics.json",
+        "model": "results/node8_calibration_model.json",
+        "train_oof": "results/node8_train_oof.json",
+        "predictions": "results/predictions_full_dev.jsonl",
+        "request_log": "results/node8_request_log.jsonl",
+        "run_meta": "results/node8_run_meta.json"
+      }
+    },
+    "systems_config": "configs/node7_systems.json",
+    "systems_config_sha256": "30121ae0d95f12f8598767dcf3243e5b3ee0b677744a1d64a8365fbea3f8e1be",
+    "cues_source_config": "configs/node5_smoke.json",
+    "cues_source_sha256": "8839db5c772f1700def4233756f4e59fe2ddc8783d1f89751e74d22d70b4394d"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "implementation": "cpython",
+    "platform": "linux",
+    "env_OFFLINE": "1",
+    "env_PYTHONHASHSEED": "0",
+    "network_used": false,
+    "third_party_dependencies": [
+      "numpy",
+      "scikit-learn",
+      "pandas",
+      "regex"
+    ],
+    "numpy": "2.5.3",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "regex": "2026.12.10"
+  },
+  "seed": 20261227,
+  "counts": {
+    "train_records": 772,
+    "dev_records": 98,
+    "oof_positives": 28,
+    "full_answered": 98,
+    "full_abstained": 0,
+    "hit_cap": 0
+  },
+  "checks": {
+    "offline": "pass",
+    "frozen_constants": "pass",
+    "cap_effective": "pass",
+    "max_expansions_not_hit": "pass",
+    "feature_range_0_1": "pass",
+    "path_len_norm_not_degenerate": "pass",
+    "determinism_dev": "pass",
+    "answer_leak": "pass",
+    "calibration_determinism": "pass",
+    "official_vs_self_label": "pass",
+    "tau_coverage": "pass",
+    "official_metrics_available": {
+      "train": true,
+      "dev": true,
+      "full_dev": true
+    }
+  },
+  "outputs": [
+    {
+      "path": "results/node8_dev_metrics.json",
+      "sha256": "9b0e5fffff1784739df2f2358d32e9374ac1702171d071713c820cf23a1ef172",
+      "bytes": 43508
+    },
+    {
+      "path": "results/node8_calibration_model.json",
+      "sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+      "bytes": 27287
+    },
+    {
+      "path": "results/node8_train_oof.json",
+      "sha256": "9d487ce47ed8147b1a11f1b1e625f18bc77640b707ae0b696100c80c91e76094",
+      "bytes": 87176
+    },
+    {
+      "path": "results/predictions_full_dev.jsonl",
+      "sha256": "b7942395cad773c479ebacec0cfd3901bbd5fbce1c194d44e81b972016e67ffa",
+      "bytes": 43122
+    },
+    {
+      "path": "results/node8_request_log.jsonl",
+      "sha256": "b9bbe858c35330e51e59d04d14e0b08593ef37a47424219ca5f39de6d6cef876",
+      "bytes": 38534
+    }
+  ],
+  "model_sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+  "tau": 0.0,
+  "note": "run_meta 自身不纳入 outputs 哈希；metrics/train_oof/predictions/model 不含时间戳，同代码同数据重复运行应逐字节一致（模型含 dev τ，故与 tau 一致）；测试集未使用。"
+}

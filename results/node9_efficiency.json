@@ -1,0 +1,228 @@
+{
+  "split": "test",
+  "systems": {
+    "B0": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 0.005,
+        "median": 0.005,
+        "p95": 0.006,
+        "max": 0.012,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "note": "非 A* 系统记 0"
+      },
+      "path_len": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 633872
+    },
+    "B1": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 0.733,
+        "median": 0.402,
+        "p95": 2.129,
+        "max": 4.059,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "note": "非 A* 系统记 0"
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 1.0,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 633872
+    },
+    "B2": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 4.965,
+        "median": 4.746,
+        "p95": 8.854,
+        "max": 11.744,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "note": "非 A* 系统记 0"
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 1.145,
+        "median": 1.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 633872
+    },
+    "B3": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 6.401,
+        "median": 6.354,
+        "p95": 10.798,
+        "max": 14.079,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "note": "非 A* 系统记 0"
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 1.518,
+        "median": 2.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 634000
+    },
+    "P1": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 12.473,
+        "median": 10.471,
+        "p95": 21.777,
+        "max": 274.43,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 220,
+        "mean": 1300.895,
+        "median": 1102.5,
+        "p95": 2602,
+        "max": 3794
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 2.0,
+        "median": 2.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 634192
+    },
+    "Full": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 12.559,
+        "median": 10.509,
+        "p95": 20.666,
+        "max": 318.759,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 220,
+        "mean": 1300.895,
+        "median": 1102.5,
+        "p95": 2602,
+        "max": 3794
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 2.0,
+        "median": 2.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 634284
+    },
+    "Abl-1": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 8.291,
+        "median": 6.03,
+        "p95": 11.0,
+        "max": 264.497,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "note": "非 A* 系统记 0"
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 2.0,
+        "median": 2.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 634384
+    },
+    "Abl-2": {
+      "latency_ms": {
+        "n": 220,
+        "mean": 12.412,
+        "median": 10.46,
+        "p95": 21.137,
+        "max": 283.574,
+        "note": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+      },
+      "expansions": {
+        "n": 220,
+        "mean": 1300.895,
+        "median": 1102.5,
+        "p95": 2602,
+        "max": 3794
+      },
+      "path_len": {
+        "n": 220,
+        "mean": 2.0,
+        "median": 2.0,
+        "p95": 2,
+        "max": 2
+      },
+      "answered": 220,
+      "inference_rss_peak_kb": 634384
+    }
+  },
+  "process": {
+    "peak_rss_kb": 1050324,
+    "peak_rss_mb": 1025.707,
+    "definition": "resource.getrusage(RUSAGE_SELF).ru_maxrss（进程高水位，KB→MB）"
+  },
+  "notes": {
+    "rss": "process.peak_rss_kb 为进程峰值（ru_maxrss）；systems.*.inference_rss_peak_kb 为逐条推理后 VmRSS 采样峰值，二者口径不同，不可直接比较",
+    "latency": "max 可能为冷启动/GC 离群，汇报以 mean/median/p95 为主"
+  },
+  "offsets": "延迟为逐条端到端（不含进程启动）；扩展数只对 A* 系统非零"
+}

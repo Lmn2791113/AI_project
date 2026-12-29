@@ -1,0 +1,416 @@
+{
+  "root": "<TMP>/n2t/run1",
+  "passed": 51,
+  "total": 51,
+  "rate": 1.0,
+  "results": [
+    {
+      "id": "T1.1",
+      "item": "四个原始文件存在且非空",
+      "expected": "4 个文件均存在、字节数 > 0",
+      "actual": "mintaka_train.json=33642833, mintaka_dev.json=4864482, mintaka_test.json=9607585, evaluate.py=8009",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T1.2",
+      "item": "实测 SHA256 与 SHA256SUMS 一致",
+      "expected": "4/4 一致",
+      "actual": "mintaka_train.json.OK, mintaka_dev.json.OK, mintaka_test.json.OK, evaluate.py.OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T1.3",
+      "item": "实测 SHA256 与 reports/download_manifest.json 一致",
+      "expected": "4/4 一致",
+      "actual": "mintaka_train.json.OK, mintaka_dev.json.OK, mintaka_test.json.OK, evaluate.py.OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T1.4",
+      "item": "SHA256SUMS 条数 = manifest 条数 = 4",
+      "expected": "4 / 4",
+      "actual": "4 / 4",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T1.5",
+      "item": "副本 SHA256SUMS 与工作根基准完全一致",
+      "expected": "与 <WORK>/data/raw/mintaka/SHA256SUMS 相同（4 条）",
+      "actual": "副本 4 条 / 基准 4 条，完全相同",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.1",
+      "item": "三份 JSONL 行数",
+      "expected": "772 / 98 / 220",
+      "actual": "772 / 98 / 220",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.1b",
+      "item": "行数与独立复算条数一致",
+      "expected": "独立复算同值",
+      "actual": "772 / 98 / 220",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.2",
+      "item": "漏斗固定六步且顺序正确",
+      "expected": "total, cond1_hi, cond2_multihop, cond3_entity, cond4_question_entity_qid, cond5_answer_qid",
+      "actual": "total,cond1_hi,cond2_multihop,cond3_entity,cond4_question_entity_qid,cond5_answer_qid",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.3",
+      "item": "漏斗各级取交集且单调不增",
+      "expected": "逐级下降，末级 = 筛后条数",
+      "actual": "train=14000<=14000<=1400<=814<=812<=772; dev=2000<=2000<=200<=101<=100<=98; test=4000<=4000<=400<=229<=229<=220",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.4",
+      "item": "漏斗各级与独立复算一致（含 total=官方条数）",
+      "expected": "train=14000/14000/1400/814/812/772; dev=2000/2000/200/101/100/98; test=4000/4000/400/229/229/220",
+      "actual": "train=14000/14000/1400/814/812/772; dev=2000/2000/200/101/100/98; test=4000/4000/400/229/229/220",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.5",
+      "item": "官方划分条数",
+      "expected": "14000 / 2000 / 4000",
+      "actual": "14000 / 2000 / 4000",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.6",
+      "item": "排除原因为 6 个原因码且顺序 = 执行顺序（1→5）",
+      "expected": "6 个：missing_hi_translation/not_multihop/non_entity_answer/no_question_entity_qid/missing_gold_answer/no_answer_qid",
+      "actual": "6 个：missing_hi_translation/not_multihop/non_entity_answer/no_question_entity_qid/missing_gold_answer/no_answer_qid",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.7",
+      "item": "missing_gold_answer / no_answer_qid 计数",
+      "expected": "40/2/9 与 0/0/0",
+      "actual": "40/2/9 与 0/0/0",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.8",
+      "item": "各原因之和 + 保留 = 输入（互斥归因）",
+      "expected": "train 14000 / dev 2000 / test 4000",
+      "actual": "train=13228+772=14000; dev=1902+98=2000; test=3780+220=4000",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.9",
+      "item": "每个原因码与独立复算一致",
+      "expected": "train=0/12600/586/2/40/0; dev=0/1800/99/1/2/0; test=0/3600/171/0/9/0",
+      "actual": "train=0/12600/586/2/40/0; dev=0/1800/99/1/2/0; test=0/3600/171/0/9/0",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T2.10",
+      "item": "兜底规则未触发",
+      "expected": "fallback_applied=false、reason 含 \"220 >= 150\"",
+      "actual": "fallback_applied=False、reason=test=220 >= 150",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.1",
+      "item": "9 字段名称与顺序（全部记录）",
+      "expected": "qid -> question_hi -> question_en -> gold_entities -> answer_qids -> answer_labels -> category -> complexity -> split",
+      "actual": "1090 条全部匹配",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.2",
+      "item": "gold_entities 保留重复（含重复 QID 的样本数）",
+      "expected": "train 6 / dev 1 / test 2（plan_spec S2.2 第 1 条）",
+      "actual": "6 / 1 / 2",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.3",
+      "item": "gold_entities 个数分布（含重复）train 594/155/21/2",
+      "expected": "train {\"1\":594,\"2\":155,\"3\":21,\"4\":2}",
+      "actual": "{\"1\": 594, \"2\": 155, \"3\": 21, \"4\": 2}",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.4",
+      "item": "gold_entities 内容/保序与原始数据独立复算一致",
+      "expected": "逐条相同",
+      "actual": "一致",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.5",
+      "item": "gold_entities 全为 Q 开头字符串且非空",
+      "expected": "0 例违例",
+      "actual": "0 例违例",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.6",
+      "item": "answer_qids 仅 QID、非空",
+      "expected": "0 例违例",
+      "actual": "0 例违例",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.7",
+      "item": "answer_qids 内容/顺序与原始数据独立复算一致",
+      "expected": "逐条相同",
+      "actual": "一致",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.8",
+      "item": "answer_labels 键序 = answer_qids、键数相等",
+      "expected": "0 例违例",
+      "actual": "0 例违例",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.9",
+      "item": "answer_labels 值形如 {en, hi}",
+      "expected": "0 例违例",
+      "actual": "0 例违例",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.10",
+      "item": "question_hi 全 NFC、无首尾空白、非空",
+      "expected": "0 例违例",
+      "actual": "0 例违例",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.11",
+      "item": "question_hi 与原始 hi 的 NFC+strip 结果一致（逐条）",
+      "expected": "0 条差异",
+      "actual": "0 条差异",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.12",
+      "item": "category / complexity / split 取值",
+      "expected": "category ∈ 8 类；complexity 全 multihop；split 与文件名一致",
+      "actual": "train:cat=8类,cx={'multihop'},split={'train'}; dev:cat=8类,cx={'multihop'},split={'dev'}; test:cat=8类,cx={'multihop'},split={'test'}",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.13",
+      "item": "类别分布合计 = 筛后条数（8 类全列、缺失写 0）",
+      "expected": "train=58/52/118/99/108/120/108/109; dev=4/5/14/12/16/17/14/16; test=15/13/34/26/33/41/31/27",
+      "actual": "trainsum=772; devsum=98; testsum=220",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.14",
+      "item": "question_hi 含天城文码位（U+0900–U+097F）",
+      "expected": "1090 条全部命中",
+      "actual": "全部命中",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.15",
+      "item": "answer_labels 与原始 label 逐条相同（不改写）",
+      "expected": "0 条差异",
+      "actual": "一致",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T3.16",
+      "item": "answer_labels.hi 中的非天城文值（专有名词原样保留，观察项）",
+      "expected": "允许存在，但必须与原始 label 相同（不改写）",
+      "actual": "7 条，均为拉丁字母专有名词/外来词：train/Q128309=drums; train/Q128309=drums; train/Q182642=John Glenn; train/Q94=Android...",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.1",
+      "item": "qid 分划分唯一",
+      "expected": "三划分均无重复",
+      "actual": "train=True; dev=True; test=True",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.2",
+      "item": "筛选后跨划分交集",
+      "expected": "train∩dev=0 / train∩test=0 / dev∩test=0",
+      "actual": "0 / 0 / 0",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.3",
+      "item": "原始划分跨划分交集",
+      "expected": "0 / 0 / 0",
+      "actual": "0 / 0 / 0",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.4",
+      "item": "原始 id 并集 = 20000 = 各划分之和",
+      "expected": "20000",
+      "actual": "20000（和=20000，stats=20000）",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.5",
+      "item": "筛选后 id 并集 = 1090",
+      "expected": "1090",
+      "actual": "1090（stats.processed_union_ids=1090）",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T4.6",
+      "item": "筛选后 id 均为同划分原始 id 的子集（未跨划分搬样本）",
+      "expected": "三划分均成立",
+      "actual": "train=0例越界; dev=0例越界; test=0例越界",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.1",
+      "item": "data/processed/ids 三份存在、升序、内容 = JSONL 的 qid 集合",
+      "expected": "train 772 / dev 98 / test 220 行且升序一致",
+      "actual": "train:772行,升序一致; dev:98行,升序一致; test:220行,升序一致",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.2",
+      "item": "data/processed 命名符合 S2.1",
+      "expected": "mintaka_{split}_hi_multihop_entity.jsonl + ids/",
+      "actual": "ids, mintaka_dev_hi_multihop_entity.jsonl, mintaka_test_hi_multihop_entity.jsonl, mintaka_train_hi_multihop_entity.jsonl",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.3",
+      "item": "命名硬规则（全小写、下划线、无空格/破折号/中文）",
+      "expected": "全部符合",
+      "actual": "符合",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.4",
+      "item": "table1_stats.json 含 S5 全部关键块",
+      "expected": "20 个键齐备",
+      "actual": "缺失：无",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.5",
+      "item": "table1_stats.json 可解析且 md 版存在",
+      "expected": "json 可解析 + table1_stats.md 非空",
+      "actual": "json OK，md=有",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.5b",
+      "item": "table1_stats 元信息取值",
+      "expected": "language=hi；license=CC BY 4.0；repo=amazon-science/mintaka；download_date=2026-12-27 等",
+      "actual": "hi / CC BY 4.0 / https://github.com/amazon-science/mintaka / 2026-12-27",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.6",
+      "item": "complexity_types 实测 9 类",
+      "expected": "三个划分各 9 类",
+      "actual": "train=9类; dev=9类; test=9类",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.7",
+      "item": "唯一起始实体数 519/98/192",
+      "expected": "519 / 98 / 192",
+      "actual": "519 / 98 / 192（stats={'train': 519, 'dev': 98, 'test': 192}）",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.8",
+      "item": "results/excluded_missing_answer.jsonl 51 行、分划分 40/2/9",
+      "expected": "51 行（train 40 / dev 2 / test 9）",
+      "actual": "51 行（train 40 / dev 2 / test 9）",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.9",
+      "item": "excluded_missing_answer 每条含 split/qid/category",
+      "expected": "全部含三键",
+      "actual": "符合",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.10",
+      "item": "缺失答案清单 qid 与独立复算一致",
+      "expected": "51 条且集合相同",
+      "actual": "51 条，相同",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.11",
+      "item": "data/README.md 四要素（来源/许可/下载日期/SHA256）+ 筛选规则 + 筛后条数",
+      "expected": "来源、许可、下载日期、SHA256、筛选规则、筛后条数 齐备",
+      "actual": "来源=有, 许可=有, 下载日期=有, SHA256=有, 筛选规则=有, 筛后条数=有",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "T5.12",
+      "item": "data/README.md 不含个人绝对路径",
+      "expected": "不含 home 或临时目录绝对路径",
+      "actual": "home 出现 0 次，临时目录前缀出现 0 次",
+      "pass": true,
+      "note": ""
+    }
+  ]
+}

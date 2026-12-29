@@ -1,0 +1,2479 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "n5-20261229-cuepath-v0-6ef49f033a15",
+  "node": 5,
+  "stage": "smoke_end_to_end_first_metrics",
+  "dataset": {
+    "smoke_file": "data/smoke/dev_smoke20.jsonl",
+    "smoke_sha256": "d40346722b2f2f756c0a960507354135d7f7dd6228560367ffa29b5113b8c4d3",
+    "records": 20,
+    "split": "dev",
+    "seed": 20261227,
+    "processed_file": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "processed_sha256": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+    "snapshot_file": "data/snapshot/dev.jsonl",
+    "snapshot_sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "labels_sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054"
+  },
+  "metric": {
+    "name": "Hits@1",
+    "mode": "kg",
+    "source": "official data/raw/mintaka/evaluate.py（calculate_h1 / calculate_em / calculate_f1，kg 模式）",
+    "source_sha256": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b",
+    "official_command": "python3 data/raw/mintaka/evaluate.py --mode kg --path_to_test_set <tmp>/smoke20_dev_subset.json --path_to_predictions <tmp>/smoke20_predictions.json --lang hi",
+    "official_available": true,
+    "official": {
+      "hits@1": 0.3,
+      "em": 0.3,
+      "f1": 0.3,
+      "n": 20,
+      "stdout": "Exact Match: 0.3000\nF1: 0.3000\nHits@1: 0.3000",
+      "per_item_consistent": true
+    },
+    "self_implemented": {
+      "name": "Hits@1",
+      "normalize": "strip_upper",
+      "multi_answer": "any",
+      "numerator": 6,
+      "denominator": 20,
+      "value": 0.3
+    },
+    "reconciliation": {
+      "metric": "Hits@1",
+      "agreement": true,
+      "mismatches": [],
+      "note": "官方 kg 口径（精确 QID 列表匹配）与自实现 strip_upper 归一化口径逐条比对"
+    },
+    "hits@1": 0.3,
+    "em": 0.3,
+    "f1": 0.3,
+    "numerator": 6,
+    "denominator": 20,
+    "value": 0.3,
+    "candidate_coverage": {
+      "definition": "金标 QID 出现在 cap 后候选集中的样本比例（Hits@1 的结构上限）",
+      "numerator": 9,
+      "denominator": 20,
+      "value": 0.45
+    },
+    "cue_coverage": {
+      "definition": "问题命中至少一条关系线索的样本比例；另报有/无线索两组命中率",
+      "matched": 16,
+      "value": 0.8,
+      "hit_rate_with_cue": 0.375,
+      "hit_rate_without_cue": 0.0
+    }
+  },
+  "candidate_budget": {
+    "max_edges": 4000,
+    "max_candidates": 1200,
+    "records_capped_edges": 1,
+    "records_capped_candidates": 8,
+    "gold_dropped_by_cap": [],
+    "edges_total_sum": 33614,
+    "edges_used_sum": 33402,
+    "candidates_total_sum": 25587,
+    "candidates_kept_sum": 19336,
+    "note": "计划书 §4.2 要求候选子图限制节点/边数并记录上限，§6.1 要求各系统相同答案候选上限。本配置的 max_edges/max_candidates 为节点 5—6 全系统共用预算：hop1 边优先全保留（按 (p,o) 排序），剩余预算给 hop2 边（按 (mid,p2,o2) 排序）；候选按（路径支持数降序、跳数升序、QID 升序）保留前 max_candidates 个。截断候选集合会丢弃部分可达金标，属于预算副作用，逐条记入失败证据。"
+  },
+  "failure_summary": {
+    "hit": 6,
+    "no_subgraph": 0,
+    "cap_dropped": 0,
+    "pool_excluded": 0,
+    "truncated": 7,
+    "beyond_2hop_or_nontruthy": 4,
+    "in_nodes_not_on_path": 0,
+    "ranking_error": 3,
+    "other": 0
+  },
+  "config": {
+    "config_version": "1.1.0",
+    "node": 5,
+    "name": "node5_smoke_template_v0",
+    "system_id": "cuepath-v0",
+    "offline": true,
+    "seed": 20261227,
+    "paths": {
+      "processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+      "snapshot": "data/snapshot/dev.jsonl",
+      "manifest": "data/snapshot/manifest.json",
+      "labels": "data/snapshot/labels.jsonl",
+      "smoke": "data/smoke/dev_smoke20.jsonl",
+      "official_evaluate": "data/raw/mintaka/evaluate.py",
+      "official_dev": "data/raw/mintaka/mintaka_dev.json",
+      "results_dir": "results"
+    },
+    "subgraph": {
+      "max_hops": 2,
+      "seed_source": "processed.gold_entities",
+      "dedup_seeds": true,
+      "exclude_seed_from_candidates": true,
+      "require_simple_path": true,
+      "max_edges": 4000,
+      "max_candidates": 1200,
+      "edge_order": "seed_hop1_first_then_mid_p2_o2",
+      "candidate_order": "path_support_desc_hop_asc_qid_asc",
+      "cap_note": "计划书 §4.2 要求候选子图限制节点/边数并记录上限，§6.1 要求各系统相同答案候选上限。本配置的 max_edges/max_candidates 为节点 5—6 全系统共用预算：hop1 边优先全保留（按 (p,o) 排序），剩余预算给 hop2 边（按 (mid,p2,o2) 排序）；候选按（路径支持数降序、跳数升序、QID 升序）保留前 max_candidates 个。截断候选集合会丢弃部分可达金标，属于预算副作用，逐条记入失败证据。"
+    },
+    "template_answer": {
+      "rule_id": "relation_cue_path_match_v1",
+      "spec_note": "计划书 v1.1 §4.1/§4.5 只规定'候选子图 + 模板化答案（证据路径与答案实体标签）'，未给可执行细则；本配置把首版规则写死为：印地语关系线索词典（关系别名）匹配问题 → 候选路径谓词与线索的匹配度打分 → 同分按跳数/路径支持数/QID 排序 → 用答案实体标签套模板。v1 相对 v0 的修改：多跳题优先 2 跳末跳路径（2.0），1 跳命中只给 fallback 权重（1.0），避免 1 跳 2.0 分压过 2 跳。词典为人工关系别名，不含任何金标信息；权重为常量，非学习参数。",
+      "answer_cues": [
+        {
+          "cue_id": "party",
+          "patterns": [
+            "पार्टी",
+            "दल"
+          ],
+          "predicates": [
+            "P102"
+          ],
+          "note": "政党/党派"
+        },
+        {
+          "cue_id": "legislative_body",
+          "patterns": [
+            "निकाय"
+          ],
+          "predicates": [
+            "P194"
+          ],
+          "note": "立法/法定机构"
+        },
+        {
+          "cue_id": "spouse",
+          "patterns": [
+            "पत्नी"
+          ],
+          "predicates": [
+            "P26"
+          ],
+          "note": "配偶"
+        },
+        {
+          "cue_id": "child",
+          "patterns": [
+            "बेटी",
+            "बेटा"
+          ],
+          "predicates": [
+            "P40"
+          ],
+          "note": "子女"
+        },
+        {
+          "cue_id": "father",
+          "patterns": [
+            "पिता"
+          ],
+          "predicates": [
+            "P22"
+          ],
+          "note": "父亲"
+        },
+        {
+          "cue_id": "mother",
+          "patterns": [
+            "माता"
+          ],
+          "predicates": [
+            "P25"
+          ],
+          "note": "母亲"
+        },
+        {
+          "cue_id": "author",
+          "patterns": [
+            "लिखा",
+            "लिखने",
+            "लेखक"
+          ],
+          "predicates": [
+            "P50"
+          ],
+          "note": "作者/写作"
+        },
+        {
+          "cue_id": "book",
+          "patterns": [
+            "किताब",
+            "पुस्तक"
+          ],
+          "predicates": [
+            "P800"
+          ],
+          "note": "著作"
+        },
+        {
+          "cue_id": "director",
+          "patterns": [
+            "निर्देशक"
+          ],
+          "predicates": [
+            "P57"
+          ],
+          "note": "导演"
+        },
+        {
+          "cue_id": "capital",
+          "patterns": [
+            "राजधानी"
+          ],
+          "predicates": [
+            "P36",
+            "P1376"
+          ],
+          "note": "首都/行政中心"
+        },
+        {
+          "cue_id": "mountain",
+          "patterns": [
+            "पर्वत",
+            "पहाड़",
+            "शिखर"
+          ],
+          "predicates": [
+            "P610"
+          ],
+          "note": "山峰/最高点"
+        },
+        {
+          "cue_id": "building",
+          "patterns": [
+            "इमारत"
+          ],
+          "predicates": [
+            "P610",
+            "P2048"
+          ],
+          "note": "建筑物/高度"
+        },
+        {
+          "cue_id": "country",
+          "patterns": [
+            "देश"
+          ],
+          "predicates": [
+            "P495",
+            "P27",
+            "P17"
+          ],
+          "note": "国家"
+        },
+        {
+          "cue_id": "birth",
+          "patterns": [
+            "जन्म"
+          ],
+          "predicates": [
+            "P19",
+            "P569"
+          ],
+          "note": "出生地/出生日期"
+        },
+        {
+          "cue_id": "character",
+          "patterns": [
+            "बॉस",
+            "अंटागोनिस्ट"
+          ],
+          "predicates": [
+            "P674"
+          ],
+          "note": "游戏/作品角色"
+        },
+        {
+          "cue_id": "where",
+          "patterns": [
+            "कहां",
+            "कहाँ"
+          ],
+          "predicates": [
+            "P19",
+            "P131",
+            "P276",
+            "P17"
+          ],
+          "note": "地点疑问词"
+        }
+      ],
+      "weights": {
+        "last_hop_match": 2.0,
+        "middle_hop_match": 1.0,
+        "first_hop_match": 1.0
+      },
+      "ranking": {
+        "multihop_first": true,
+        "tie_order": [
+          "score_desc",
+          "two_hop_supported_first",
+          "hop_asc",
+          "path_support_desc",
+          "qid_asc"
+        ],
+        "fallback": "无任一关系线索命中时全部候选得分为 0，按 two_hop_supported_first → hop_asc → path_support_desc → qid_asc 排序"
+      },
+      "answer_template": "{label}（{qid}）",
+      "label_langs": [
+        "hi",
+        "en",
+        "mul"
+      ],
+      "max_evidence_paths": 3
+    },
+    "evaluation": {
+      "metric": "Hits@1",
+      "mode": "kg",
+      "source": "official",
+      "official_script": "data/raw/mintaka/evaluate.py",
+      "normalize": "strip_upper",
+      "multi_answer": "any",
+      "note": "主指标由官方 evaluate.py 的 kg 模式计算（calculate_h1/calculate_em/calculate_f1）；另用自实现归一化 Hits@1 逐条对账，二者必须一致。官方 kg 模式不做大小写/空白归一，但本项目预测与金标均为规范 QID。"
+    },
+    "outputs": {
+      "metrics": "results/first_metrics.json",
+      "failures": "results/failure_cases.md",
+      "run_meta": "results/run_meta.json",
+      "predictions": "results/predictions_cuepath-v0_dev.jsonl"
+    }
+  },
+  "per_item": [
+    {
+      "qid": "121be4e6",
+      "question_hi": "अमेरिका के 18वें राष्ट्रपति किस राजनितिक पार्टी से संबंधित थे?",
+      "seeds": [
+        "Q30"
+      ],
+      "snapshot": {
+        "triples": 2493,
+        "result_rows": 2000,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q30"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 2493,
+          "edges_used": 2493,
+          "edges_dropped": 0,
+          "candidates_total": 2047,
+          "candidates_kept": 1200,
+          "candidates_dropped": 847
+        },
+        "n_kept": 1200,
+        "n_hop1": 473,
+        "n_hop2": 727,
+        "matched_cues": [
+          "party"
+        ]
+      },
+      "prediction": {
+        "qid": "Q1860",
+        "label": "अंग्रेज़ी",
+        "label_lang": "hi",
+        "answer_text": "अंग्रेज़ी（Q1860）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 15,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q30",
+              "predicate": "P2936",
+              "to": "Q1860"
+            }
+          ],
+          [
+            {
+              "from": "Q30",
+              "predicate": "P150",
+              "to": "Q11703"
+            },
+            {
+              "from": "Q11703",
+              "predicate": "P2936",
+              "to": "Q1860"
+            }
+          ],
+          [
+            {
+              "from": "Q30",
+              "predicate": "P150",
+              "to": "Q11703"
+            },
+            {
+              "from": "Q11703",
+              "predicate": "P37",
+              "to": "Q1860"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q29468"
+        ],
+        "answers": [
+          {
+            "qid": "Q29468",
+            "label_en": "Republican Party",
+            "label_hi": "रिपब्लिकन पार्टी"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "16e3c6d4",
+      "question_hi": "जिस व्यक्ति की पहली किताब अ टाइम टू किल थी, उसने किस वैधानिक निकाय में काम किया था?",
+      "seeds": [
+        "Q1213715"
+      ],
+      "snapshot": {
+        "triples": 918,
+        "result_rows": 941,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q1213715"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 918,
+          "edges_used": 918,
+          "edges_dropped": 0,
+          "candidates_total": 785,
+          "candidates_kept": 785,
+          "candidates_dropped": 0
+        },
+        "n_kept": 785,
+        "n_hop1": 12,
+        "n_hop2": 773,
+        "matched_cues": [
+          "legislative_body",
+          "book"
+        ]
+      },
+      "prediction": {
+        "qid": "Q11268",
+        "label": "अमेरिकी कांग्रेस",
+        "label_lang": "hi",
+        "answer_text": "अमेरिकी कांग्रेस（Q11268）",
+        "score": 2.0,
+        "hop": 2,
+        "path_support": 1,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "legislative_body"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1213715",
+              "predicate": "P495",
+              "to": "Q30"
+            },
+            {
+              "from": "Q30",
+              "predicate": "P194",
+              "to": "Q11268"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q1525933"
+        ],
+        "answers": [
+          {
+            "qid": "Q1525933",
+            "label_en": "Mississippi House of Representatives",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "beyond_2hop_or_nontruthy",
+      "failure_label": "超出 2 跳或非 truthy"
+    },
+    {
+      "qid": "19c7c396",
+      "question_hi": "1984 वर्ल्ड सीरीज के दौरान MLB कमिश्नर कौन था?",
+      "seeds": [
+        "Q265538",
+        "Q1051088"
+      ],
+      "snapshot": {
+        "triples": 1099,
+        "result_rows": 1109,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q265538",
+          "Q1051088"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1099,
+          "edges_used": 1099,
+          "edges_dropped": 0,
+          "candidates_total": 854,
+          "candidates_kept": 854,
+          "candidates_dropped": 0
+        },
+        "n_kept": 854,
+        "n_hop1": 20,
+        "n_hop2": 834,
+        "matched_cues": []
+      },
+      "prediction": {
+        "qid": "Q30",
+        "label": "संयुक्त राज्य",
+        "label_lang": "hi",
+        "answer_text": "संयुक्त राज्य（Q30）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 14,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1051088",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q265538",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q1051088",
+              "predicate": "P1001",
+              "to": "Q1163715"
+            },
+            {
+              "from": "Q1163715",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q713746"
+        ],
+        "answers": [
+          {
+            "qid": "Q713746",
+            "label_en": "Peter Ueberroth",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "beyond_2hop_or_nontruthy",
+      "failure_label": "超出 2 跳或非 truthy"
+    },
+    {
+      "qid": "1dcacf3d",
+      "question_hi": "नवंबर 21, 1994 में रिलीज हुई गेम में दिखने वाले डॉन्की काँग के मुख्य अंटागोनिस्ट कौन हैं?",
+      "seeds": [
+        "Q12389"
+      ],
+      "snapshot": {
+        "triples": 1143,
+        "result_rows": 1148,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q12389"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1143,
+          "edges_used": 1143,
+          "edges_dropped": 0,
+          "candidates_total": 652,
+          "candidates_kept": 652,
+          "candidates_dropped": 0
+        },
+        "n_kept": 652,
+        "n_hop1": 41,
+        "n_hop2": 611,
+        "matched_cues": [
+          "character"
+        ]
+      },
+      "prediction": {
+        "qid": "Q10904385",
+        "label": "Diddy Kong",
+        "label_lang": "en",
+        "answer_text": "Diddy Kong（Q10904385）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 7,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "character"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q12389",
+              "predicate": "P1038",
+              "to": "Q10904385"
+            }
+          ],
+          [
+            {
+              "from": "Q12389",
+              "predicate": "P1441",
+              "to": "Q4803535"
+            },
+            {
+              "from": "Q4803535",
+              "predicate": "P674",
+              "to": "Q10904385"
+            }
+          ],
+          [
+            {
+              "from": "Q12389",
+              "predicate": "P1441",
+              "to": "Q54093632"
+            },
+            {
+              "from": "Q54093632",
+              "predicate": "P674",
+              "to": "Q10904385"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q3206515"
+        ],
+        "answers": [
+          {
+            "qid": "Q3206515",
+            "label_en": "King K. Rool",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 2,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q3206515"
+        ],
+        "reachable_hop1": [
+          "Q3206515"
+        ],
+        "reachable_hop2": [
+          "Q3206515"
+        ]
+      },
+      "failure_type": "ranking_error",
+      "failure_label": "排序错"
+    },
+    {
+      "qid": "3d242bf6",
+      "question_hi": "संयुक्त राज्य अमेरिका के 40वें राष्टपति की दूसरी पत्नी कौन थी?",
+      "seeds": [
+        "Q30"
+      ],
+      "snapshot": {
+        "triples": 2493,
+        "result_rows": 2000,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q30"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 2493,
+          "edges_used": 2493,
+          "edges_dropped": 0,
+          "candidates_total": 2047,
+          "candidates_kept": 1200,
+          "candidates_dropped": 847
+        },
+        "n_kept": 1200,
+        "n_hop1": 473,
+        "n_hop2": 727,
+        "matched_cues": [
+          "spouse"
+        ]
+      },
+      "prediction": {
+        "qid": "Q1860",
+        "label": "अंग्रेज़ी",
+        "label_lang": "hi",
+        "answer_text": "अंग्रेज़ी（Q1860）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 15,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q30",
+              "predicate": "P2936",
+              "to": "Q1860"
+            }
+          ],
+          [
+            {
+              "from": "Q30",
+              "predicate": "P150",
+              "to": "Q11703"
+            },
+            {
+              "from": "Q11703",
+              "predicate": "P2936",
+              "to": "Q1860"
+            }
+          ],
+          [
+            {
+              "from": "Q30",
+              "predicate": "P150",
+              "to": "Q11703"
+            },
+            {
+              "from": "Q11703",
+              "predicate": "P37",
+              "to": "Q1860"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q193426"
+        ],
+        "answers": [
+          {
+            "qid": "Q193426",
+            "label_en": "Nancy Reagan",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "40354630",
+      "question_hi": "जिस राज्य की राजधानी का नाम मॉन्टगमरि है उस राज्य में सबसे ऊँचा पर्वत कौन सा है?",
+      "seeds": [
+        "Q29364"
+      ],
+      "snapshot": {
+        "triples": 1206,
+        "result_rows": 1172,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q29364"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1206,
+          "edges_used": 1206,
+          "edges_dropped": 0,
+          "candidates_total": 1002,
+          "candidates_kept": 1002,
+          "candidates_dropped": 0
+        },
+        "n_kept": 1002,
+        "n_hop1": 36,
+        "n_hop2": 966,
+        "matched_cues": [
+          "capital",
+          "mountain"
+        ]
+      },
+      "prediction": {
+        "qid": "Q927744",
+        "label": "Cheaha Mountain",
+        "label_lang": "en",
+        "answer_text": "Cheaha Mountain（Q927744）",
+        "score": 3.0,
+        "hop": 2,
+        "path_support": 1,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "capital",
+          "mountain"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q29364",
+              "predicate": "P1376",
+              "to": "Q173"
+            },
+            {
+              "from": "Q173",
+              "predicate": "P610",
+              "to": "Q927744"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q927744"
+        ],
+        "answers": [
+          {
+            "qid": "Q927744",
+            "label_en": "Cheaha Mountain",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q927744"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q927744"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "421971a8",
+      "question_hi": "MCU में पीटर पार्कर की भूमिका निभाने वाले अभिनेता कहां से हैं?",
+      "seeds": [
+        "Q642878",
+        "Q23991129"
+      ],
+      "snapshot": {
+        "triples": 3470,
+        "result_rows": 2000,
+        "truncated_by": "rows",
+        "truncated": true,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q642878",
+          "Q23991129"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 3470,
+          "edges_used": 3470,
+          "edges_dropped": 0,
+          "candidates_total": 2112,
+          "candidates_kept": 1200,
+          "candidates_dropped": 912
+        },
+        "n_kept": 1200,
+        "n_hop1": 77,
+        "n_hop2": 1123,
+        "matched_cues": [
+          "where"
+        ]
+      },
+      "prediction": {
+        "qid": "Q30",
+        "label": "संयुक्त राज्य",
+        "label_lang": "hi",
+        "answer_text": "संयुक्त राज्य（Q30）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 39,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "where"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q23991129",
+              "predicate": "P27",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q642878",
+              "predicate": "P495",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q23991129",
+              "predicate": "P1412",
+              "to": "Q1860"
+            },
+            {
+              "from": "Q1860",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q21"
+        ],
+        "answers": [
+          {
+            "qid": "Q21",
+            "label_en": "England",
+            "label_hi": "इंग्लैण्ड"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 304,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q21"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q21"
+        ]
+      },
+      "failure_type": "ranking_error",
+      "failure_label": "排序错"
+    },
+    {
+      "qid": "447e31d9",
+      "question_hi": "महारानी एलिजाबेथ II के सबसे बड़े बेटे की पहली पत्नी कौन थी?",
+      "seeds": [
+        "Q9682"
+      ],
+      "snapshot": {
+        "triples": 1832,
+        "result_rows": 2000,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q9682"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1832,
+          "edges_used": 1832,
+          "edges_dropped": 0,
+          "candidates_total": 1303,
+          "candidates_kept": 1200,
+          "candidates_dropped": 103
+        },
+        "n_kept": 1200,
+        "n_hop1": 279,
+        "n_hop2": 921,
+        "matched_cues": [
+          "spouse"
+        ]
+      },
+      "prediction": {
+        "qid": "Q280856",
+        "label": "जॉर्ज षष्ठ",
+        "label_lang": "hi",
+        "answer_text": "जॉर्ज षष्ठ（Q280856）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 7,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "spouse"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q9682",
+              "predicate": "P22",
+              "to": "Q280856"
+            }
+          ],
+          [
+            {
+              "from": "Q9682",
+              "predicate": "P119",
+              "to": "Q114048716"
+            },
+            {
+              "from": "Q114048716",
+              "predicate": "P138",
+              "to": "Q280856"
+            }
+          ],
+          [
+            {
+              "from": "Q9682",
+              "predicate": "P138",
+              "to": "Q10633"
+            },
+            {
+              "from": "Q10633",
+              "predicate": "P26",
+              "to": "Q280856"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q9685"
+        ],
+        "answers": [
+          {
+            "qid": "Q9685",
+            "label_en": "Diana, Princess of Wales",
+            "label_hi": "डायना, वेल्स की राजकुमारी"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "463cd9b2",
+      "question_hi": "प्रथम पोस्टमास्टर जनरल को किस प्रकार के आईवियर का अविष्कार करने का श्रेय दिया गया था?",
+      "seeds": [
+        "Q20820583"
+      ],
+      "snapshot": {
+        "triples": 51,
+        "result_rows": 53,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q20820583"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 51,
+          "edges_used": 51,
+          "edges_dropped": 0,
+          "candidates_total": 37,
+          "candidates_kept": 37,
+          "candidates_dropped": 0
+        },
+        "n_kept": 37,
+        "n_hop1": 7,
+        "n_hop2": 30,
+        "matched_cues": []
+      },
+      "prediction": {
+        "qid": "Q4164871",
+        "label": "पद",
+        "label_lang": "hi",
+        "answer_text": "पद（Q4164871）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 4,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q20820583",
+              "predicate": "P31",
+              "to": "Q4164871"
+            }
+          ],
+          [
+            {
+              "from": "Q20820583",
+              "predicate": "P1382",
+              "to": "Q1501906"
+            },
+            {
+              "from": "Q1501906",
+              "predicate": "P31",
+              "to": "Q4164871"
+            }
+          ],
+          [
+            {
+              "from": "Q20820583",
+              "predicate": "P279",
+              "to": "Q1501906"
+            },
+            {
+              "from": "Q1501906",
+              "predicate": "P31",
+              "to": "Q4164871"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q858340"
+        ],
+        "answers": [
+          {
+            "qid": "Q858340",
+            "label_en": "bifocal lens",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "beyond_2hop_or_nontruthy",
+      "failure_label": "超出 2 跳或非 truthy"
+    },
+    {
+      "qid": "5308a78a",
+      "question_hi": "मूल कैसलवानिया गेम में अंतिम बॉस कौन है?",
+      "seeds": [
+        "Q2515184"
+      ],
+      "snapshot": {
+        "triples": 1075,
+        "result_rows": 1049,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q2515184"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1075,
+          "edges_used": 1075,
+          "edges_dropped": 0,
+          "candidates_total": 836,
+          "candidates_kept": 836,
+          "candidates_dropped": 0
+        },
+        "n_kept": 836,
+        "n_hop1": 43,
+        "n_hop2": 793,
+        "matched_cues": [
+          "character"
+        ]
+      },
+      "prediction": {
+        "qid": "Q3266236",
+        "label": "काउंट ड्रैकुला",
+        "label_lang": "hi",
+        "answer_text": "काउंट ड्रैकुला（Q3266236）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 3,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "character"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q2515184",
+              "predicate": "P941",
+              "to": "Q3266236"
+            }
+          ],
+          [
+            {
+              "from": "Q2515184",
+              "predicate": "P941",
+              "to": "Q41542"
+            },
+            {
+              "from": "Q41542",
+              "predicate": "P138",
+              "to": "Q3266236"
+            }
+          ],
+          [
+            {
+              "from": "Q2515184",
+              "predicate": "P941",
+              "to": "Q41542"
+            },
+            {
+              "from": "Q41542",
+              "predicate": "P674",
+              "to": "Q3266236"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q3266236"
+        ],
+        "answers": [
+          {
+            "qid": "Q3266236",
+            "label_en": "Count Dracula",
+            "label_hi": "काउंट ड्रैकुला"
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q3266236"
+        ],
+        "reachable_hop1": [
+          "Q3266236"
+        ],
+        "reachable_hop2": [
+          "Q3266236"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "6c31f76d",
+      "question_hi": "Desert Storm के दौरान, अमेरिकी राष्ट्रपति रहने वाले शख़्स का संबंध किस दल से था?",
+      "seeds": [
+        "Q2349281",
+        "Q11696"
+      ],
+      "snapshot": {
+        "triples": 1289,
+        "result_rows": 47,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q2349281",
+          "Q11696"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1289,
+          "edges_used": 1289,
+          "edges_dropped": 0,
+          "candidates_total": 1072,
+          "candidates_kept": 1072,
+          "candidates_dropped": 0
+        },
+        "n_kept": 1072,
+        "n_hop1": 37,
+        "n_hop2": 1035,
+        "matched_cues": [
+          "party"
+        ]
+      },
+      "prediction": {
+        "qid": "Q29468",
+        "label": "रिपब्लिकन पार्टी",
+        "label_lang": "hi",
+        "answer_text": "रिपब्लिकन पार्टी（Q29468）",
+        "score": 2.0,
+        "hop": 2,
+        "path_support": 1,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "party"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q11696",
+              "predicate": "P1308",
+              "to": "Q22686"
+            },
+            {
+              "from": "Q22686",
+              "predicate": "P102",
+              "to": "Q29468"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q29468"
+        ],
+        "answers": [
+          {
+            "qid": "Q29468",
+            "label_en": "Republican Party",
+            "label_hi": "रिपब्लिकन पार्टी"
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q29468"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q29468"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "72b9ea0d",
+      "question_hi": "हिरोशिमा और नागासाकी की परमाणु बमबारी के दौरान अमेरिकी राष्ट्रपति किस पार्टी से संबंधित थे?",
+      "seeds": [
+        "Q11696",
+        "Q34664",
+        "Q38234"
+      ],
+      "snapshot": {
+        "triples": 4212,
+        "result_rows": 1729,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q11696",
+          "Q34664",
+          "Q38234"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 4212,
+          "edges_used": 4000,
+          "edges_dropped": 212,
+          "candidates_total": 2920,
+          "candidates_kept": 1200,
+          "candidates_dropped": 1720
+        },
+        "n_kept": 1200,
+        "n_hop1": 76,
+        "n_hop2": 1124,
+        "matched_cues": [
+          "party"
+        ]
+      },
+      "prediction": {
+        "qid": "Q17",
+        "label": "जापान",
+        "label_lang": "hi",
+        "answer_text": "जापान（Q17）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 104,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q34664",
+              "predicate": "P17",
+              "to": "Q17"
+            }
+          ],
+          [
+            {
+              "from": "Q38234",
+              "predicate": "P17",
+              "to": "Q17"
+            }
+          ],
+          [
+            {
+              "from": "Q11696",
+              "predicate": "P1001",
+              "to": "Q30"
+            },
+            {
+              "from": "Q30",
+              "predicate": "P530",
+              "to": "Q17"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q29552"
+        ],
+        "answers": [
+          {
+            "qid": "Q29552",
+            "label_en": "Democratic Party",
+            "label_hi": "डेमोक्रैटिक पार्टी"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "7329c676",
+      "question_hi": "अ टाइम टू किल को प्रकाशित करने के बाद, उसके लेखक ने तुरन्त किस किताब पर काम करना शुरू कर दिया था?",
+      "seeds": [
+        "Q1213715"
+      ],
+      "snapshot": {
+        "triples": 918,
+        "result_rows": 941,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q1213715"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 918,
+          "edges_used": 918,
+          "edges_dropped": 0,
+          "candidates_total": 785,
+          "candidates_kept": 785,
+          "candidates_dropped": 0
+        },
+        "n_kept": 785,
+        "n_hop1": 12,
+        "n_hop2": 773,
+        "matched_cues": [
+          "author",
+          "book"
+        ]
+      },
+      "prediction": {
+        "qid": "Q1212467",
+        "label": "The Firm",
+        "label_lang": "en",
+        "answer_text": "The Firm（Q1212467）",
+        "score": 3.0,
+        "hop": 2,
+        "path_support": 1,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "author",
+          "book"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1213715",
+              "predicate": "P50",
+              "to": "Q106465"
+            },
+            {
+              "from": "Q106465",
+              "predicate": "P800",
+              "to": "Q1212467"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q1212467"
+        ],
+        "answers": [
+          {
+            "qid": "Q1212467",
+            "label_en": "The Firm",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q1212467"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q1212467"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "795c7599",
+      "question_hi": "उन किताबों को किसने लिखा था जिसपर HBO का गेम ऑफ़ थ्रोन्स कार्यक्रम आधारित था?",
+      "seeds": [
+        "Q23633",
+        "Q45875"
+      ],
+      "snapshot": {
+        "triples": 1868,
+        "result_rows": 1486,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q23633",
+          "Q45875"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1868,
+          "edges_used": 1868,
+          "edges_dropped": 0,
+          "candidates_total": 1413,
+          "candidates_kept": 1200,
+          "candidates_dropped": 213
+        },
+        "n_kept": 1200,
+        "n_hop1": 52,
+        "n_hop2": 1148,
+        "matched_cues": [
+          "author"
+        ]
+      },
+      "prediction": {
+        "qid": "Q181677",
+        "label": "जॉर्ज आर आर मार्टिन",
+        "label_lang": "hi",
+        "answer_text": "जॉर्ज आर आर मार्टिन（Q181677）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 17,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "author"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q45875",
+              "predicate": "P50",
+              "to": "Q181677"
+            }
+          ],
+          [
+            {
+              "from": "Q45875",
+              "predicate": "P1434",
+              "to": "Q2461698"
+            },
+            {
+              "from": "Q2461698",
+              "predicate": "P170",
+              "to": "Q181677"
+            }
+          ],
+          [
+            {
+              "from": "Q45875",
+              "predicate": "P4969",
+              "to": "Q23572"
+            },
+            {
+              "from": "Q23572",
+              "predicate": "P1431",
+              "to": "Q181677"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q181677"
+        ],
+        "answers": [
+          {
+            "qid": "Q181677",
+            "label_en": "George R. R. Martin",
+            "label_hi": "जॉर्ज आर आर मार्टिन"
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q181677"
+        ],
+        "reachable_hop1": [
+          "Q181677"
+        ],
+        "reachable_hop2": [
+          "Q181677"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "9fb558f2",
+      "question_hi": "टॉकिंग हेड्स के मुख्य गायक का जन्म किस देश में हुआ था?",
+      "seeds": [
+        "Q205001"
+      ],
+      "snapshot": {
+        "triples": 1088,
+        "result_rows": 1173,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q205001"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1088,
+          "edges_used": 1088,
+          "edges_dropped": 0,
+          "candidates_total": 908,
+          "candidates_kept": 908,
+          "candidates_dropped": 0
+        },
+        "n_kept": 908,
+        "n_hop1": 27,
+        "n_hop2": 881,
+        "matched_cues": [
+          "country",
+          "birth"
+        ]
+      },
+      "prediction": {
+        "qid": "Q30",
+        "label": "संयुक्त राज्य",
+        "label_lang": "hi",
+        "answer_text": "संयुक्त राज्य（Q30）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 15,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "country"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q205001",
+              "predicate": "P495",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q205001",
+              "predicate": "P136",
+              "to": "Q187760"
+            },
+            {
+              "from": "Q187760",
+              "predicate": "P495",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q205001",
+              "predicate": "P166",
+              "to": "Q1065651"
+            },
+            {
+              "from": "Q1065651",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q22"
+        ],
+        "answers": [
+          {
+            "qid": "Q22",
+            "label_en": "Scotland",
+            "label_hi": "स्कॉटलैण्ड"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "beyond_2hop_or_nontruthy",
+      "failure_label": "超出 2 跳或非 truthy"
+    },
+    {
+      "qid": "a896bab1",
+      "question_hi": "LSU और अल्बामा में राष्ट्रिय खिताब जीतनेवाले कोच ने NFL में किसे कोच किया?",
+      "seeds": [
+        "Q1521725",
+        "Q1215884",
+        "Q173"
+      ],
+      "snapshot": {
+        "triples": 2364,
+        "result_rows": 806,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q1521725",
+          "Q1215884",
+          "Q173"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 2364,
+          "edges_used": 2364,
+          "edges_dropped": 0,
+          "candidates_total": 1841,
+          "candidates_kept": 1200,
+          "candidates_dropped": 641
+        },
+        "n_kept": 1200,
+        "n_hop1": 181,
+        "n_hop2": 1019,
+        "matched_cues": []
+      },
+      "prediction": {
+        "qid": "Q30",
+        "label": "संयुक्त राज्य",
+        "label_lang": "hi",
+        "answer_text": "संयुक्त राज्य（Q30）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 56,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1215884",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q1521725",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q173",
+              "predicate": "P131",
+              "to": "Q30"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q223243"
+        ],
+        "answers": [
+          {
+            "qid": "Q223243",
+            "label_en": "Miami Dolphins",
+            "label_hi": "मियामी डॉलफिन्स"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "b5d64c8f",
+      "question_hi": "\"रोअर\" इस गाने के गायक की बेटी कौन है?",
+      "seeds": [
+        "Q14559271"
+      ],
+      "snapshot": {
+        "triples": 1196,
+        "result_rows": 1537,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q14559271"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1196,
+          "edges_used": 1196,
+          "edges_dropped": 0,
+          "candidates_total": 987,
+          "candidates_kept": 987,
+          "candidates_dropped": 0
+        },
+        "n_kept": 987,
+        "n_hop1": 20,
+        "n_hop2": 967,
+        "matched_cues": [
+          "child"
+        ]
+      },
+      "prediction": {
+        "qid": "Q98686743",
+        "label": "Daisy Bloom",
+        "label_lang": "en",
+        "answer_text": "Daisy Bloom（Q98686743）",
+        "score": 2.0,
+        "hop": 2,
+        "path_support": 3,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "child"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q14559271",
+              "predicate": "P162",
+              "to": "Q42493"
+            },
+            {
+              "from": "Q42493",
+              "predicate": "P40",
+              "to": "Q98686743"
+            }
+          ],
+          [
+            {
+              "from": "Q14559271",
+              "predicate": "P175",
+              "to": "Q42493"
+            },
+            {
+              "from": "Q42493",
+              "predicate": "P40",
+              "to": "Q98686743"
+            }
+          ],
+          [
+            {
+              "from": "Q14559271",
+              "predicate": "P86",
+              "to": "Q42493"
+            },
+            {
+              "from": "Q42493",
+              "predicate": "P40",
+              "to": "Q98686743"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q98686743"
+        ],
+        "answers": [
+          {
+            "qid": "Q98686743",
+            "label_en": "Daisy Dove Bloom",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": true,
+      "metrics": {
+        "hits1_official": 1,
+        "em_official": 1,
+        "f1_official": 1.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 1,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q98686743"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q98686743"
+        ]
+      },
+      "failure_type": "hit",
+      "failure_label": "命中"
+    },
+    {
+      "qid": "c395ab46",
+      "question_hi": "वह उम्मीदवार जो अमेरिका के 44वें राष्ट्रपति बने, उन्होंने राष्ट्रपति पद के अपने पहले अभियान के लिए किस Madden NFL गेम में विज्ञापन चलाए?",
+      "seeds": [
+        "Q1883234",
+        "Q30"
+      ],
+      "snapshot": {
+        "triples": 2659,
+        "result_rows": 173,
+        "truncated_by": "both",
+        "truncated": true,
+        "neighbor_capped": true,
+        "seed_qids": [
+          "Q1883234",
+          "Q30"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 2659,
+          "edges_used": 2659,
+          "edges_dropped": 0,
+          "candidates_total": 2168,
+          "candidates_kept": 1200,
+          "candidates_dropped": 968
+        },
+        "n_kept": 1200,
+        "n_hop1": 481,
+        "n_hop2": 719,
+        "matched_cues": []
+      },
+      "prediction": {
+        "qid": "Q19047539",
+        "label": "Collier's New Encyclopedia, 1921",
+        "label_lang": "en",
+        "answer_text": "Collier's New Encyclopedia, 1921（Q19047539）",
+        "score": 0.0,
+        "hop": 1,
+        "path_support": 17,
+        "two_hop_supported": false,
+        "matched_cues": [],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q30",
+              "predicate": "P1343",
+              "to": "Q19047539"
+            }
+          ],
+          [
+            {
+              "from": "Q1883234",
+              "predicate": "P840",
+              "to": "Q61"
+            },
+            {
+              "from": "Q61",
+              "predicate": "P1343",
+              "to": "Q19047539"
+            }
+          ],
+          [
+            {
+              "from": "Q30",
+              "predicate": "P150",
+              "to": "Q1166"
+            },
+            {
+              "from": "Q1166",
+              "predicate": "P1343",
+              "to": "Q19047539"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q2758526"
+        ],
+        "answers": [
+          {
+            "qid": "Q2758526",
+            "label_en": "Madden NFL 09",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "c75eff9f",
+      "question_hi": "Rhode Island की राजधानी में सबसे ऊँची इमारत कौन सी है?",
+      "seeds": [
+        "Q1387"
+      ],
+      "snapshot": {
+        "triples": 1493,
+        "result_rows": 2000,
+        "truncated_by": "rows",
+        "truncated": true,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q1387"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 1493,
+          "edges_used": 1493,
+          "edges_dropped": 0,
+          "candidates_total": 1145,
+          "candidates_kept": 1145,
+          "candidates_dropped": 0
+        },
+        "n_kept": 1145,
+        "n_hop1": 63,
+        "n_hop2": 1082,
+        "matched_cues": [
+          "capital",
+          "building"
+        ]
+      },
+      "prediction": {
+        "qid": "Q54253",
+        "label": "Providence County",
+        "label_lang": "en",
+        "answer_text": "Providence County（Q54253）",
+        "score": 3.0,
+        "hop": 1,
+        "path_support": 5,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "capital"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1387",
+              "predicate": "P150",
+              "to": "Q54253"
+            }
+          ],
+          [
+            {
+              "from": "Q1387",
+              "predicate": "P150",
+              "to": "Q54254"
+            },
+            {
+              "from": "Q54254",
+              "predicate": "P47",
+              "to": "Q54253"
+            }
+          ],
+          [
+            {
+              "from": "Q1387",
+              "predicate": "P150",
+              "to": "Q54262"
+            },
+            {
+              "from": "Q54262",
+              "predicate": "P47",
+              "to": "Q54253"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q790054"
+        ],
+        "answers": [
+          {
+            "qid": "Q790054",
+            "label_en": "111 Westminster Street",
+            "label_hi": null
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": false,
+      "gold_dropped_by_cap": false,
+      "gold_rank": null,
+      "gold_evidence": {
+        "as_node_in_triples": [],
+        "reachable_hop1": [],
+        "reachable_hop2": []
+      },
+      "failure_type": "truncated",
+      "failure_label": "快照截断"
+    },
+    {
+      "qid": "deb72c30",
+      "question_hi": "\"नीड यू टुनाइट\" का प्रदर्शन करने वाला बैंड किस देश का था?",
+      "seeds": [
+        "Q1163830"
+      ],
+      "snapshot": {
+        "triples": 747,
+        "result_rows": 760,
+        "truncated_by": "none",
+        "truncated": false,
+        "neighbor_capped": false,
+        "seed_qids": [
+          "Q1163830"
+        ]
+      },
+      "candidates": {
+        "cap": {
+          "max_edges": 4000,
+          "max_candidates": 1200,
+          "edges_total": 747,
+          "edges_used": 747,
+          "edges_dropped": 0,
+          "candidates_total": 673,
+          "candidates_kept": 673,
+          "candidates_dropped": 0
+        },
+        "n_kept": 673,
+        "n_hop1": 11,
+        "n_hop2": 662,
+        "matched_cues": [
+          "country"
+        ]
+      },
+      "prediction": {
+        "qid": "Q30",
+        "label": "संयुक्त राज्य",
+        "label_lang": "hi",
+        "answer_text": "संयुक्त राज्य（Q30）",
+        "score": 2.0,
+        "hop": 1,
+        "path_support": 6,
+        "two_hop_supported": true,
+        "matched_cues": [
+          "country"
+        ],
+        "evidence_paths": [
+          [
+            {
+              "from": "Q1163830",
+              "predicate": "P495",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q1163830",
+              "predicate": "P136",
+              "to": "Q835891"
+            },
+            {
+              "from": "Q835891",
+              "predicate": "P495",
+              "to": "Q30"
+            }
+          ],
+          [
+            {
+              "from": "Q1163830",
+              "predicate": "P264",
+              "to": "Q165745"
+            },
+            {
+              "from": "Q165745",
+              "predicate": "P17",
+              "to": "Q30"
+            }
+          ]
+        ]
+      },
+      "gold": {
+        "answer_qids": [
+          "Q408"
+        ],
+        "answers": [
+          {
+            "qid": "Q408",
+            "label_en": "Australia",
+            "label_hi": "ऑस्ट्रेलिया"
+          }
+        ]
+      },
+      "hit": false,
+      "metrics": {
+        "hits1_official": 0,
+        "em_official": 0,
+        "f1_official": 0.0
+      },
+      "gold_in_candidates": true,
+      "gold_dropped_by_cap": false,
+      "gold_rank": 3,
+      "gold_evidence": {
+        "as_node_in_triples": [
+          "Q408"
+        ],
+        "reachable_hop1": [],
+        "reachable_hop2": [
+          "Q408"
+        ]
+      },
+      "failure_type": "ranking_error",
+      "failure_label": "排序错"
+    }
+  ],
+  "notes": [
+    "主指标由官方 evaluate.py kg 模式计算，自实现归一化 Hits@1 仅用于对账；两者不一致时 reconciliation.agreement=false。",
+    "候选子图受 max_edges / max_candidates 预算约束，该 cap 供节点 6 的 B1/B2/P1/Full 复用。",
+    "答案 QID 只在评价阶段读取，未进入候选生成与排序。",
+    "predictions_*.jsonl 含逐条 latency，重复运行仅该字段可不同。"
+  ]
+}

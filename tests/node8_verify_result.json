@@ -1,0 +1,192 @@
+{
+  "checks": {
+    "counts train/dev": {
+      "pass": true,
+      "detail": "train=772 dev=98"
+    },
+    "manifest sha = metrics = run_meta": {
+      "pass": true,
+      "detail": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875"
+    },
+    "train/dev data sha 与 run_meta 一致": {
+      "pass": true,
+      "detail": "4 个数据文件 + labels 全部一致"
+    },
+    "官方 kg 标签与自实现 hit_at_1 一致": {
+      "pass": true,
+      "detail": "train mismatch=[] dev mismatch=[]"
+    },
+    "dev P1 官方 Hits@1=8/98": {
+      "pass": true,
+      "detail": "8/98 = 0.081633"
+    },
+    "train 官方正例=28": {
+      "pass": true,
+      "detail": "28/772"
+    },
+    "推理过程未打开任何 data/test* 文件": {
+      "pass": true,
+      "detail": "命中=[]"
+    },
+    "推理过程确实打开了 train/dev 快照（正向对照）": {
+      "pass": true,
+      "detail": "data 目录打开 17 次"
+    },
+    "配置未引用 test 划分": {
+      "pass": true,
+      "detail": "paths 无 test 键；metrics.test_set_used=false"
+    },
+    "train 四特征范围与 metrics 一致": {
+      "pass": true,
+      "detail": "{\"path_cost_norm\": {\"n\": 772, \"min\": 0.5, \"max\": 1.0, \"mean\": 0.871114}, \"path_len_norm\": {\"n\": 772, \"min\": 0.5, \"max\": 1.0, \"mean\": 0.954663}, \"margin_rel\": {\"n\": 772, \"min\": 0.0, \"max\": 1.0, \"mean\": 0.096503}, \"qa_sim\": {\"n\": 772, \"min\": 0.0, \"max\": 0.638298, \"mean\": 0.219108}}"
+    },
+    "dev 四特征范围与 metrics 一致": {
+      "pass": true,
+      "detail": "{\"path_cost_norm\": {\"n\": 98, \"min\": 0.5, \"max\": 1.0, \"mean\": 0.864796}, \"path_len_norm\": {\"n\": 98, \"min\": 0.5, \"max\": 1.0, \"mean\": 0.943878}, \"margin_rel\": {\"n\": 98, \"min\": 0.0, \"max\": 1.0, \"mean\": 0.105442}, \"qa_sim\": {\"n\": 98, \"min\": 0.0, \"max\": 0.627451, \"mean\": 0.243543}}"
+    },
+    "path_len_norm 非退化（取值 0.5/1.0 并存）": {
+      "pass": true,
+      "detail": "[0.5, 1.0]"
+    },
+    "四特征均落在 [0,1]": {
+      "pass": true,
+      "detail": "772+98 条"
+    },
+    "5 折 OOF 覆盖 772 条、折 C/规模/分层与产物一致": {
+      "pass": true,
+      "detail": "[{\"fold\": 0, \"C\": 10.0, \"n_valid\": 155}, {\"fold\": 1, \"C\": 10.0, \"n_valid\": 155}, {\"fold\": 2, \"C\": 10.0, \"n_valid\": 154}, {\"fold\": 3, \"C\": 10.0, \"n_valid\": 154}, {\"fold\": 4, \"C\": 10.0, \"n_valid\": 154}]"
+    },
+    "OOF 概率逐条复现": {
+      "pass": true,
+      "detail": "max|Δ|=4.98e-07"
+    },
+    "C_final = 各折众数（平局取小）": {
+      "pass": true,
+      "detail": "counts={10.0: 5} C_final=10.0"
+    },
+    "全 train 重拟合系数复现": {
+      "pass": true,
+      "detail": "max|Δcoef|=0.00e+00 |Δintercept|=0.00e+00"
+    },
+    "OOF ECE≈0.0073 且 Brier≈0.0302 复算一致": {
+      "pass": true,
+      "detail": "ECE=0.007318 Brier=0.030197"
+    },
+    "OOF ECE<0.05 → 校准方式 none（未叠 Platt）": {
+      "pass": true,
+      "detail": "mode=none"
+    },
+    "dev 校准概率逐条复现": {
+      "pass": true,
+      "detail": "max|Δ|=4.96e-07"
+    },
+    "dev ECE≈0.0473、Brier 复算一致": {
+      "pass": true,
+      "detail": "ECE=0.047319 Brier=0.055277"
+    },
+    "τ 在 dev 上选得 0.0 且 coverage≥0.6 的可行集仅 {0.0}": {
+      "pass": true,
+      "detail": "selected={'tau': 0.0, 'coverage': 1.0, 'answered': 98, 'answered_error': 0.918367, 'answered_precision': 0.081633} feasible=[0.0]"
+    },
+    "τ=0/0.01/0.05 曲线点复算一致": {
+      "pass": true,
+      "detail": "τ=0 cov=1.0 err=0.918367; τ=0.01 cov=0.479592 prec=0.170213; τ=0.05 cov=0.142857 prec=0.5"
+    },
+    "0.001 细网格无净收益操作点（operating_point_feasible=false）": {
+      "pass": true,
+      "detail": "error_reducing=[] total_errors=90"
+    },
+    "Full 覆盖 100%、拒答 0、Hits@1=8/98": {
+      "pass": true,
+      "detail": "answered=98 abstained=0 hits=8/98=0.081633"
+    },
+    "metrics 记录的 Full 指标与复算一致": {
+      "pass": true,
+      "detail": "coverage=1.0 abstain_rate=0.0 hits_answered=8 p1=8"
+    },
+    "dev 删去 answer 字段后 top1/路径不变（无泄漏）": {
+      "pass": true,
+      "detail": "异常=[]"
+    },
+    "冻结 run_meta.git_commit=103dd8b 且是 tag 提交祖先": {
+      "pass": true,
+      "detail": "103dd8be7cc6cad4fe8af13239113063dc75292f ancestor=True"
+    },
+    "v0.1 tag 提交上的 run_meta.git_commit=103dd8b、run_id 一致": {
+      "pass": true,
+      "detail": "run_id=n8-20261227-full-53e33e522e12 run_meta.commit=103dd8be7cc6 HEAD=7a6f0d023f93"
+    },
+    "复跑指标/模型/OOF/predictions 与冻结记录逐字节一致": {
+      "pass": true,
+      "detail": "{\"results/node8_dev_metrics.json\": true, \"results/node8_calibration_model.json\": true, \"results/node8_train_oof.json\": true, \"results/predictions_full_dev.jsonl\": true}"
+    },
+    "tag v0.1 为 annotated 且指向 7a6f0d0": {
+      "pass": true,
+      "detail": "type=tag target=7a6f0d023f93 head=7a6f0d023f93"
+    },
+    "跟踪文件 92 个": {
+      "pass": true,
+      "detail": "92"
+    },
+    "无 raw/snapshot jsonl/密钥入库": {
+      "pass": true,
+      "detail": "命中=[]"
+    }
+  },
+  "numbers": {
+    "train": {
+      "n": 772,
+      "positives": 28,
+      "oof_ece": 0.007318,
+      "oof_brier": 0.030197,
+      "C_final": 10.0,
+      "C_counts": {
+        "10.0": 5
+      },
+      "calibration_mode": "none"
+    },
+    "dev": {
+      "n": 98,
+      "tau": 0.0,
+      "coverage": 1.0,
+      "hits": 8,
+      "hits@1": 0.081633,
+      "ece": 0.047319,
+      "brier": 0.055277,
+      "curve": {
+        "0.0": {
+          "tau": 0.0,
+          "coverage": 1.0,
+          "answered": 98,
+          "answered_error": 0.918367,
+          "answered_precision": 0.081633
+        },
+        "0.01": {
+          "tau": 0.01,
+          "coverage": 0.479592,
+          "answered": 47,
+          "answered_error": 0.829787,
+          "answered_precision": 0.170213
+        },
+        "0.05": {
+          "tau": 0.05,
+          "coverage": 0.142857,
+          "answered": 14,
+          "answered_error": 0.5,
+          "answered_precision": 0.5
+        }
+      }
+    },
+    "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+    "run_id": "n8-20261227-full-53e33e522e12",
+    "frozen_git_commit": "103dd8be7cc6cad4fe8af13239113063dc75292f",
+    "rerun_git_commit": "103dd8be7cc6cad4fe8af13239113063dc75292f",
+    "head": "7a6f0d023f93d1da583976f768e3fde139b69d24"
+  },
+  "notes": [],
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": []
+  }
+}

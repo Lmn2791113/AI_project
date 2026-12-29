@@ -1,0 +1,600 @@
+{
+  "table1": {
+    "raw": {
+      "train": 14000,
+      "dev": 2000,
+      "test": 4000,
+      "total": 20000
+    },
+    "kept": {
+      "train": 772,
+      "dev": 98,
+      "test": 220,
+      "total": 1090
+    },
+    "unique_seed": {
+      "train": 519,
+      "dev": 98,
+      "test": 192,
+      "total": 687
+    }
+  },
+  "table2": {
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "index_description": "Wikidata dump 2026-11-23（latest-all.ttl.bz2 2026-11-23 + latest-lexemes.ttl.bz2 2026-11-27），18,002,750,367 triples（index_observed_at 观测），索引标注 updated LIVE",
+    "index_observed_at": "2026-12-27T13:17:41.607+08:00",
+    "index_num_triples": 18002750367,
+    "index_num_triples_latest": 18004042837,
+    "endpoint": "https://qlever.dev/api/wikidata",
+    "records": 1090,
+    "fetch_window": [
+      "2026-12-27T11:38:29.469+08:00",
+      "2026-12-27T14:51:03.373+08:00"
+    ],
+    "labels_refresh_window": [
+      "2026-12-27T14:51:03.460+08:00",
+      "2026-12-27T15:17:41.662+08:00"
+    ],
+    "labels_refresh_requests": 287,
+    "truncated_records_rows": 467,
+    "truncated_rows_pct": 42.8,
+    "neighbor_capped": 364,
+    "any_truncated": 485,
+    "any_truncated_pct": 44.5,
+    "truncated_by": {
+      "both": 346,
+      "rows": 121,
+      "neighbors": 18,
+      "none": 605
+    },
+    "params": {
+      "max_hops": 2,
+      "qps": 1,
+      "hop2_row_limit": 2000,
+      "hop2_max_mids": 80
+    },
+    "labels": {
+      "nodes": 60000,
+      "hi": 15403,
+      "en_fallback": 42943,
+      "mul_fallback": 801,
+      "missing": 853
+    }
+  },
+  "table3": [
+    {
+      "system": "B0",
+      "hits1": 0.0,
+      "hits1_ci": [
+        0.0,
+        0.0
+      ],
+      "em": 0.0,
+      "f1": 0.0,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": null,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    },
+    {
+      "system": "B1",
+      "hits1": 1.82,
+      "hits1_ci": [
+        0.45,
+        3.64
+      ],
+      "em": 1.82,
+      "f1": 1.82,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 12.7,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    },
+    {
+      "system": "B2",
+      "hits1": 0.91,
+      "hits1_ci": [
+        0.0,
+        2.27
+      ],
+      "em": 0.91,
+      "f1": 0.91,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 43.2,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    },
+    {
+      "system": "B3",
+      "hits1": 7.27,
+      "hits1_ci": [
+        3.64,
+        10.92
+      ],
+      "em": 6.82,
+      "f1": 7.12,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 43.2,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    },
+    {
+      "system": "P1",
+      "hits1": 5.45,
+      "hits1_ci": [
+        2.73,
+        8.64
+      ],
+      "em": 5.0,
+      "f1": 5.3,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 40.9,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    },
+    {
+      "system": "Full",
+      "hits1": 5.45,
+      "hits1_ci": [
+        2.73,
+        8.64
+      ],
+      "em": 5.0,
+      "f1": 5.3,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 40.9,
+      "brier": 0.0368,
+      "ece": 0.0312,
+      "n": 220
+    },
+    {
+      "system": "Abl-1",
+      "hits1": 7.27,
+      "hits1_ci": [
+        4.09,
+        10.91
+      ],
+      "em": 6.82,
+      "f1": 7.12,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 40.9,
+      "brier": 0.0618,
+      "ece": 0.0282,
+      "n": 220
+    },
+    {
+      "system": "Abl-2",
+      "hits1": 5.45,
+      "hits1_ci": [
+        2.73,
+        8.64
+      ],
+      "em": 5.0,
+      "f1": 5.3,
+      "coverage": 100.0,
+      "abstain": 0.0,
+      "pool_cov": 40.9,
+      "brier": null,
+      "ece": null,
+      "n": 220
+    }
+  ],
+  "table4": {
+    "pairs": {
+      "P1_vs_B3": {
+        "diff_pp": -1.82,
+        "ci": [
+          -4.09,
+          -0.45
+        ],
+        "crosses_zero": false
+      },
+      "B0_vs_Full": {
+        "diff_pp": -5.45,
+        "ci": [
+          -8.64,
+          -2.73
+        ],
+        "crosses_zero": false
+      },
+      "B1_vs_Full": {
+        "diff_pp": -3.64,
+        "ci": [
+          -7.27,
+          0.0
+        ],
+        "crosses_zero": true
+      },
+      "B2_vs_Full": {
+        "diff_pp": -4.55,
+        "ci": [
+          -8.18,
+          -1.36
+        ],
+        "crosses_zero": false
+      },
+      "B3_vs_Full": {
+        "diff_pp": 1.82,
+        "ci": [
+          0.45,
+          3.64
+        ],
+        "crosses_zero": false
+      },
+      "P1_vs_Full": {
+        "diff_pp": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "crosses_zero": true
+      },
+      "Abl-1_vs_Full": {
+        "diff_pp": 1.82,
+        "ci": [
+          0.45,
+          3.64
+        ],
+        "crosses_zero": false
+      },
+      "Abl-2_vs_Full": {
+        "diff_pp": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "crosses_zero": true
+      }
+    },
+    "operating_point_feasible": {
+      "Full": false,
+      "Abl-1": false
+    },
+    "tau_full": 0.0,
+    "tau_abl1": 0.0,
+    "failure": {
+      "B0": {
+        "hit": 0,
+        "no_subgraph": 220,
+        "cap_dropped": 0,
+        "pool_excluded": 0,
+        "truncated": 0,
+        "beyond_2hop_or_nontruthy": 0,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 0,
+        "other": 0
+      },
+      "B1": {
+        "hit": 4,
+        "no_subgraph": 0,
+        "cap_dropped": 0,
+        "pool_excluded": 0,
+        "truncated": 85,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 39,
+        "ranking_error": 24,
+        "other": 0
+      },
+      "B2": {
+        "hit": 2,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 0,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 93,
+        "other": 0
+      },
+      "B3": {
+        "hit": 16,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 0,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 79,
+        "other": 0
+      },
+      "P1": {
+        "hit": 12,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 5,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 78,
+        "other": 0
+      },
+      "Full": {
+        "hit": 12,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 5,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 78,
+        "other": 0
+      },
+      "Abl-1": {
+        "hit": 16,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 5,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 74,
+        "other": 0
+      },
+      "Abl-2": {
+        "hit": 12,
+        "no_subgraph": 0,
+        "cap_dropped": 1,
+        "pool_excluded": 5,
+        "truncated": 56,
+        "beyond_2hop_or_nontruthy": 68,
+        "in_nodes_not_on_path": 0,
+        "ranking_error": 78,
+        "other": 0
+      }
+    },
+    "abl1_vs_b3": {
+      "records": 220,
+      "pred_diff_count": 9,
+      "pred_diff_qids": [
+        "04543bc3",
+        "14ee3ef7",
+        "24aca597",
+        "451704fa",
+        "6a65e36f",
+        "78a31f7a",
+        "87781622",
+        "afc0cfc2",
+        "b68627e9"
+      ],
+      "diff_on_hit_count": 0,
+      "hit_sets_identical": true,
+      "hit_count": 16,
+      "note": "同池、无 A*、B3 排序 + 两特征；差异均为非命中互换，Abl-1 相对 Full 的 +1.8pp 是排序与特征的组合效应，不可单独归因路径特征"
+    },
+    "calibration_bins": {
+      "Full": [
+        {
+          "lo": 0.0,
+          "hi": 0.2,
+          "n": 210,
+          "avg_conf": 0.025906,
+          "acc": 0.019048
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 10,
+          "avg_conf": 0.25734,
+          "acc": 0.8
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        }
+      ],
+      "Abl-1": [
+        {
+          "lo": 0.0,
+          "hi": 0.2,
+          "n": 217,
+          "avg_conf": 0.042261,
+          "acc": 0.064516
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 3,
+          "avg_conf": 0.207227,
+          "acc": 0.666667
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "n": 0,
+          "avg_conf": null,
+          "acc": null
+        }
+      ]
+    }
+  },
+  "table5": {
+    "n_pairs": 20,
+    "table_2x2": {
+      "r1_0_r2_0": 20,
+      "r1_0_r2_1": 0,
+      "r1_1_r2_0": 0,
+      "r1_1_r2_1": 0
+    },
+    "marginals_round1": {
+      "0": 20,
+      "1": 0
+    },
+    "marginals_round2": {
+      "0": 20,
+      "1": 0
+    },
+    "percent_agreement": 1.0,
+    "percent_agreement_pct": 100.0,
+    "wilson_95_ci": [
+      0.838875,
+      1
+    ],
+    "cohen_kappa": null,
+    "kappa_status": "undefined",
+    "kappa_note": "po=1.00, pe=1.00, denominator 1-pe=0; kappa undefined; percent agreement only.",
+    "reason_codes_round2": {
+      "关系错误": 15,
+      "支撑不足": 4,
+      "起始实体错误": 1,
+      "存疑": 0
+    },
+    "reason_code_agreement": {
+      "matches": 19,
+      "total": 20,
+      "percent": 95.0
+    },
+    "judgment_inconsistencies": [],
+    "reason_code_discordance": [
+      {
+        "r": "R14",
+        "e": "E02",
+        "r1_judgment": "0",
+        "r2_judgment": "0",
+        "r1_code": "存疑",
+        "r2_code": "关系错误",
+        "r2_note": "第一跳，关系不对"
+      }
+    ],
+    "interval": {
+      "first_mtime": "2026-12-28T01:21:46.867845",
+      "second_mtime": "2026-12-29T12:32:13.683985",
+      "first_core_modified_utc": "2026-12-27T17:20:09Z",
+      "second_core_modified_utc": "2026-12-29T04:30:25Z",
+      "core_modified_seconds": 126616,
+      "core_modified_human": "35h 10m 16s",
+      "date_span": "2026-12-28 to 2026-12-29, about 1 calendar day",
+      "precision": "file save/mtime times; exact hand-in time not recorded"
+    },
+    "n_note": "N=1: same annotator, intra-annotator agreement only; not inter-annotator."
+  },
+  "table6": {
+    "B0": {
+      "latency_mean": 0.005,
+      "latency_median": 0.005,
+      "latency_p95": 0.006,
+      "expansions_mean": 0.0,
+      "path_len_mean": 0.0,
+      "rss_peak_kb": 633872
+    },
+    "B1": {
+      "latency_mean": 0.733,
+      "latency_median": 0.402,
+      "latency_p95": 2.129,
+      "expansions_mean": 0.0,
+      "path_len_mean": 1.0,
+      "rss_peak_kb": 633872
+    },
+    "B2": {
+      "latency_mean": 4.965,
+      "latency_median": 4.746,
+      "latency_p95": 8.854,
+      "expansions_mean": 0.0,
+      "path_len_mean": 1.145,
+      "rss_peak_kb": 633872
+    },
+    "B3": {
+      "latency_mean": 6.401,
+      "latency_median": 6.354,
+      "latency_p95": 10.798,
+      "expansions_mean": 0.0,
+      "path_len_mean": 1.518,
+      "rss_peak_kb": 634000
+    },
+    "P1": {
+      "latency_mean": 12.473,
+      "latency_median": 10.471,
+      "latency_p95": 21.777,
+      "expansions_mean": 1300.895,
+      "path_len_mean": 2.0,
+      "rss_peak_kb": 634192
+    },
+    "Full": {
+      "latency_mean": 12.559,
+      "latency_median": 10.509,
+      "latency_p95": 20.666,
+      "expansions_mean": 1300.895,
+      "path_len_mean": 2.0,
+      "rss_peak_kb": 634284
+    },
+    "Abl-1": {
+      "latency_mean": 8.291,
+      "latency_median": 6.03,
+      "latency_p95": 11.0,
+      "expansions_mean": 0.0,
+      "path_len_mean": 2.0,
+      "rss_peak_kb": 634384
+    },
+    "Abl-2": {
+      "latency_mean": 12.412,
+      "latency_median": 10.46,
+      "latency_p95": 21.137,
+      "expansions_mean": 1300.895,
+      "path_len_mean": 2.0,
+      "rss_peak_kb": 634384
+    }
+  },
+  "efficiency_meta": {
+    "process_peak_rss_mb": 1025.707
+  },
+  "run_meta": {
+    "run_id": "n9-20261227-test-16033be3d706",
+    "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39",
+    "code_fingerprint": "5022ac9d2a548d76b372b01e2933c3da0c497eac22840649500b73077eda1fd1",
+    "config_sha256": "107a5e7c5669ff7f95a69055894a7833511e08a1ab416384cded1a9c72df562c",
+    "bootstrap_seed": 20261227,
+    "n_resamples": 1000,
+    "qid_order_sha256": "14e9528801480949499405fb6de4a42125d4aed73531b8de074dcf1def9f0ff9",
+    "test_run_count": 1
+  },
+  "sources": {
+    "node9_metrics": "results/node9_metrics.json",
+    "node9_bootstrap": "results/node9_bootstrap.json",
+    "node9_efficiency": "results/node9_efficiency.json",
+    "table1_stats": "results/table1_stats.json",
+    "table5_data": "results/human_eval/table5_data.json",
+    "snapshot_manifest": "data/snapshot/manifest.json"
+  }
+}

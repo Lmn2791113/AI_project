@@ -1,0 +1,195 @@
+{
+  "checks": {
+    "/api/health 200 且字段齐全": {
+      "pass": true,
+      "detail": "status=ok version=0.1.0 index_id=wikidata-dump-2026-11-23-git024e571"
+    },
+    "/api/config 回显 source/manifest/cap/τ/模型哈希且无绝对路径": {
+      "pass": true,
+      "detail": "tau=0.0 model_sha=14f4033e9f90 caps={'max_edges': 4000, 'max_candidates': 1200} records=98"
+    },
+    "/api/ask(Full) 200 且契约字段/阈值/答案/证据齐全": {
+      "pass": true,
+      "detail": "conf=0.028039 abstained=False answer=Q1005 path_len=2"
+    },
+    "/api/ask 同配置可复现（latency 除外）": {
+      "pass": true,
+      "detail": "raw_score=2.0"
+    },
+    "/api/ask(B1) 置信度/阈值为 null 且不拒答": {
+      "pass": true,
+      "detail": "mode=B1"
+    },
+    "400/422 错误码与统一错误体": {
+      "pass": true,
+      "detail": "{\"missing_question\": true, \"unknown_mode\": true, \"language\": true, \"missing_seed\": true, \"snapshot_missing(422)\": true}"
+    },
+    "请求/拒答日志逐行落盘且含 request_id": {
+      "pass": true,
+      "detail": "8 行，ask=3"
+    },
+    "坏配置 503 三端点、响应体不含 / 与绝对路径": {
+      "pass": true,
+      "detail": "{\"/api/health\": [503, \"离线资源不可用（manifest.json）\"], \"/api/config\": [503, \"离线资源不可用（manifest.json）\"], \"/api/ask\": [503, \"离线资源不可用（manifest.json）\"]}"
+    },
+    "未设 OFFLINE=1 时服务拒绝启动": {
+      "pass": true,
+      "detail": "returncode=1 stderr含OFFLINE=True"
+    }
+  },
+  "responses": {
+    "health": {
+      "status": "ok",
+      "version": "0.1.0",
+      "offline": true,
+      "snapshot": {
+        "loaded": true,
+        "manifest_version": "1.2.0",
+        "index_id": "wikidata-dump-2026-11-23-git024e571",
+        "index_observed_at": "2026-12-27T13:17:41.607+08:00"
+      }
+    },
+    "config": {
+      "version": "0.1.0",
+      "node": 8,
+      "modes": [
+        "B1",
+        "B2",
+        "B3",
+        "P1",
+        "Full"
+      ],
+      "language": "hi",
+      "caps": {
+        "max_edges": 4000,
+        "max_candidates": 1200
+      },
+      "astar": {
+        "w_len": 1.0,
+        "w_rel": 1.0,
+        "max_expansions": 6000,
+        "h_mode": "remaining_hops"
+      },
+      "calibration": {
+        "features": [
+          "path_cost_norm",
+          "path_len_norm",
+          "margin_rel",
+          "qa_sim"
+        ],
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "C_final": 10.0,
+        "tau": 0.0,
+        "mode": "none",
+        "model_sha256": "14f4033e9f90d3f4b563095f57eba75bc8a4a0971e9fcbb790abf262423a734d",
+        "train_records": 772,
+        "qa_sim": {
+          "mode": "char_ngram_jaccard_plus_cue_hit",
+          "ngram": 3,
+          "label_langs": [
+            "hi",
+            "en",
+            "mul"
+          ],
+          "weight_label": 0.5,
+          "weight_cue": 0.5,
+          "normalize": "lowercase_strip_whitespace",
+          "note": "S10.3 无向量模型时的替代实现：0.5×问题与答案标签（hi→en→mul 取最大）字符 3-gram Jaccard + 0.5×top1 证据路径是否命中问题关系线索；范围 [0,1]。"
+        }
+      },
+      "snapshot": {
+        "loaded": true,
+        "manifest_version": "1.2.0",
+        "manifest_sha256": "39ff42e488f62e668e1b6687e00cec66a82d8aab20e1e74be24d876a46e93875",
+        "records": 98,
+        "index_id": "wikidata-dump-2026-11-23-git024e571",
+        "index_observed_at": "2026-12-27T13:17:41.607+08:00",
+        "source": {
+          "endpoint": "https://qlever.dev/api/wikidata",
+          "spec_endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+          "stats_url": "https://qlever.dev/api/wikidata?cmd=stats",
+          "index_id": "wikidata-dump-2026-11-23-git024e571",
+          "index_description": "Wikidata dump 2026-11-23（latest-all.ttl.bz2 2026-11-23 + latest-lexemes.ttl.bz2 2026-11-27），18,002,750,367 triples（index_observed_at 观测），索引标注 updated LIVE",
+          "index_observed_at": "2026-12-27T13:17:41.607+08:00"
+        }
+      },
+      "llm": {
+        "enabled": false
+      },
+      "offline": true
+    },
+    "ask_full": {
+      "request_id": "req-35bb864fbf3c",
+      "answer": {
+        "qid": "Q1005",
+        "label": "गाम्बिया",
+        "label_lang": "hi"
+      },
+      "citations": [
+        {
+          "qid": "Q304030",
+          "label": "Eat Pray Love",
+          "label_lang": "en",
+          "role": "seed"
+        },
+        {
+          "qid": "Q1860",
+          "label": "अंग्रेज़ी",
+          "label_lang": "hi",
+          "role": "evidence"
+        },
+        {
+          "qid": "Q1005",
+          "label": "गाम्बिया",
+          "label_lang": "hi",
+          "role": "answer"
+        }
+      ],
+      "path": [
+        {
+          "s": "Q304030",
+          "p": "P364",
+          "o": "Q1860"
+        },
+        {
+          "s": "Q1860",
+          "p": "P17",
+          "o": "Q1005"
+        }
+      ],
+      "raw_score": 2.0,
+      "calibrated_confidence": 0.028039,
+      "abstained": false,
+      "threshold": 0.0,
+      "system_mode": "Full",
+      "latency_ms": 48.157,
+      "snapshot_version": "1.2.0",
+      "low_confidence": true
+    },
+    "503": {
+      "/api/health": {
+        "status": 503,
+        "body": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-8d099aeb8ae4\"}}"
+      },
+      "/api/config": {
+        "status": 503,
+        "body": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-fd3121945975\"}}"
+      },
+      "/api/ask": {
+        "status": 503,
+        "body": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-8d7f2dbba6f0\"}}"
+      }
+    }
+  },
+  "notes": [],
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": []
+  }
+}

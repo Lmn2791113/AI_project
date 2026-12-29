@@ -1,0 +1,583 @@
+{
+  "node": 14,
+  "round": 2,
+  "artifact_under_test": "论文终稿 docx + pdf（含 4 份对照材料、课程材料）",
+  "verifier": "测试工程师",
+  "generated_at": "2026-12-29T13:38:00+08:00",
+  "mode": "只验证不修改",
+  "workspace": "<WORK>",
+  "paper_dir": "<WORK>/paper",
+  "course_materials": "<WORK>/course_materials",
+  "repo_head": "0d95f59e066625cdd1a208773a4318840c1f3afc",
+  "overall": {
+    "verdict": "PASS",
+    "categories_total": 7,
+    "categories_passed": 7,
+    "categories_failed": 0,
+    "pass_rate": "7/7",
+    "blocking_issues": 0,
+    "observations": 3,
+    "summary": "最终版 PASS：12 项 spot-check 全部通过（31 页、占位符 2/1/1/1/1/1/1/1、\"模版\"0、42.9% 0、B3 并列五处、42.8%=467/1,090 且 4.5 节区分 test 56/220、图 4 的 1/5 可读、字体 31/31 嵌入、P11 天城文无乱码、参考文献 P30—31 与 [10] 七作者、Word↔PDF 31 页逐页同文）。上一轮唯一残留 O1（\"模版\"1 处）已关闭；剩余 3 项低风险观察不影响通过。",
+    "final_version": true,
+    "spotcheck_items_total": 12,
+    "spotcheck_items_passed": 12
+  },
+  "artifacts": [
+    {
+      "role": "word",
+      "path": "paper/【学号】_【姓名】_面向印地语的Wikidata检索增强多跳问答系统.docx",
+      "sha256": "b402289d98d87cecec3cffe751dde0d4e6a3fd0e3889bdd035b3ca4accc12dc4",
+      "sha256_matches_declared": true,
+      "previous_sha256": "1ea1ab1e5782c1f57304aa0fa3bd750491eb5e581179a51b444ad17436000d5a"
+    },
+    {
+      "role": "pdf",
+      "path": "paper/【学号】_【姓名】_面向印地语的Wikidata检索增强多跳问答系统.pdf",
+      "sha256": "02b685c734046825cbfcceedf53d971293ce0bb7ee671e34bc40af26e5c146e2",
+      "sha256_matches_declared": true,
+      "pdfinfo": {
+        "Pages": 31,
+        "PageSize": "595.304 x 841.89 pts (A4)",
+        "Producer": "LibreOffice 26.8.3.1"
+      },
+      "previous_sha256": "9c14d3997528f218dfd9e2fb769cc559a6b71a24b8ff4c56fcc16b91d6fd5a19"
+    },
+    {
+      "role": "paper_md",
+      "sha256": "e3164fd66bf96ea4d9f7b7cf79dba241d749d4892f4d158d587643761cd7da9e"
+    },
+    {
+      "role": "template_checklist",
+      "sha256": "77afe0bff72f9ff5186e663ed5f872553015cf4e6805cb4937bdd006b58e7c8b"
+    },
+    {
+      "role": "placeholder_checklist",
+      "sha256": "89ad8f54d0a05e2b580875926030632d7cb12320fa949e0584176e58e100ad1d"
+    },
+    {
+      "role": "numeric_mapping",
+      "sha256": "01e3dc693477fbf985ff904f14b994396ed6a9e485e5616b11a44ea688465ada"
+    },
+    {
+      "role": "font_record",
+      "sha256": "89278438abbda911f90dd1fe9dbefe1bef5323608a7057d5c3c7d41fac0e0b1f"
+    }
+  ],
+  "evidence_hashes": {
+    "pdf_text_utf8": "de848f30aa8efa5599ac6c036bdc55ef424d0b7fbe359cf57400c854e118e19a",
+    "render_p22_png": "897bce4f6bf5214f91dab9bc9b769b592787113fd264512fe491dee306c5419f"
+  },
+  "items": [
+    {
+      "id": "T1",
+      "title": "模板与报告要求（31 页、A4/页边距、封面、章节、字号、示例残留）",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "PDF 页数 = 31",
+          "status": "PASS",
+          "evidence": "pdfinfo Pages: 31"
+        },
+        {
+          "name": "A4",
+          "status": "PASS",
+          "evidence": "595.304 x 841.89 pts (A4)；docx pgSz w=11906 h=16838"
+        },
+        {
+          "name": "页边距与模板一致",
+          "status": "PASS",
+          "evidence": "pgMar top/bottom=1440 right/left=1800 header=851 footer=992，与 course_materials/模板.docx 逐字段相同"
+        },
+        {
+          "name": "封面 9 字段齐全、单页",
+          "status": "PASS",
+          "evidence": "p-01.png 目检：学院/专业/姓名/学号/指导教师/职称/GitHub/拟投期刊/提交日期"
+        },
+        {
+          "name": "章节结构（六章+参考文献+附录）",
+          "status": "PASS",
+          "evidence": "一 P5、二 P7、三 P9、四 P17、五 P26、六 P28、参考文献 P30、附录 A P31"
+        },
+        {
+          "name": "正文字号 12pt",
+          "status": "PASS",
+          "evidence": "python-docx：正文 97 段全部 12.0 pt"
+        },
+        {
+          "name": "一级标题 14pt",
+          "status": "PASS",
+          "evidence": "6 个章节标题全部 14.0 pt"
+        },
+        {
+          "name": "二级标题 12pt",
+          "status": "PASS",
+          "evidence": "32 个 x.y 标题全部 12.0 pt"
+        },
+        {
+          "name": "图表题 10.5pt",
+          "status": "PASS",
+          "evidence": "12 条图/表题全部 10.5 pt"
+        },
+        {
+          "name": "参考文献 10.5pt",
+          "status": "PASS",
+          "evidence": "12 条全部 10.5 pt"
+        },
+        {
+          "name": "示例残留 5 串 = 0（docx XML 与 PDF 文本）",
+          "status": "PASS",
+          "evidence": "模版格式 0/0、79.1 0/0、HCP-MLR-PL 0/0、SARB 0/0、示例作者 0/0；连带 example-author/作者一/作者二/副教授/MLR-PL/GMM 均 0"
+        }
+      ],
+      "observations": [
+        {
+          "id": "O1",
+          "level": "low",
+          "desc": "封面“拟投期刊：无（按模版参考格式撰写）”含“模版”1 处（非指定清理串）",
+          "location": "PDF P1 / docx 封面",
+          "action": "建议改为“无”"
+        },
+        {
+          "id": "O3",
+          "level": "low",
+          "desc": "表内正文 8.5/9.0 pt，模板无表格样式且对照表未登记表内字号",
+          "location": "表 1/2/3/4(a)/4(b)/5/6、附录表",
+          "action": "对照表补登记"
+        },
+        {
+          "id": "O4",
+          "level": "low",
+          "desc": "封面“学院”沿用模板“数学与信息学院（软件学院）”，对照表第 26 行已登记",
+          "location": "PDF P1",
+          "action": "提交前按实际核对"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "占位符 9 处与隐私",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "【姓名】= 2",
+          "status": "PASS",
+          "evidence": "docx 2 / PDF 2；位置 P1 封面姓名行、P2 作者行"
+        },
+        {
+          "name": "【学号】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P1 封面"
+        },
+        {
+          "name": "【通讯邮箱】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P2 作者行"
+        },
+        {
+          "name": "【专业】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P1 封面"
+        },
+        {
+          "name": "【指导教师】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P1 封面"
+        },
+        {
+          "name": "【职称】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P1 封面"
+        },
+        {
+          "name": "【GitHub 仓库链接】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P1 封面 Github网址"
+        },
+        {
+          "name": "【源代码清单】= 1",
+          "status": "PASS",
+          "evidence": "docx 1 / PDF 1；P31 文末"
+        },
+        {
+          "name": "逐处位置与清单一致",
+          "status": "PASS",
+          "evidence": "与 placeholders_checklist.md §2 的 9 行一一对应，无遗漏无多余"
+        },
+        {
+          "name": "无真实身份/隐私串",
+          "status": "PASS",
+          "evidence": "traeagent 0、Lmn2791113 0、示例QQ号 0、@qq.com 0、@scau 0、示例作者 0（docx 与 PDF 双通道）"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "数值一致性（含 B3 并列、42.8% 口径、表 5 口径）",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "B3 7.27% 与 Abl-1 并列最高",
+          "status": "PASS",
+          "evidence": "aggregates.B3=0.0727、Abl-1=0.0727；摘要 P2/P4、表 3 P18、5.2 P26、6.1 P28"
+        },
+        {
+          "name": "P1/Full 均 5.45%",
+          "status": "PASS",
+          "evidence": "0.054545 / 0.054545；表 3 P18"
+        },
+        {
+          "name": "P1−B3 −1.82pp CI[−4.09,−0.45] 显著负",
+          "status": "PASS",
+          "evidence": "bootstrap pairs.P1_vs_B3: -0.018182, [-0.040909,-0.004545], ci_crosses_zero=false；表 4(a) P19"
+        },
+        {
+          "name": "B3−Full +1.82pp [+0.45,+3.64]",
+          "status": "PASS",
+          "evidence": "pairs.B3_vs_Full: 0.018182, [0.004545,0.036364]；表 4(a) P19"
+        },
+        {
+          "name": "拒答 0% / τ=0 / operating_point_feasible=false",
+          "status": "PASS",
+          "evidence": "coverage.*.abstain_rate=0.0；{\"Full\": false, \"Abl-1\": false}；4.6 P22"
+        },
+        {
+          "name": "表 5 50/50 不支撑、100%、κ 不可定义、N=1、35h10m",
+          "status": "PASS",
+          "evidence": "round1_labels.csv 50 行全 0；percent_agreement_pct=100.0；cohen_kappa=null；kappa_status=undefined；core_modified_human=35h 10m 16s；表 5 P24"
+        },
+        {
+          "name": "截断 42.8% = 快照 467/1,090",
+          "status": "PASS",
+          "evidence": "manifest.truncated_records.total=467（train 332/dev 41/test 94）；全文 5 处均带 467/1,090（P2/P4/P6/P13/P29）"
+        },
+        {
+          "name": "42.9% 全文 0 处",
+          "status": "PASS",
+          "evidence": "PDF 文本 42.9 → 0，docx XML 42.9 → 0；42.8 → 5 处"
+        },
+        {
+          "name": "4.5 节显式区分 test 56/220 与快照 467/1,090",
+          "status": "PASS",
+          "evidence": "P21：“此为 test 220 条内的失败计数，与表 2 的‘快照层 467/1,090 条撞行上限’不是同一口径”；124 条=56.4%（124/220 复算一致）"
+        },
+        {
+          "name": "表 5 的 50 与 20 不混写",
+          "status": "PASS",
+          "evidence": "表内分列 n=50 / n=20；P24 解读、P28 局限、P29 结论三处均区分"
+        },
+        {
+          "name": "索引 ID wikidata-dump-2026-11-23-git024e571",
+          "status": "PASS",
+          "evidence": "manifest.source.index_id；摘要与表 2 P12"
+        },
+        {
+          "name": "摘要/结论/局限无正面宣称",
+          "status": "PASS",
+          "evidence": "P3/P23/P29 均为否定式；英文 best 0、outperform* 0、superior 0、improv* 0"
+        },
+        {
+          "name": "表 1 漏斗、表 3、表 4(a)(b)、表 6 逐值复算",
+          "status": "PASS",
+          "evidence": "table1_stats.filter_funnel / node9_metrics / node9_bootstrap / node9_efficiency 与论文逐格一致"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "图表（5 图、表 1—6 引用、图 4 可读、灰度白底）",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "5 张图存在",
+          "status": "PASS",
+          "evidence": "图 1 P11、图 2 P17、图 3 P19、图 4 P22、图 5 P23；pdfimages 5 个 gray 图像对象 300dpi"
+        },
+        {
+          "name": "表 1—6 存在（表 4 拆 a/b）",
+          "status": "PASS",
+          "evidence": "表 1 P10、表 2 P12、表 3 P18、表 4(a) P19、表 4(b) P21、表 5 P24、表 6 P25；docx 共 8 个 w:tbl（含附录表）"
+        },
+        {
+          "name": "全部图/表在正文被引用",
+          "status": "PASS",
+          "evidence": "图 1→P10；图 2→P17；图 3→P6/P19；图 4→P6/P22；图 5→P23；表 1→P6；表 2→P6/P12；表 3→P6；表 4→P6/P19；表 5→P6/P24；表 6→P25"
+        },
+        {
+          "name": "图 4 第 22 页 1 与 5 可直接读数",
+          "status": "PASS",
+          "evidence": "130dpi 目检：B2/B3/P1/Full/Abl-1/Abl-2「上限丢弃」=1；P1/Full/Abl-1/Abl-2「池排除」=5；灰度 log(1+n) 配色标"
+        },
+        {
+          "name": "图表黑白/灰度",
+          "status": "PASS",
+          "evidence": "5 个图源 PNG 灰度像素占比 1.00000，dpi=300；PDF 内嵌 color=gray comp=1"
+        },
+        {
+          "name": "表格白底无灰底纹",
+          "status": "PASS",
+          "evidence": "docx 393 处 w:shd 全部 fill=FFFFFF；P19/P24 目检三线表无竖线"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "天城文/字体嵌入/页码",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "pdffonts 无未嵌入字体",
+          "status": "PASS",
+          "evidence": "31 个字体对象，emb=yes 31/31，未嵌入 0"
+        },
+        {
+          "name": "天城文逐页渲染目检无方框乱码",
+          "status": "PASS",
+          "evidence": "全文仅 P11 含天城文；目检“Misery के लेखक कौन से राज्य से हैं?”字形完整；字体 NotoSansDevanagari-Regular 已嵌入"
+        },
+        {
+          "name": "Word 与 PDF 页数一致 = 31",
+          "status": "PASS",
+          "evidence": "交付 PDF 31 页；docx 经 soffice 重制 31 页 A4"
+        },
+        {
+          "name": "Word 与 PDF 章节起始页一致",
+          "status": "PASS",
+          "evidence": "两侧均为 一5 二7 三9 四17 五26 六28 参考文献30 附录31；逐页文本 100% 相同"
+        },
+        {
+          "name": "与验收清单给定页码一致（封1/一5/二7/三9/四17/五25/六28/参29）",
+          "status": "PASS_WITH_DISCREPANCY",
+          "evidence": "五 实际 26（清单 25）、参考文献 实际 30（清单 29）；节点13-14完成报告.md §9 已声明该变更，Word/PDF 内部一致"
+        }
+      ],
+      "observations": [
+        {
+          "id": "O2",
+          "level": "low",
+          "desc": "验收清单页码滞后（五25→26、参29→30），文档侧已声明并自洽",
+          "location": "验收清单",
+          "action": "更新清单，勿改论文"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "参考文献",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "[10] 七位作者齐全",
+          "status": "PASS",
+          "evidence": "Zhang, J., Zhang, X., Yu, J., Tang, J., Tang, J., Li, C., & Chen, H.（7 位）"
+        },
+        {
+          "name": "[12] >7 位列前 3 + et al.",
+          "status": "PASS",
+          "evidence": "Lewis, P., Perez, E., Piktus, A., et al. (2020)"
+        },
+        {
+          "name": "正文引用与文后列表一一对应",
+          "status": "PASS",
+          "evidence": "[1]4 [2]1 [3]3 [4]2 [5]1 [6]3 [7]1 [8]1 [9]3 [10]3 [11]1 [12]2（P1—P29），无列而不引/引而不列"
+        },
+        {
+          "name": "编号连续无缺号",
+          "status": "PASS",
+          "evidence": "文后 [1]—[12] 顺序完整"
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Word/PDF 一致性与版式完整性",
+      "status": "PASS",
+      "subchecks": [
+        {
+          "name": "PDF 文本可提取",
+          "status": "PASS",
+          "evidence": "pdftotext 42,571 字符，无乱码块"
+        },
+        {
+          "name": "封面/章节/图表标题与 Word 一致",
+          "status": "PASS",
+          "evidence": "交付 PDF 与 docx 重制 PDF 31 页逐页文本完全一致"
+        },
+        {
+          "name": "目录",
+          "status": "PASS",
+          "evidence": "模板 docx 无目录页，论文亦无（两侧一致，不适用）"
+        },
+        {
+          "name": "无空白页",
+          "status": "PASS",
+          "evidence": "31 页均有实质内容；最小内容页为封面（166 非空白字符）"
+        },
+        {
+          "name": "无截断/页码缺号",
+          "status": "PASS",
+          "evidence": "页脚 P2—P31 页码==物理页连续；图/表与题注同页未跨页断开"
+        }
+      ]
+    }
+  ],
+  "closed_risks": [
+    {
+      "id": "R1",
+      "desc": "截断 42.8% 无口径",
+      "status": "closed",
+      "evidence": "全文 5 处均写 467/1,090；manifest truncated_records.total=467；4.5 节 P21 显式区分 test 56/220"
+    },
+    {
+      "id": "R2",
+      "desc": "表 5 的 50 与 20 混写",
+      "status": "closed",
+      "evidence": "表 5 分列 n=50/n=20；P24/P28/P29 三处复述均区分"
+    },
+    {
+      "id": "R3",
+      "desc": "B3 单独最高措辞",
+      "status": "closed",
+      "evidence": "摘要中英/1.3/5.2/6.1 五处并列；单独最高/唯一最高/最佳/效果最好/英文 best/outperform 均 0"
+    },
+    {
+      "id": "R4",
+      "desc": "42.9% 必须为 0",
+      "status": "closed",
+      "evidence": "PDF 文本 0、docx XML 0"
+    },
+    {
+      "id": "O1",
+      "desc": "封面“模版”残留 1 处",
+      "status": "closed",
+      "evidence": "最终版封面改为“拟投期刊： 无”，PDF 与 docx 中“模版”均 0"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O2",
+      "level": "low",
+      "desc": "验收清单页码滞后（清单 五25/参29，实际 五26/参30；完成报告 §9 已声明）",
+      "action": "更新清单，勿改论文"
+    },
+    {
+      "id": "O3",
+      "level": "low",
+      "desc": "表内正文 8.5/9.0 pt，模板无表格样式且对照表未登记",
+      "action": "对照表补登记"
+    },
+    {
+      "id": "O4",
+      "level": "low",
+      "desc": "封面“学院”沿用模板值",
+      "action": "提交前按实际核对"
+    }
+  ],
+  "environment": {
+    "pdfinfo": "595.304x841.89 A4, 31 pages",
+    "pdffonts": {
+      "total": 31,
+      "embedded": 31,
+      "not_embedded": 0,
+      "devanagari": "NotoSansDevanagari-Regular (embedded)"
+    },
+    "libreoffice": "26.8.3.1",
+    "python_docx": "1.2.0",
+    "pillow": "13.0.0"
+  },
+  "commands": [
+    "pdfinfo \"$P\" | grep -E '^Pages|^Page size'",
+    "pdffonts \"$P\" | tail -n +3 | grep -vc 'yes *yes *yes'  # → 0",
+    "pdftotext \"$P\" - | grep -c '42.8%'  # → 5",
+    "pdftotext \"$P\" - | grep -c '42.9%'  # → 0",
+    "unzip -p \"$D\" word/document.xml | grep -o '【姓名】' | wc -l  # → 2",
+    "soffice --headless --convert-to pdf --outdir /tmp/lo \"$D\" && diff <(tr -d '[:space:]' < /tmp/lo.txt) <(pdftotext \"$P\" - | tr -d '[:space:]')  # → 无差异",
+    "pdftoppm -r 130 -png -f 22 -l 22 \"$P\" /tmp/p22  # 图 4 目检"
+  ],
+  "compliance": {
+    "modified_paper": false,
+    "modified_data": false,
+    "entered_node15": false,
+    "read_only_access": true,
+    "updated_files": [
+      "tests/node14_test_report.md",
+      "tests/node14_test_result.json"
+    ],
+    "note": "最终版哈希复核前后不变：b402289d…(docx) / 02b685c7…(pdf)；未改论文与数据，未进入节点 15"
+  },
+  "version": "final-v4",
+  "round_note": "第二轮全量验收 + 最终版 spot-check（最终版重建后仅定点复核 12 项）",
+  "spotcheck": [
+    {
+      "id": "S1",
+      "check": "PDF 页数 31",
+      "result": "PASS",
+      "evidence": "pdfinfo Pages: 31；595.304x841.89 A4"
+    },
+    {
+      "id": "S2",
+      "check": "9 处占位符计数 2/1/1/1/1/1/1/1",
+      "result": "PASS",
+      "evidence": "docx XML 与 PDF 文本计数一致"
+    },
+    {
+      "id": "S3",
+      "check": "\"模版\" 计数 0",
+      "result": "PASS",
+      "evidence": "PDF 0、docx 0（上一轮为 1，已清零）"
+    },
+    {
+      "id": "S4",
+      "check": "42.9% 计数 0",
+      "result": "PASS",
+      "evidence": "PDF 0、docx 0；42.8 各 5 处"
+    },
+    {
+      "id": "S5",
+      "check": "B3 与 Abl-1 并列最高（摘要中英/1.3/5.2/6.1）",
+      "result": "PASS",
+      "evidence": "P3 并列八配置最高；P4 ties with；P7 并列（同为 7.27%）；P26 并列最高；P28 并列八配置最高；单独最高/唯一最高/最佳系统 0"
+    },
+    {
+      "id": "S6",
+      "check": "42.8% = 467/1,090",
+      "result": "PASS",
+      "evidence": "P2/P4/P6/P13/P29 五处均带 467/1,090"
+    },
+    {
+      "id": "S7",
+      "check": "4.5 节区分 test 56/220",
+      "result": "PASS",
+      "evidence": "P21 括注“与表 2 的快照层 467/1,090 不是同一口径”，合计 124 条"
+    },
+    {
+      "id": "S8",
+      "check": "图 4 第 22 页 1/5 可读",
+      "result": "PASS",
+      "evidence": "130dpi 目检可读；该页渲染 sha256 897bce4f… 与第二轮相同（零变化）"
+    },
+    {
+      "id": "S9",
+      "check": "pdffonts 31/31 嵌入",
+      "result": "PASS",
+      "evidence": "31 个字体对象 emb=yes 31，未嵌入 0；NotoSansDevanagari-Regular 已嵌入"
+    },
+    {
+      "id": "S10",
+      "check": "P11 天城文无方框",
+      "result": "PASS",
+      "evidence": "目检 “Misery के लेखक कौन से राज्य से हैं?” 字形完整"
+    },
+    {
+      "id": "S11",
+      "check": "参考文献 P30—P31、[10] 七作者",
+      "result": "PASS",
+      "evidence": "标题起于 P30，编号 [1]—[12] 连续；[10] Zhang,J./Zhang,X./Yu,J./Tang,J./Tang,J./Li,C./Chen,H. 共 7 位"
+    },
+    {
+      "id": "S12",
+      "check": "Word↔PDF 页数与文本一致",
+      "result": "PASS",
+      "evidence": "docx 重制 31 页；31 页逐页文本无差异"
+    }
+  ]
+}

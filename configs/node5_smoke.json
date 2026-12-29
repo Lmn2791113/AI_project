@@ -1,0 +1,80 @@
+{
+  "config_version": "1.1.0",
+  "node": 5,
+  "name": "node5_smoke_template_v0",
+  "system_id": "cuepath-v0",
+  "offline": true,
+  "seed": 20261227,
+  "paths": {
+    "processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "snapshot": "data/snapshot/dev.jsonl",
+    "manifest": "data/snapshot/manifest.json",
+    "labels": "data/snapshot/labels.jsonl",
+    "smoke": "data/smoke/dev_smoke20.jsonl",
+    "official_evaluate": "data/raw/mintaka/evaluate.py",
+    "official_dev": "data/raw/mintaka/mintaka_dev.json",
+    "results_dir": "results"
+  },
+  "subgraph": {
+    "max_hops": 2,
+    "seed_source": "processed.gold_entities",
+    "dedup_seeds": true,
+    "exclude_seed_from_candidates": true,
+    "require_simple_path": true,
+    "max_edges": 4000,
+    "max_candidates": 1200,
+    "edge_order": "seed_hop1_first_then_mid_p2_o2",
+    "candidate_order": "path_support_desc_hop_asc_qid_asc",
+    "cap_note": "计划书 §4.2 要求候选子图限制节点/边数并记录上限，§6.1 要求各系统相同答案候选上限。本配置的 max_edges/max_candidates 为节点 5—6 全系统共用预算：hop1 边优先全保留（按 (p,o) 排序），剩余预算给 hop2 边（按 (mid,p2,o2) 排序）；候选按（路径支持数降序、跳数升序、QID 升序）保留前 max_candidates 个。截断候选集合会丢弃部分可达金标，属于预算副作用，逐条记入失败证据。"
+  },
+  "template_answer": {
+    "rule_id": "relation_cue_path_match_v1",
+    "spec_note": "计划书 v1.1 §4.1/§4.5 只规定'候选子图 + 模板化答案（证据路径与答案实体标签）'，未给可执行细则；本配置把首版规则写死为：印地语关系线索词典（关系别名）匹配问题 → 候选路径谓词与线索的匹配度打分 → 同分按跳数/路径支持数/QID 排序 → 用答案实体标签套模板。v1 相对 v0 的修改：多跳题优先 2 跳末跳路径（2.0），1 跳命中只给 fallback 权重（1.0），避免 1 跳 2.0 分压过 2 跳。词典为人工关系别名，不含任何金标信息；权重为常量，非学习参数。",
+    "answer_cues": [
+      {"cue_id": "party", "patterns": ["पार्टी", "दल"], "predicates": ["P102"], "note": "政党/党派"},
+      {"cue_id": "legislative_body", "patterns": ["निकाय"], "predicates": ["P194"], "note": "立法/法定机构"},
+      {"cue_id": "spouse", "patterns": ["पत्नी"], "predicates": ["P26"], "note": "配偶"},
+      {"cue_id": "child", "patterns": ["बेटी", "बेटा"], "predicates": ["P40"], "note": "子女"},
+      {"cue_id": "father", "patterns": ["पिता"], "predicates": ["P22"], "note": "父亲"},
+      {"cue_id": "mother", "patterns": ["माता"], "predicates": ["P25"], "note": "母亲"},
+      {"cue_id": "author", "patterns": ["लिखा", "लिखने", "लेखक"], "predicates": ["P50"], "note": "作者/写作"},
+      {"cue_id": "book", "patterns": ["किताब", "पुस्तक"], "predicates": ["P800"], "note": "著作"},
+      {"cue_id": "director", "patterns": ["निर्देशक"], "predicates": ["P57"], "note": "导演"},
+      {"cue_id": "capital", "patterns": ["राजधानी"], "predicates": ["P36", "P1376"], "note": "首都/行政中心"},
+      {"cue_id": "mountain", "patterns": ["पर्वत", "पहाड़", "शिखर"], "predicates": ["P610"], "note": "山峰/最高点"},
+      {"cue_id": "building", "patterns": ["इमारत"], "predicates": ["P610", "P2048"], "note": "建筑物/高度"},
+      {"cue_id": "country", "patterns": ["देश"], "predicates": ["P495", "P27", "P17"], "note": "国家"},
+      {"cue_id": "birth", "patterns": ["जन्म"], "predicates": ["P19", "P569"], "note": "出生地/出生日期"},
+      {"cue_id": "character", "patterns": ["बॉस", "अंटागोनिस्ट"], "predicates": ["P674"], "note": "游戏/作品角色"},
+      {"cue_id": "where", "patterns": ["कहां", "कहाँ"], "predicates": ["P19", "P131", "P276", "P17"], "note": "地点疑问词"}
+    ],
+    "weights": {
+      "last_hop_match": 2.0,
+      "middle_hop_match": 1.0,
+      "first_hop_match": 1.0
+    },
+    "ranking": {
+      "multihop_first": true,
+      "tie_order": ["score_desc", "two_hop_supported_first", "hop_asc", "path_support_desc", "qid_asc"],
+      "fallback": "无任一关系线索命中时全部候选得分为 0，按 two_hop_supported_first → hop_asc → path_support_desc → qid_asc 排序"
+    },
+    "answer_template": "{label}（{qid}）",
+    "label_langs": ["hi", "en", "mul"],
+    "max_evidence_paths": 3
+  },
+  "evaluation": {
+    "metric": "Hits@1",
+    "mode": "kg",
+    "source": "official",
+    "official_script": "data/raw/mintaka/evaluate.py",
+    "normalize": "strip_upper",
+    "multi_answer": "any",
+    "note": "主指标由官方 evaluate.py 的 kg 模式计算（calculate_h1/calculate_em/calculate_f1）；另用自实现归一化 Hits@1 逐条对账，二者必须一致。官方 kg 模式不做大小写/空白归一，但本项目预测与金标均为规范 QID。"
+  },
+  "outputs": {
+    "metrics": "results/first_metrics.json",
+    "failures": "results/failure_cases.md",
+    "run_meta": "results/run_meta.json",
+    "predictions": "results/predictions_cuepath-v0_dev.jsonl"
+  }
+}

@@ -1,0 +1,36 @@
+# 忽略 Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 密钥与本地环境变量
+.env
+.env.*
+*.key
+
+# 大体积原始数据与快照（不入库；manifest 保留）
+data/raw/
+data/snapshot/*.jsonl
+cache/
+
+# 逐条预测 / trace / 延迟日志（可由脚本复现；汇总 json 保留）
+results/*.jsonl
+results/*.jsonl.gz
+
+# 运行日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 人评材料：PDF 留工作区（体积大、可由 md/html 重排）
+docs/human_eval/*.pdf
+
+# 课程方材料（版权/再分发限制）：不入库，来源见 README「课程材料」
+course_materials/
+paper/template/
+
+# 论文过程产物：整页截图与历史布局稿（体积大，可由 scripts 重新生成）
+paper/archive/
+paper/checks/pages/

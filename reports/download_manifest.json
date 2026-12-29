@@ -1,0 +1,65 @@
+{
+  "dataset": "Mintaka (Sen, Aji & Saffari, COLING 2022)",
+  "repo": "https://github.com/amazon-science/mintaka",
+  "branch": "main",
+  "head_commit_observed": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+  "head_commit_note": "本次运行观察到的 main HEAD；文件实际来源以各条目的 resolved_commit 为准，跳过下载的条目沿用上次记录",
+  "generated_at": "2026-12-27T01:50:15+08:00",
+  "generated_by": "src/data/download_mintaka.py",
+  "license": "CC BY 4.0",
+  "checksum_file": "data/raw/mintaka/SHA256SUMS",
+  "files": [
+    {
+      "file": "data/raw/mintaka/mintaka_train.json",
+      "source_url": "https://raw.githubusercontent.com/amazon-science/mintaka/main/data/mintaka_train.json",
+      "repo": "https://github.com/amazon-science/mintaka",
+      "resolved_commit": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+      "downloaded_at": "2026-12-27T01:37:20+08:00",
+      "skipped": true,
+      "note": "本次运行跳过下载：本地文件哈希与既有 manifest 一致，沿用上次记录的来源信息",
+      "bytes": 33642833,
+      "http_content_length": null,
+      "sha256": "c417cdb0631ae075ff366ec814a7c09bf8542c3aeb0d2a5483e33c7a50f1dff7",
+      "license": "CC BY 4.0（Mintaka 数据集）；evaluate.py 随仓库发布，沿用仓库许可"
+    },
+    {
+      "file": "data/raw/mintaka/mintaka_dev.json",
+      "source_url": "https://raw.githubusercontent.com/amazon-science/mintaka/main/data/mintaka_dev.json",
+      "repo": "https://github.com/amazon-science/mintaka",
+      "resolved_commit": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+      "downloaded_at": "2026-12-27T01:37:21+08:00",
+      "skipped": true,
+      "note": "本次运行跳过下载：本地文件哈希与既有 manifest 一致，沿用上次记录的来源信息",
+      "bytes": 4864482,
+      "http_content_length": null,
+      "sha256": "2970c155e656d3d869afa79137c67ba7b6c07ec17c40cdd0ffc4eacf00488148",
+      "license": "CC BY 4.0（Mintaka 数据集）；evaluate.py 随仓库发布，沿用仓库许可"
+    },
+    {
+      "file": "data/raw/mintaka/mintaka_test.json",
+      "source_url": "https://raw.githubusercontent.com/amazon-science/mintaka/main/data/mintaka_test.json",
+      "repo": "https://github.com/amazon-science/mintaka",
+      "resolved_commit": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+      "downloaded_at": "2026-12-27T01:37:22+08:00",
+      "skipped": true,
+      "note": "本次运行跳过下载：本地文件哈希与既有 manifest 一致，沿用上次记录的来源信息",
+      "bytes": 9607585,
+      "http_content_length": null,
+      "sha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+      "license": "CC BY 4.0（Mintaka 数据集）；evaluate.py 随仓库发布，沿用仓库许可"
+    },
+    {
+      "file": "data/raw/mintaka/evaluate.py",
+      "source_url": "https://raw.githubusercontent.com/amazon-science/mintaka/main/evaluate/evaluate.py",
+      "repo": "https://github.com/amazon-science/mintaka",
+      "resolved_commit": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+      "downloaded_at": "2026-12-27T01:37:23+08:00",
+      "skipped": true,
+      "note": "本次运行跳过下载：本地文件哈希与既有 manifest 一致，沿用上次记录的来源信息",
+      "bytes": 8009,
+      "http_content_length": null,
+      "sha256": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b",
+      "license": "CC BY 4.0（Mintaka 数据集）；evaluate.py 随仓库发布，沿用仓库许可"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "schema_version": "1.0.0",
+  "node": 11,
+  "purpose": "50 条证据路径 0/1 评价 + 20 条隔日重标的抽样存档",
+  "internal_only": true,
+  "warning": "内部存档：含 qid 与匿名 ID 对应；两轮评价完成前不得交给评价者或公开。",
+  "generated_at": "2026-12-27T19:54:19+08:00",
+  "seed": 20261227,
+  "python": "3.13.5",
+  "source": {
+    "predictions": {
+      "path": "results/predictions_full_test.jsonl",
+      "sha256": "f42644fa8953b76105fe5a30278de06a60338f53e87484c165b5c9a4ae042823",
+      "records": 220,
+      "system": "Full"
+    },
+    "questions": {
+      "path": "data/processed/mintaka_test_hi_multihop_entity.jsonl",
+      "sha256": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+      "records": 220
+    },
+    "entity_labels": {
+      "path": "data/snapshot/labels.jsonl",
+      "sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054"
+    },
+    "run_meta": {
+      "path": "results/node9_run_meta.json",
+      "sha256": "7ace5e242b57c7d93b30ba3a2faab869e7d3f46c5e1f64f7f586196cbeb62dad",
+      "run_id": "n9-20261227-test-16033be3d706",
+      "git_commit": "b91c360a379451c0555fee63d34574c7340d4c39"
+    }
+  },
+  "display_labels": {
+    "entity": "本地 labels.jsonl（hi 优先，en/mul 回退）+ QLever 补取缺失标签",
+    "property": "QLever rdfs:label（en）",
+    "supplement": {
+      "endpoint": "https://qlever.dev/api/wikidata",
+      "queried_at": "2026-12-27T19:48:04+0800",
+      "requested": 106,
+      "returned": 106,
+      "canonical_sha256": "4600e41162c45e54d84b6373a2391030e78aa817b78c0fb9e07df8e964538c64",
+      "note": "补取 25 个缺失实体标签 + 81 个关系标签；仅用于展示，不参与评价结论。"
+    }
+  },
+  "sampling": {
+    "base_order": "qid 升序（Python sorted，UTF-8 字符串）",
+    "main": {
+      "algorithm": "random.Random(20261227).shuffle(base_220); 取前 50；再用同一 RNG.shuffle(50) 得到展示顺序",
+      "anonymous_ids": "E01–E50（按展示顺序分配）",
+      "count": 50
+    },
+    "relabel": {
+      "algorithm": "独立 random.Random(20261227)；对第一轮展示顺序的 50 条 shuffle 后取前 20；再 shuffle 得到展示顺序",
+      "anonymous_ids": "R01–R20（按展示顺序分配，与 E 前缀不同）",
+      "count": 20
+    },
+    "note": "两阶段使用同一种子 20261227 的独立随机数发生器；因输入列表与调用序列不同，第二轮顺序不等于第一轮。"
+  },
+  "main_50": [
+    {
+      "anon_id": "E01",
+      "qid": "1be89328"
+    },
+    {
+      "anon_id": "E02",
+      "qid": "839ae432"
+    },
+    {
+      "anon_id": "E03",
+      "qid": "bfc9807b"
+    },
+    {
+      "anon_id": "E04",
+      "qid": "c291ee98"
+    },
+    {
+      "anon_id": "E05",
+      "qid": "82f8da1f"
+    },
+    {
+      "anon_id": "E06",
+      "qid": "c18486eb"
+    },
+    {
+      "anon_id": "E07",
+      "qid": "dc1c2e5b"
+    },
+    {
+      "anon_id": "E08",
+      "qid": "87781622"
+    },
+    {
+      "anon_id": "E09",
+      "qid": "0f78281a"
+    },
+    {
+      "anon_id": "E10",
+      "qid": "e6fb1f57"
+    },
+    {
+      "anon_id": "E11",
+      "qid": "cd1ff07c"
+    },
+    {
+      "anon_id": "E12",
+      "qid": "a9737ee7"
+    },
+    {
+      "anon_id": "E13",
+      "qid": "99c92479"
+    },
+    {
+      "anon_id": "E14",
+      "qid": "045cb9dc"
+    },
+    {
+      "anon_id": "E15",
+      "qid": "c6a6e26c"
+    },
+    {
+      "anon_id": "E16",
+      "qid": "6f563aa3"
+    },
+    {
+      "anon_id": "E17",
+      "qid": "d6118c0d"
+    },
+    {
+      "anon_id": "E18",
+      "qid": "9d1075db"
+    },
+    {
+      "anon_id": "E19",
+      "qid": "fd589457"
+    },
+    {
+      "anon_id": "E20",
+      "qid": "462136e5"
+    },
+    {
+      "anon_id": "E21",
+      "qid": "e9256261"
+    },
+    {
+      "anon_id": "E22",
+      "qid": "203bdcce"
+    },
+    {
+      "anon_id": "E23",
+      "qid": "81852792"
+    },
+    {
+      "anon_id": "E24",
+      "qid": "a1205c63"
+    },
+    {
+      "anon_id": "E25",
+      "qid": "6ef2d943"
+    },
+    {
+      "anon_id": "E26",
+      "qid": "2e1d5579"
+    },
+    {
+      "anon_id": "E27",
+      "qid": "98cc0093"
+    },
+    {
+      "anon_id": "E28",
+      "qid": "2f46cfa2"
+    },
+    {
+      "anon_id": "E29",
+      "qid": "2b204b39"
+    },
+    {
+      "anon_id": "E30",
+      "qid": "9ee186cd"
+    },
+    {
+      "anon_id": "E31",
+      "qid": "bde0f41a"
+    },
+    {
+      "anon_id": "E32",
+      "qid": "2601ab50"
+    },
+    {
+      "anon_id": "E33",
+      "qid": "f648643d"
+    },
+    {
+      "anon_id": "E34",
+      "qid": "8928be77"
+    },
+    {
+      "anon_id": "E35",
+      "qid": "92244aa2"
+    },
+    {
+      "anon_id": "E36",
+      "qid": "db07d841"
+    },
+    {
+      "anon_id": "E37",
+      "qid": "b4aadf92"
+    },
+    {
+      "anon_id": "E38",
+      "qid": "451704fa"
+    },
+    {
+      "anon_id": "E39",
+      "qid": "5e25e816"
+    },
+    {
+      "anon_id": "E40",
+      "qid": "49c7eb1c"
+    },
+    {
+      "anon_id": "E41",
+      "qid": "4af81c8c"
+    },
+    {
+      "anon_id": "E42",
+      "qid": "f03e7cff"
+    },
+    {
+      "anon_id": "E43",
+      "qid": "a2085516"
+    },
+    {
+      "anon_id": "E44",
+      "qid": "d77e8d8a"
+    },
+    {
+      "anon_id": "E45",
+      "qid": "a286ace3"
+    },
+    {
+      "anon_id": "E46",
+      "qid": "5aec577b"
+    },
+    {
+      "anon_id": "E47",
+      "qid": "aa855fe5"
+    },
+    {
+      "anon_id": "E48",
+      "qid": "bf207389"
+    },
+    {
+      "anon_id": "E49",
+      "qid": "a8d22483"
+    },
+    {
+      "anon_id": "E50",
+      "qid": "a97cdab1"
+    }
+  ],
+  "main_qids": [
+    "1be89328",
+    "839ae432",
+    "bfc9807b",
+    "c291ee98",
+    "82f8da1f",
+    "c18486eb",
+    "dc1c2e5b",
+    "87781622",
+    "0f78281a",
+    "e6fb1f57",
+    "cd1ff07c",
+    "a9737ee7",
+    "99c92479",
+    "045cb9dc",
+    "c6a6e26c",
+    "6f563aa3",
+    "d6118c0d",
+    "9d1075db",
+    "fd589457",
+    "462136e5",
+    "e9256261",
+    "203bdcce",
+    "81852792",
+    "a1205c63",
+    "6ef2d943",
+    "2e1d5579",
+    "98cc0093",
+    "2f46cfa2",
+    "2b204b39",
+    "9ee186cd",
+    "bde0f41a",
+    "2601ab50",
+    "f648643d",
+    "8928be77",
+    "92244aa2",
+    "db07d841",
+    "b4aadf92",
+    "451704fa",
+    "5e25e816",
+    "49c7eb1c",
+    "4af81c8c",
+    "f03e7cff",
+    "a2085516",
+    "d77e8d8a",
+    "a286ace3",
+    "5aec577b",
+    "aa855fe5",
+    "bf207389",
+    "a8d22483",
+    "a97cdab1"
+  ],
+  "relabel_20": [
+    {
+      "anon_id": "R01",
+      "qid": "a2085516",
+      "main_anon_id": "E43"
+    },
+    {
+      "anon_id": "R02",
+      "qid": "2b204b39",
+      "main_anon_id": "E29"
+    },
+    {
+      "anon_id": "R03",
+      "qid": "0f78281a",
+      "main_anon_id": "E09"
+    },
+    {
+      "anon_id": "R04",
+      "qid": "a9737ee7",
+      "main_anon_id": "E12"
+    },
+    {
+      "anon_id": "R05",
+      "qid": "f03e7cff",
+      "main_anon_id": "E42"
+    },
+    {
+      "anon_id": "R06",
+      "qid": "81852792",
+      "main_anon_id": "E23"
+    },
+    {
+      "anon_id": "R07",
+      "qid": "f648643d",
+      "main_anon_id": "E33"
+    },
+    {
+      "anon_id": "R08",
+      "qid": "c291ee98",
+      "main_anon_id": "E04"
+    },
+    {
+      "anon_id": "R09",
+      "qid": "99c92479",
+      "main_anon_id": "E13"
+    },
+    {
+      "anon_id": "R10",
+      "qid": "9ee186cd",
+      "main_anon_id": "E30"
+    },
+    {
+      "anon_id": "R11",
+      "qid": "bde0f41a",
+      "main_anon_id": "E31"
+    },
+    {
+      "anon_id": "R12",
+      "qid": "aa855fe5",
+      "main_anon_id": "E47"
+    },
+    {
+      "anon_id": "R13",
+      "qid": "bf207389",
+      "main_anon_id": "E48"
+    },
+    {
+      "anon_id": "R14",
+      "qid": "839ae432",
+      "main_anon_id": "E02"
+    },
+    {
+      "anon_id": "R15",
+      "qid": "a97cdab1",
+      "main_anon_id": "E50"
+    },
+    {
+      "anon_id": "R16",
+      "qid": "2f46cfa2",
+      "main_anon_id": "E28"
+    },
+    {
+      "anon_id": "R17",
+      "qid": "1be89328",
+      "main_anon_id": "E01"
+    },
+    {
+      "anon_id": "R18",
+      "qid": "fd589457",
+      "main_anon_id": "E19"
+    },
+    {
+      "anon_id": "R19",
+      "qid": "e6fb1f57",
+      "main_anon_id": "E10"
+    },
+    {
+      "anon_id": "R20",
+      "qid": "e9256261",
+      "main_anon_id": "E21"
+    }
+  ],
+  "relabel_qids": [
+    "a2085516",
+    "2b204b39",
+    "0f78281a",
+    "a9737ee7",
+    "f03e7cff",
+    "81852792",
+    "f648643d",
+    "c291ee98",
+    "99c92479",
+    "9ee186cd",
+    "bde0f41a",
+    "aa855fe5",
+    "bf207389",
+    "839ae432",
+    "a97cdab1",
+    "2f46cfa2",
+    "1be89328",
+    "fd589457",
+    "e6fb1f57",
+    "e9256261"
+  ],
+  "checks": {
+    "predictions_records": 220,
+    "processed_records": 220,
+    "qid_sets_equal": true,
+    "main_unique": 50,
+    "main_subset_of_220": true,
+    "relabel_unique": 20,
+    "relabel_subset_of_main": true,
+    "relabel_first_item_differs": true,
+    "relabel_same_position_count": 0,
+    "main_abstained": 0,
+    "main_empty_path": 0,
+    "main_hop_distribution": {
+      "2": 50
+    },
+    "main_path_start_ok": 50,
+    "main_path_end_ok": 50,
+    "main_categories": {
+      "books": 7,
+      "geography": 5,
+      "history": 7,
+      "movies": 2,
+      "music": 3,
+      "politics": 14,
+      "sports": 6,
+      "videogames": 6
+    },
+    "relabel_categories": {
+      "books": 3,
+      "geography": 3,
+      "history": 3,
+      "movies": 1,
+      "politics": 7,
+      "sports": 2,
+      "videogames": 1
+    },
+    "entity_label_coverage": "367/367",
+    "property_label_coverage": "81/81"
+  },
+  "form_scan": {
+    "eval_50.md": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    },
+    "eval_50_print.html": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    },
+    "relabel_20.md": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    },
+    "relabel_20_print.html": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    },
+    "eval_50_print.pdf": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    },
+    "relabel_20_print.pdf": {
+      "forbidden_terms": [],
+      "dataset_qid_hits": []
+    }
+  },
+  "artifacts": {
+    "eval_50.md": {
+      "sha256": "2fc4600f38ae15fb51f186c92de310f9e9fc256a71575e82c27e37a3f1325c1d",
+      "bytes": 43106
+    },
+    "eval_50_print.html": {
+      "sha256": "434cb8255544b130191123a457cc42f2c1ed1bf832e60166289b40f6fe0bcde4",
+      "bytes": 62854
+    },
+    "eval_50_print.pdf": {
+      "sha256": "1e048d06159d90325c82b775774ed1ac79842aa3484c1eb26568e8b44c06afda",
+      "bytes": 628336
+    },
+    "relabel_20.md": {
+      "sha256": "b02f7371f7c33a320556a66590c950416cfecbd923316646f2851d713db62787",
+      "bytes": 18413
+    },
+    "relabel_20_print.html": {
+      "sha256": "d8344fef2f2b250f6f4f8d5fd454e311baa32a7f7c0a1a713ec70d52c152d28e",
+      "bytes": 27307
+    },
+    "relabel_20_print.pdf": {
+      "sha256": "eb72fb2bfc3af831486a396729b6642ec074c570ec04915b5984f4e852abe35e",
+      "bytes": 484987
+    },
+    "manual.md": {
+      "sha256": "1f2f4ca8d0f1c6b3cd0524daae54be93abeb351790101d244ecfd6e1d5eea9e7",
+      "bytes": 11264
+    }
+  }
+}

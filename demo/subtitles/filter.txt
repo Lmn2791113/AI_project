@@ -1,0 +1,10 @@
+pad=1280:1000:0:0:black,
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s1.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,0.30,6.00)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s2.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,6.00,12.30)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s3.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,12.30,15.00)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s4.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,15.00,21.50)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s5.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,21.50,26.50)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s6.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,26.50,32.50)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s7.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,32.50,40.50)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s8.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,40.50,49.00)',
+drawtext=fontfile='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc':textfile='demo/subtitles/s9.txt':fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=900+(100-text_h)/2:enable='between(t,49.00,55.00)'

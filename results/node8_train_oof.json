@@ -1,0 +1,4829 @@
+{
+  "schema_version": "1.0.0",
+  "node": 8,
+  "run_id": "n8-20261227-full-53e33e522e12",
+  "dataset": {
+    "split": "train",
+    "records": 772,
+    "processed_sha256": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca"
+  },
+  "label_rule": "official kg Hits@1",
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 617,
+      "n_valid": 155,
+      "C": 10.0,
+      "valid_positives": 7,
+      "categories": {
+        "books": 20,
+        "geography": 22,
+        "history": 22,
+        "movies": 11,
+        "music": 11,
+        "politics": 24,
+        "sports": 24,
+        "videogames": 21
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 617,
+      "n_valid": 155,
+      "C": 10.0,
+      "valid_positives": 5,
+      "categories": {
+        "books": 20,
+        "geography": 22,
+        "history": 21,
+        "movies": 12,
+        "music": 11,
+        "politics": 24,
+        "sports": 24,
+        "videogames": 21
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 618,
+      "n_valid": 154,
+      "C": 10.0,
+      "valid_positives": 6,
+      "categories": {
+        "books": 19,
+        "geography": 22,
+        "history": 22,
+        "movies": 12,
+        "music": 10,
+        "politics": 24,
+        "sports": 23,
+        "videogames": 22
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 618,
+      "n_valid": 154,
+      "C": 10.0,
+      "valid_positives": 7,
+      "categories": {
+        "books": 20,
+        "geography": 21,
+        "history": 22,
+        "movies": 12,
+        "music": 10,
+        "politics": 24,
+        "sports": 23,
+        "videogames": 22
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 618,
+      "n_valid": 154,
+      "C": 10.0,
+      "valid_positives": 3,
+      "categories": {
+        "books": 20,
+        "geography": 21,
+        "history": 22,
+        "movies": 11,
+        "music": 10,
+        "politics": 24,
+        "sports": 24,
+        "videogames": 22
+      }
+    }
+  ],
+  "C_final": 10.0,
+  "C_counts": {
+    "10.0": 5
+  },
+  "calibration_mode": {
+    "mode": "none"
+  },
+  "oof": {
+    "positives": 28,
+    "base_rate": 0.036269,
+    "brier": 0.030197,
+    "ece": {
+      "ece": 0.007318,
+      "bins": [
+        {
+          "lo": 0.0,
+          "hi": 0.2,
+          "n": 724,
+          "avg_conf": 0.023083,
+          "accuracy": 0.019337
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 48,
+          "avg_conf": 0.230474,
+          "accuracy": 0.291667
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        }
+      ],
+      "n": 772,
+      "n_bins": 5
+    },
+    "ece_after": {
+      "ece": 0.007318,
+      "bins": [
+        {
+          "lo": 0.0,
+          "hi": 0.2,
+          "n": 724,
+          "avg_conf": 0.023083,
+          "accuracy": 0.019337
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 48,
+          "avg_conf": 0.230474,
+          "accuracy": 0.291667
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "n": 0,
+          "avg_conf": null,
+          "accuracy": null
+        }
+      ],
+      "n": 772,
+      "n_bins": 5
+    }
+  },
+  "sklearn_vs_manual_max_abs_diff": 8.326672684688674e-17,
+  "rows": [
+    {
+      "qid": "005cbf32",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "00baa57f",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "00c94566",
+      "category": "history",
+      "prob": 0.219619,
+      "label": 0
+    },
+    {
+      "qid": "010a76e2",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "013946fa",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "0163e046",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "01a18a24",
+      "category": "geography",
+      "prob": 0.168685,
+      "label": 0
+    },
+    {
+      "qid": "01e44153",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "01fff3f6",
+      "category": "sports",
+      "prob": 0.023673,
+      "label": 1
+    },
+    {
+      "qid": "0280489a",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "0363093e",
+      "category": "sports",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "03717685",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "03afe570",
+      "category": "history",
+      "prob": 0.06969,
+      "label": 0
+    },
+    {
+      "qid": "040ad68d",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "042b4913",
+      "category": "politics",
+      "prob": 0.127371,
+      "label": 0
+    },
+    {
+      "qid": "047b632f",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "04c211c1",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "056c7db5",
+      "category": "history",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "057a76bc",
+      "category": "books",
+      "prob": 0.166588,
+      "label": 0
+    },
+    {
+      "qid": "057e3f2d",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "05e10f57",
+      "category": "history",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "06d8d1ee",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "07527acb",
+      "category": "geography",
+      "prob": 0.242004,
+      "label": 1
+    },
+    {
+      "qid": "078b8657",
+      "category": "geography",
+      "prob": 0.021592,
+      "label": 0
+    },
+    {
+      "qid": "07d77d87",
+      "category": "geography",
+      "prob": 0.219619,
+      "label": 0
+    },
+    {
+      "qid": "07dd4ed4",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "08cbd2e7",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "09f46057",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "0a2d8c34",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "0a3bd290",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "0ae7953a",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "0bbbdb96",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "0c9f4e70",
+      "category": "politics",
+      "prob": 0.137011,
+      "label": 1
+    },
+    {
+      "qid": "0d075c69",
+      "category": "books",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "0d59160b",
+      "category": "music",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "0d9dab2d",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "0f328387",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "0f481418",
+      "category": "history",
+      "prob": 0.000471,
+      "label": 0
+    },
+    {
+      "qid": "0f501f46",
+      "category": "books",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "0f947caa",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "101ae0cf",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "10831ab9",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "10e6edfd",
+      "category": "music",
+      "prob": 0.02428,
+      "label": 0
+    },
+    {
+      "qid": "116efff1",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "118bbf10",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "11c93890",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "11caf307",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "11cf7439",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "11dfec2b",
+      "category": "music",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "12478be2",
+      "category": "movies",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "12560696",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "126d380f",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "12bc68c3",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "12cdebe8",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "12cf2165",
+      "category": "history",
+      "prob": 0.287004,
+      "label": 0
+    },
+    {
+      "qid": "136109bd",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "137846b7",
+      "category": "books",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "13b386cd",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "13fceabe",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "14ea73a4",
+      "category": "movies",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "154d1b71",
+      "category": "books",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "156dc90d",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "160eb679",
+      "category": "books",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "162ffde3",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "1672c743",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "167583a6",
+      "category": "politics",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "16b887fd",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "177dcbf9",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "1785fb3a",
+      "category": "history",
+      "prob": 0.113462,
+      "label": 0
+    },
+    {
+      "qid": "17b18a73",
+      "category": "music",
+      "prob": 0.001502,
+      "label": 0
+    },
+    {
+      "qid": "17ed8d30",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "17efef37",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "1847c2a1",
+      "category": "history",
+      "prob": 0.1922,
+      "label": 0
+    },
+    {
+      "qid": "18b32881",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "18b40293",
+      "category": "music",
+      "prob": 0.124409,
+      "label": 0
+    },
+    {
+      "qid": "190ff674",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "193c8093",
+      "category": "movies",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "19f244a1",
+      "category": "politics",
+      "prob": 0.209608,
+      "label": 0
+    },
+    {
+      "qid": "19f9d909",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "1a33becd",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "1ad47845",
+      "category": "politics",
+      "prob": 0.13149,
+      "label": 0
+    },
+    {
+      "qid": "1b25306a",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "1b532abc",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "1c56aa72",
+      "category": "movies",
+      "prob": 0.287004,
+      "label": 0
+    },
+    {
+      "qid": "1c68dc8f",
+      "category": "politics",
+      "prob": 0.209714,
+      "label": 0
+    },
+    {
+      "qid": "1de2971f",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "1e638439",
+      "category": "videogames",
+      "prob": 0.01009,
+      "label": 1
+    },
+    {
+      "qid": "1ec64bb2",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "1fc9b47f",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "1fe59b62",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "203069e0",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "20aa0b6d",
+      "category": "videogames",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "20eda5ce",
+      "category": "politics",
+      "prob": 0.210329,
+      "label": 0
+    },
+    {
+      "qid": "2129ca80",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "2159f82f",
+      "category": "geography",
+      "prob": 0.227277,
+      "label": 1
+    },
+    {
+      "qid": "21d9c7b5",
+      "category": "books",
+      "prob": 0.227277,
+      "label": 0
+    },
+    {
+      "qid": "21eb8b5b",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "223f04e4",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "224356ab",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "2244d257",
+      "category": "music",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "2285c876",
+      "category": "politics",
+      "prob": 0.136153,
+      "label": 1
+    },
+    {
+      "qid": "22f61189",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "236af632",
+      "category": "books",
+      "prob": 0.027643,
+      "label": 0
+    },
+    {
+      "qid": "23706f48",
+      "category": "books",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "237f0ff0",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "239fa31d",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "250c1d07",
+      "category": "movies",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "2548ae2c",
+      "category": "geography",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "255fc250",
+      "category": "music",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "25be51bb",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "25ed319e",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "261c6c65",
+      "category": "geography",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "2664570c",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "26e693d0",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "273dab8b",
+      "category": "movies",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "2748f29b",
+      "category": "books",
+      "prob": 0.287004,
+      "label": 0
+    },
+    {
+      "qid": "27c763e8",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "27cb4b7a",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "27d6f3c3",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "286dbe53",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "28756e62",
+      "category": "movies",
+      "prob": 0.113462,
+      "label": 0
+    },
+    {
+      "qid": "289320bb",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "290e805b",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "29a40b32",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "29e5bf22",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "29f410e9",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "2aa22eb6",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "2bdb99f3",
+      "category": "history",
+      "prob": 0.128358,
+      "label": 1
+    },
+    {
+      "qid": "2c1804b1",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "2c374e3e",
+      "category": "politics",
+      "prob": 0.134885,
+      "label": 1
+    },
+    {
+      "qid": "2c60be84",
+      "category": "movies",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "2d13ed2f",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "2d19c0c3",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "2d30709b",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "2d71b259",
+      "category": "politics",
+      "prob": 0.171176,
+      "label": 0
+    },
+    {
+      "qid": "2d9fcf8e",
+      "category": "movies",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "2e52344e",
+      "category": "music",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "2f08c598",
+      "category": "books",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "2f4867c6",
+      "category": "geography",
+      "prob": 0.000715,
+      "label": 0
+    },
+    {
+      "qid": "2f7c6f5e",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "2fcbd091",
+      "category": "history",
+      "prob": 0.000919,
+      "label": 0
+    },
+    {
+      "qid": "2ffcd6cd",
+      "category": "politics",
+      "prob": 0.127371,
+      "label": 0
+    },
+    {
+      "qid": "3011bb09",
+      "category": "politics",
+      "prob": 0.024168,
+      "label": 0
+    },
+    {
+      "qid": "30c7bf1f",
+      "category": "books",
+      "prob": 0.017042,
+      "label": 0
+    },
+    {
+      "qid": "315b5e18",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "31935ad1",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "31aa0f8c",
+      "category": "politics",
+      "prob": 0.126612,
+      "label": 0
+    },
+    {
+      "qid": "3208cd46",
+      "category": "politics",
+      "prob": 0.13149,
+      "label": 0
+    },
+    {
+      "qid": "3232b60a",
+      "category": "history",
+      "prob": 0.000919,
+      "label": 0
+    },
+    {
+      "qid": "3258c894",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "32c403c6",
+      "category": "books",
+      "prob": 0.287004,
+      "label": 1
+    },
+    {
+      "qid": "32fd2909",
+      "category": "history",
+      "prob": 0.107128,
+      "label": 0
+    },
+    {
+      "qid": "33c89366",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "33e38cd2",
+      "category": "geography",
+      "prob": 0.163361,
+      "label": 0
+    },
+    {
+      "qid": "33e5fe56",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "34409836",
+      "category": "music",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "34c2473f",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "34f3d52a",
+      "category": "politics",
+      "prob": 0.181062,
+      "label": 0
+    },
+    {
+      "qid": "35044026",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "35170ec9",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "354f846e",
+      "category": "politics",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "35a1616f",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "35cfbbd4",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "35d8455d",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "35daa119",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "3716d98b",
+      "category": "sports",
+      "prob": 0.030885,
+      "label": 0
+    },
+    {
+      "qid": "37b6c9bf",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "37bf8ec3",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "37d86742",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "37f55556",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "3880be82",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "396e7c4f",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "397e26a5",
+      "category": "history",
+      "prob": 0.015278,
+      "label": 0
+    },
+    {
+      "qid": "3a5dde6c",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "3a7231cd",
+      "category": "history",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "3ade14ef",
+      "category": "books",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "3b032764",
+      "category": "sports",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "3b3efb9c",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "3b4e7a21",
+      "category": "movies",
+      "prob": 0.017183,
+      "label": 0
+    },
+    {
+      "qid": "3bb14d10",
+      "category": "history",
+      "prob": 0.000715,
+      "label": 0
+    },
+    {
+      "qid": "3c469148",
+      "category": "geography",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "3c49d368",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "3d03eb41",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "3d0e04b8",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "3d594065",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "3e7e2b48",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "3eca9f86",
+      "category": "history",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "3f75716c",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "40647d8a",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "40df3d9c",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "41584e82",
+      "category": "books",
+      "prob": 0.027146,
+      "label": 0
+    },
+    {
+      "qid": "427c8f5c",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "42874384",
+      "category": "movies",
+      "prob": 0.020217,
+      "label": 0
+    },
+    {
+      "qid": "430fa3bf",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "432156fc",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "446bef60",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "44b0e89c",
+      "category": "history",
+      "prob": 0.141194,
+      "label": 0
+    },
+    {
+      "qid": "4514382c",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "4518d705",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "4597be90",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "464af1e9",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "46a7a1cc",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "46cf0001",
+      "category": "books",
+      "prob": 0.1922,
+      "label": 0
+    },
+    {
+      "qid": "47dbf998",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "480bb41d",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "486ec8b4",
+      "category": "books",
+      "prob": 0.022172,
+      "label": 0
+    },
+    {
+      "qid": "48c94072",
+      "category": "politics",
+      "prob": 0.001207,
+      "label": 0
+    },
+    {
+      "qid": "48ef5dfd",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "4938b81c",
+      "category": "history",
+      "prob": 0.113462,
+      "label": 0
+    },
+    {
+      "qid": "49490b68",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "49522613",
+      "category": "movies",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "49b8206b",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "4a3388c1",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "4acea194",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "4afe8831",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "4b0f7fcc",
+      "category": "politics",
+      "prob": 0.209714,
+      "label": 0
+    },
+    {
+      "qid": "4b2fad7d",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "4bd22dcf",
+      "category": "politics",
+      "prob": 0.18135,
+      "label": 0
+    },
+    {
+      "qid": "4be842cf",
+      "category": "books",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "4c662368",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "4c8da1d5",
+      "category": "history",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "4ccc7415",
+      "category": "politics",
+      "prob": 0.131059,
+      "label": 0
+    },
+    {
+      "qid": "4cdab100",
+      "category": "books",
+      "prob": 0.001207,
+      "label": 0
+    },
+    {
+      "qid": "4dd92765",
+      "category": "movies",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "4e8bfa62",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "4f7af6c7",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "4f93a661",
+      "category": "movies",
+      "prob": 0.093028,
+      "label": 1
+    },
+    {
+      "qid": "4fb93d93",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5054be2d",
+      "category": "history",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "50b36861",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 1
+    },
+    {
+      "qid": "50e65cf0",
+      "category": "geography",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "5109c873",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "51cadbae",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "52189fff",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "52ba4569",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "5301d03b",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "532fe272",
+      "category": "politics",
+      "prob": 0.01009,
+      "label": 0
+    },
+    {
+      "qid": "5362eb29",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "537804d6",
+      "category": "books",
+      "prob": 0.001527,
+      "label": 0
+    },
+    {
+      "qid": "53fe42a8",
+      "category": "music",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "544f5f20",
+      "category": "politics",
+      "prob": 0.13149,
+      "label": 0
+    },
+    {
+      "qid": "54b4bd9a",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5538570e",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5555c10c",
+      "category": "geography",
+      "prob": 0.148205,
+      "label": 0
+    },
+    {
+      "qid": "55596001",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "55893bd9",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "559fa681",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "55a25876",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "55da7a3a",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "55e5a9f9",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "55e5fc28",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "56b3d365",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "5719318b",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "57930e07",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "57a1974c",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "57c86cec",
+      "category": "music",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "580830c9",
+      "category": "books",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "585d5933",
+      "category": "history",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "58ac7e08",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "58c9fbcf",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "58d1c7aa",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "591687db",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "592a154d",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "59b1c8f7",
+      "category": "music",
+      "prob": 0.031616,
+      "label": 0
+    },
+    {
+      "qid": "5a0402cd",
+      "category": "history",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "5a04fcb5",
+      "category": "books",
+      "prob": 0.032968,
+      "label": 0
+    },
+    {
+      "qid": "5a3a1388",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "5a703acb",
+      "category": "books",
+      "prob": 0.025748,
+      "label": 0
+    },
+    {
+      "qid": "5a89694c",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "5a9fa003",
+      "category": "music",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "5b3e666b",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "5b4fa057",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "5b97a129",
+      "category": "history",
+      "prob": 0.25399,
+      "label": 0
+    },
+    {
+      "qid": "5bb8b5af",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5bfb002f",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "5c6f0059",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "5c7b7b08",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "5ce82547",
+      "category": "geography",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5d201dc8",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "5df2185a",
+      "category": "videogames",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "5e6471a7",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "5eb129a5",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "5ee89c84",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "5f2cedd9",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "5f81dce2",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "6018630f",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6031f2d2",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "60447488",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "609a12f1",
+      "category": "music",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "60de4533",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "60f70eae",
+      "category": "politics",
+      "prob": 0.135242,
+      "label": 0
+    },
+    {
+      "qid": "60f94bde",
+      "category": "geography",
+      "prob": 0.287004,
+      "label": 0
+    },
+    {
+      "qid": "61782826",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "61bc3e0e",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "624a29e0",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "62884856",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "628b092d",
+      "category": "history",
+      "prob": 0.025748,
+      "label": 0
+    },
+    {
+      "qid": "62a6231f",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "62eae50c",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "640d8184",
+      "category": "music",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "64688ea1",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "6554cf15",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "65586c25",
+      "category": "books",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "665957ab",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "666fcb82",
+      "category": "geography",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "66852cc2",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "66c84d8a",
+      "category": "politics",
+      "prob": 0.029054,
+      "label": 0
+    },
+    {
+      "qid": "675ef33b",
+      "category": "politics",
+      "prob": 0.027146,
+      "label": 0
+    },
+    {
+      "qid": "6792df71",
+      "category": "movies",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "67bf453a",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6877897e",
+      "category": "movies",
+      "prob": 0.287004,
+      "label": 0
+    },
+    {
+      "qid": "68f5e75d",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "6929d19a",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "69f0394d",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "69f13538",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "6a1c3cd0",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "6a392aad",
+      "category": "geography",
+      "prob": 0.24813,
+      "label": 0
+    },
+    {
+      "qid": "6a9f06de",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "6be3c090",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6bfc9021",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "6c1e0622",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "6cabd00f",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6cf364d0",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6d4674b4",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "6d4cb0a0",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6d52fbf3",
+      "category": "books",
+      "prob": 0.043433,
+      "label": 0
+    },
+    {
+      "qid": "6ecae1bf",
+      "category": "sports",
+      "prob": 0.163361,
+      "label": 0
+    },
+    {
+      "qid": "6ef06918",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "6f0350e7",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "6f184137",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "6f84d46e",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "6f9a7ef0",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "7002b828",
+      "category": "videogames",
+      "prob": 0.001736,
+      "label": 0
+    },
+    {
+      "qid": "70163257",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "701a268f",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "703231c5",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "71f4949c",
+      "category": "geography",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "724db5c0",
+      "category": "music",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "7296af00",
+      "category": "movies",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "73611197",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "739c7ef1",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "73da33b9",
+      "category": "geography",
+      "prob": 0.148205,
+      "label": 0
+    },
+    {
+      "qid": "73dd5453",
+      "category": "music",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "74945f8c",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "7500e47a",
+      "category": "videogames",
+      "prob": 0.139455,
+      "label": 0
+    },
+    {
+      "qid": "758e7191",
+      "category": "movies",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "76286d9f",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "76500c20",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "7682da6c",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "768d7455",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "76dc240c",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "77215135",
+      "category": "movies",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "77c37e48",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "7816ee1f",
+      "category": "politics",
+      "prob": 0.127755,
+      "label": 0
+    },
+    {
+      "qid": "78bd6553",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "78e7dc59",
+      "category": "music",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "790659b8",
+      "category": "music",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "79327f58",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "793422de",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "794e3f94",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "79642aeb",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "797b8b14",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "7a763966",
+      "category": "geography",
+      "prob": 0.172638,
+      "label": 0
+    },
+    {
+      "qid": "7ab42179",
+      "category": "sports",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "7ae6f61f",
+      "category": "books",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "7af1f255",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "7be4c1b2",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "7c586891",
+      "category": "history",
+      "prob": 0.000928,
+      "label": 0
+    },
+    {
+      "qid": "7d4531cc",
+      "category": "history",
+      "prob": 0.1922,
+      "label": 0
+    },
+    {
+      "qid": "7d608582",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "7d6cebf2",
+      "category": "geography",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "7dd2b609",
+      "category": "geography",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "7ed28874",
+      "category": "music",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "7ed424f2",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "7f21d41c",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "7fa01efc",
+      "category": "history",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "8025f844",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "802e486f",
+      "category": "books",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "8180c566",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "81cb8f0c",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "81ef3f4b",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "8230c50e",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "824c3403",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "82f46d5a",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "82f8eb06",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "82fd7c1f",
+      "category": "politics",
+      "prob": 0.130515,
+      "label": 0
+    },
+    {
+      "qid": "8324d43a",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "832f84f4",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "834be5cf",
+      "category": "sports",
+      "prob": 0.084483,
+      "label": 0
+    },
+    {
+      "qid": "83789a65",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "838cbcdb",
+      "category": "videogames",
+      "prob": 0.000715,
+      "label": 0
+    },
+    {
+      "qid": "838da33e",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "83d6c163",
+      "category": "politics",
+      "prob": 0.180802,
+      "label": 0
+    },
+    {
+      "qid": "83fd8425",
+      "category": "books",
+      "prob": 0.178348,
+      "label": 0
+    },
+    {
+      "qid": "84c976a7",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "8564432e",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "8574679e",
+      "category": "politics",
+      "prob": 0.210329,
+      "label": 0
+    },
+    {
+      "qid": "8598ea06",
+      "category": "history",
+      "prob": 0.017183,
+      "label": 0
+    },
+    {
+      "qid": "85e0b552",
+      "category": "music",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "85eaaeef",
+      "category": "videogames",
+      "prob": 0.163361,
+      "label": 0
+    },
+    {
+      "qid": "8653204e",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "8662c32d",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "87150fa6",
+      "category": "geography",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "87901d43",
+      "category": "movies",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "884cadba",
+      "category": "sports",
+      "prob": 0.138998,
+      "label": 0
+    },
+    {
+      "qid": "8888929e",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "88b31692",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "892133af",
+      "category": "geography",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "892d8f00",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "89ec0f71",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "8a839c3d",
+      "category": "books",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "8a8a1a4d",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "8ac056cb",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "8b2cd02a",
+      "category": "books",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "8b473830",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "8b614fcc",
+      "category": "movies",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "8b64675a",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "8b9a4630",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "8b9dff52",
+      "category": "music",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "8baac2ab",
+      "category": "books",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "8cc1e05c",
+      "category": "geography",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "8cd90a6f",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "8cf6559e",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "8cfeddd7",
+      "category": "books",
+      "prob": 0.113462,
+      "label": 0
+    },
+    {
+      "qid": "8db4fdd5",
+      "category": "history",
+      "prob": 0.00139,
+      "label": 0
+    },
+    {
+      "qid": "8de4cf2c",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "8e797e4c",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "8e7b8e7a",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "8e9df068",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "8f26d528",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "8f7196fd",
+      "category": "books",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "91354a23",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "914d3baa",
+      "category": "politics",
+      "prob": 0.135558,
+      "label": 0
+    },
+    {
+      "qid": "919e819b",
+      "category": "geography",
+      "prob": 0.219619,
+      "label": 0
+    },
+    {
+      "qid": "91b8fc8c",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "91c7335e",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "92006b9b",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "924516e1",
+      "category": "books",
+      "prob": 0.055947,
+      "label": 0
+    },
+    {
+      "qid": "926d6a87",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "928c90cc",
+      "category": "books",
+      "prob": 0.001383,
+      "label": 0
+    },
+    {
+      "qid": "92a85609",
+      "category": "books",
+      "prob": 0.055947,
+      "label": 0
+    },
+    {
+      "qid": "92b34ba1",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "932e46fb",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "935b0b4b",
+      "category": "books",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "93b6a4ff",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "93bafe61",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "93c9881e",
+      "category": "movies",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "94320967",
+      "category": "books",
+      "prob": 0.24813,
+      "label": 1
+    },
+    {
+      "qid": "947e7074",
+      "category": "music",
+      "prob": 0.023673,
+      "label": 1
+    },
+    {
+      "qid": "949aa5ec",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "9581b68e",
+      "category": "geography",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "96b5d37e",
+      "category": "videogames",
+      "prob": 0.001315,
+      "label": 0
+    },
+    {
+      "qid": "97365087",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "976a2fd1",
+      "category": "history",
+      "prob": 0.029401,
+      "label": 0
+    },
+    {
+      "qid": "97af67f8",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "97b83673",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "98c9a140",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "9927f9f7",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "9987c3ce",
+      "category": "history",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "99aeb091",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "99b02eee",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "9a701f09",
+      "category": "geography",
+      "prob": 0.214529,
+      "label": 0
+    },
+    {
+      "qid": "9aa42f35",
+      "category": "history",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "9b077c8e",
+      "category": "music",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "9b0c22cf",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "9b2dc17f",
+      "category": "music",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "9b8e57f4",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "9c9e6398",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "9ca2467b",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "9ce24908",
+      "category": "sports",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "9cf9fffd",
+      "category": "geography",
+      "prob": 0.124409,
+      "label": 0
+    },
+    {
+      "qid": "9d9069fb",
+      "category": "books",
+      "prob": 0.022464,
+      "label": 0
+    },
+    {
+      "qid": "9e85a5d8",
+      "category": "books",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "9ec79ce3",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "9ee05936",
+      "category": "geography",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "9f471e18",
+      "category": "books",
+      "prob": 0.1922,
+      "label": 0
+    },
+    {
+      "qid": "9f7d8e76",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "a0294615",
+      "category": "movies",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "a0a228e7",
+      "category": "politics",
+      "prob": 0.001371,
+      "label": 0
+    },
+    {
+      "qid": "a0c5dd58",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "a2066180",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "a2aad11e",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "a392f311",
+      "category": "history",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "a398bb9e",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "a4fa62b0",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "a50672e4",
+      "category": "videogames",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "a55f4c08",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "a5b3e883",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "a6205111",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "a6c475c5",
+      "category": "movies",
+      "prob": 0.219619,
+      "label": 1
+    },
+    {
+      "qid": "a719c693",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "a75c3bde",
+      "category": "books",
+      "prob": 0.011514,
+      "label": 0
+    },
+    {
+      "qid": "a76717a7",
+      "category": "history",
+      "prob": 0.017183,
+      "label": 0
+    },
+    {
+      "qid": "a7a50217",
+      "category": "books",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "a7b56e6c",
+      "category": "geography",
+      "prob": 0.124409,
+      "label": 0
+    },
+    {
+      "qid": "a7e2cd9b",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "a868b824",
+      "category": "movies",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "a8f5c58e",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "a96f458e",
+      "category": "movies",
+      "prob": 0.001317,
+      "label": 0
+    },
+    {
+      "qid": "a984c070",
+      "category": "books",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "a9b29878",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "aa1f113e",
+      "category": "geography",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "aa67f731",
+      "category": "movies",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "aae0225d",
+      "category": "geography",
+      "prob": 0.01009,
+      "label": 0
+    },
+    {
+      "qid": "ab6e2067",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "abf13a54",
+      "category": "history",
+      "prob": 0.141194,
+      "label": 0
+    },
+    {
+      "qid": "acc2508b",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "ad37eec7",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "adbdf145",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "adcfaec4",
+      "category": "music",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "ae23bb8d",
+      "category": "books",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "aee98f4e",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "af5428a7",
+      "category": "books",
+      "prob": 0.242004,
+      "label": 0
+    },
+    {
+      "qid": "af82fcbd",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "af9cf15b",
+      "category": "books",
+      "prob": 0.032968,
+      "label": 1
+    },
+    {
+      "qid": "afe5627b",
+      "category": "politics",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "b01fed3f",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "b045d266",
+      "category": "music",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "b055a3ad",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "b0802e9e",
+      "category": "history",
+      "prob": 0.144688,
+      "label": 0
+    },
+    {
+      "qid": "b0988c89",
+      "category": "politics",
+      "prob": 0.171891,
+      "label": 0
+    },
+    {
+      "qid": "b0c2afb6",
+      "category": "books",
+      "prob": 0.1922,
+      "label": 0
+    },
+    {
+      "qid": "b0f3e16f",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "b133a4f8",
+      "category": "politics",
+      "prob": 0.210621,
+      "label": 0
+    },
+    {
+      "qid": "b13e4877",
+      "category": "books",
+      "prob": 0.055947,
+      "label": 0
+    },
+    {
+      "qid": "b1aa7082",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "b23554b7",
+      "category": "books",
+      "prob": 0.219619,
+      "label": 1
+    },
+    {
+      "qid": "b23b41f4",
+      "category": "sports",
+      "prob": 0.104453,
+      "label": 0
+    },
+    {
+      "qid": "b2771b39",
+      "category": "books",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "b29a62af",
+      "category": "history",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "b2ab4606",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 1
+    },
+    {
+      "qid": "b2c477d0",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "b2c6cd86",
+      "category": "books",
+      "prob": 0.043433,
+      "label": 0
+    },
+    {
+      "qid": "b2d8d95b",
+      "category": "politics",
+      "prob": 0.000471,
+      "label": 0
+    },
+    {
+      "qid": "b328f64a",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "b3530e02",
+      "category": "history",
+      "prob": 0.000471,
+      "label": 0
+    },
+    {
+      "qid": "b3e6ee05",
+      "category": "books",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "b460e173",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "b4f8486a",
+      "category": "videogames",
+      "prob": 0.001528,
+      "label": 0
+    },
+    {
+      "qid": "b5103288",
+      "category": "sports",
+      "prob": 0.039323,
+      "label": 0
+    },
+    {
+      "qid": "b5237e97",
+      "category": "music",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "b52e43a7",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "b56037b7",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "b5902ce3",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "b5f1634a",
+      "category": "books",
+      "prob": 0.219619,
+      "label": 1
+    },
+    {
+      "qid": "b640ce97",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "b6a81067",
+      "category": "geography",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "b6b37fe5",
+      "category": "geography",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "b72abd96",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "b7635a9b",
+      "category": "politics",
+      "prob": 0.18135,
+      "label": 0
+    },
+    {
+      "qid": "b9354cf6",
+      "category": "music",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "b957d8db",
+      "category": "politics",
+      "prob": 0.209825,
+      "label": 0
+    },
+    {
+      "qid": "ba10b41d",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "ba39f121",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "bae1b011",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "bb04e9c4",
+      "category": "books",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "bb189d18",
+      "category": "books",
+      "prob": 0.025748,
+      "label": 0
+    },
+    {
+      "qid": "bbde93c5",
+      "category": "politics",
+      "prob": 0.166588,
+      "label": 0
+    },
+    {
+      "qid": "bc54f7a5",
+      "category": "music",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "bc580634",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "bc88cabb",
+      "category": "books",
+      "prob": 0.09084,
+      "label": 0
+    },
+    {
+      "qid": "bd3361bf",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "bd3ab914",
+      "category": "movies",
+      "prob": 0.227277,
+      "label": 1
+    },
+    {
+      "qid": "bdaa6439",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "be1615d8",
+      "category": "politics",
+      "prob": 0.130403,
+      "label": 0
+    },
+    {
+      "qid": "be5e077e",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "bee1c7fb",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "bf124697",
+      "category": "books",
+      "prob": 0.242004,
+      "label": 0
+    },
+    {
+      "qid": "bf59f284",
+      "category": "geography",
+      "prob": 0.093028,
+      "label": 0
+    },
+    {
+      "qid": "bf92a556",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "bff13d8f",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c05a248b",
+      "category": "history",
+      "prob": 0.20733,
+      "label": 0
+    },
+    {
+      "qid": "c08bbe79",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "c116348a",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "c16b8cdb",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "c16e5601",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "c18a4a2e",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "c1b8719e",
+      "category": "geography",
+      "prob": 0.024168,
+      "label": 0
+    },
+    {
+      "qid": "c1f7e698",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "c2288a5e",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "c27144e0",
+      "category": "books",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "c2bab4dd",
+      "category": "books",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "c2f6d490",
+      "category": "movies",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c3428c26",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "c3c204ca",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "c4461b7b",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "c45e55c9",
+      "category": "movies",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c46445c8",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "c4c91195",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "c50ca18c",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c51b557a",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "c536edfa",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c546d0ad",
+      "category": "videogames",
+      "prob": 0.000928,
+      "label": 0
+    },
+    {
+      "qid": "c60d0fbb",
+      "category": "books",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "c63de810",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c6da5920",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "c6eb80cc",
+      "category": "politics",
+      "prob": 0.127844,
+      "label": 1
+    },
+    {
+      "qid": "c711d077",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "c7337e73",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "c84ec135",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "c86fccce",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "c899af86",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "c905ca2a",
+      "category": "politics",
+      "prob": 0.135242,
+      "label": 1
+    },
+    {
+      "qid": "c92cffb3",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "c937b049",
+      "category": "movies",
+      "prob": 0.148205,
+      "label": 0
+    },
+    {
+      "qid": "ca35a582",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "cb1f5fe3",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "cb3d22e1",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "cb45cca5",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "cb89fc4c",
+      "category": "movies",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "cbc5aaee",
+      "category": "sports",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "cbe513b9",
+      "category": "geography",
+      "prob": 0.175796,
+      "label": 0
+    },
+    {
+      "qid": "cbe8c975",
+      "category": "movies",
+      "prob": 0.051546,
+      "label": 0
+    },
+    {
+      "qid": "cbf0f6c7",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "cc7d0418",
+      "category": "videogames",
+      "prob": 0.001741,
+      "label": 0
+    },
+    {
+      "qid": "ccb46ca8",
+      "category": "politics",
+      "prob": 0.13149,
+      "label": 0
+    },
+    {
+      "qid": "cee879b7",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "cf120515",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "cf216967",
+      "category": "history",
+      "prob": 0.000919,
+      "label": 0
+    },
+    {
+      "qid": "cf736479",
+      "category": "books",
+      "prob": 0.032968,
+      "label": 0
+    },
+    {
+      "qid": "cfde3da8",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "d1823733",
+      "category": "geography",
+      "prob": 0.227277,
+      "label": 1
+    },
+    {
+      "qid": "d1ad7ad5",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "d2081455",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "d2288822",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "d27f3b69",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "d2962287",
+      "category": "movies",
+      "prob": 0.01009,
+      "label": 0
+    },
+    {
+      "qid": "d2b555b0",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "d30052f7",
+      "category": "history",
+      "prob": 0.000471,
+      "label": 0
+    },
+    {
+      "qid": "d34aa995",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "d47dbcdd",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "d48fe931",
+      "category": "geography",
+      "prob": 0.242004,
+      "label": 0
+    },
+    {
+      "qid": "d4f5ad3a",
+      "category": "music",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "d58b76b8",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "d5918938",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "d60ba6cb",
+      "category": "history",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "d65cbdec",
+      "category": "history",
+      "prob": 0.001241,
+      "label": 0
+    },
+    {
+      "qid": "d67dfb2b",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "d6acdf00",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "d6c5027e",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "d6ea286f",
+      "category": "books",
+      "prob": 0.242004,
+      "label": 1
+    },
+    {
+      "qid": "d803cc78",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "d81f0bb7",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "d843c92a",
+      "category": "music",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "d89c2045",
+      "category": "sports",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "d8a4fd32",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "d920b498",
+      "category": "books",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "d94808d0",
+      "category": "movies",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "d9d33fe0",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "da6eb08e",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "daa58412",
+      "category": "movies",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "dbc493e0",
+      "category": "geography",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "dc01fac1",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "dc5d4706",
+      "category": "videogames",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "dc716ba5",
+      "category": "history",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "dc8db687",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "dd017383",
+      "category": "movies",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "dd3ce69d",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "dd68a539",
+      "category": "history",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "dda3fb67",
+      "category": "geography",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "ddd30b5d",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "dde5cc70",
+      "category": "books",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "de3d49a3",
+      "category": "geography",
+      "prob": 0.113462,
+      "label": 0
+    },
+    {
+      "qid": "dee08f0a",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "def5ce0f",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "df83827e",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "dfa4ef53",
+      "category": "history",
+      "prob": 0.022441,
+      "label": 0
+    },
+    {
+      "qid": "dfcf2c64",
+      "category": "books",
+      "prob": 0.219619,
+      "label": 0
+    },
+    {
+      "qid": "e047288b",
+      "category": "geography",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "e05094ac",
+      "category": "books",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "e11133a1",
+      "category": "movies",
+      "prob": 0.242004,
+      "label": 1
+    },
+    {
+      "qid": "e121bc3e",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "e14a5c50",
+      "category": "movies",
+      "prob": 0.214529,
+      "label": 0
+    },
+    {
+      "qid": "e272b297",
+      "category": "history",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "e293e18e",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "e2dc17e0",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "e3087913",
+      "category": "books",
+      "prob": 0.219619,
+      "label": 1
+    },
+    {
+      "qid": "e3536c25",
+      "category": "books",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "e3a83658",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "e3ada391",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "e43702ad",
+      "category": "history",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "e4861c62",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "e5eea5ea",
+      "category": "history",
+      "prob": 0.128358,
+      "label": 0
+    },
+    {
+      "qid": "e6121995",
+      "category": "music",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "e62777e4",
+      "category": "books",
+      "prob": 0.24813,
+      "label": 1
+    },
+    {
+      "qid": "e673de3c",
+      "category": "history",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "e6b403b6",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "e71e1aa2",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "e7e846a6",
+      "category": "history",
+      "prob": 0.031123,
+      "label": 0
+    },
+    {
+      "qid": "e7f25007",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "e8996a13",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "e8d785f9",
+      "category": "politics",
+      "prob": 0.033833,
+      "label": 0
+    },
+    {
+      "qid": "e8e2cffa",
+      "category": "movies",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "e8fda26f",
+      "category": "music",
+      "prob": 0.020217,
+      "label": 0
+    },
+    {
+      "qid": "e9536d51",
+      "category": "history",
+      "prob": 0.014796,
+      "label": 0
+    },
+    {
+      "qid": "e99404ec",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "ea07127d",
+      "category": "videogames",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "ea446ac8",
+      "category": "sports",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "ea839529",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "ead4eace",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "eaec71d2",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "eb31835c",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "eb4d8c69",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "eb8d8804",
+      "category": "videogames",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "ec1d94cf",
+      "category": "geography",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "ec2f1490",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "ec31bff5",
+      "category": "music",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "ec4f0aa9",
+      "category": "music",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "ec7b1a64",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "ecb7180c",
+      "category": "movies",
+      "prob": 0.030752,
+      "label": 0
+    },
+    {
+      "qid": "ed149b18",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "edadfed0",
+      "category": "books",
+      "prob": 0.00149,
+      "label": 0
+    },
+    {
+      "qid": "edaf3d26",
+      "category": "books",
+      "prob": 0.128358,
+      "label": 0
+    },
+    {
+      "qid": "ede6266a",
+      "category": "music",
+      "prob": 0.023673,
+      "label": 0
+    },
+    {
+      "qid": "ee5c034b",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "efc7caad",
+      "category": "videogames",
+      "prob": 0.00125,
+      "label": 0
+    },
+    {
+      "qid": "f01c6bb3",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "f032598d",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "f05601a3",
+      "category": "history",
+      "prob": 0.033733,
+      "label": 0
+    },
+    {
+      "qid": "f0944ac2",
+      "category": "movies",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "f13f8638",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f1829a69",
+      "category": "history",
+      "prob": 0.198216,
+      "label": 0
+    },
+    {
+      "qid": "f19141af",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "f1a5db14",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "f1b9850d",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f1eada68",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "f2485fd4",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "f25294ae",
+      "category": "books",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "f25868ac",
+      "category": "history",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "f2bae3aa",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f31def6d",
+      "category": "music",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "f3a57145",
+      "category": "movies",
+      "prob": 0.138998,
+      "label": 0
+    },
+    {
+      "qid": "f3d844ca",
+      "category": "books",
+      "prob": 0.219619,
+      "label": 1
+    },
+    {
+      "qid": "f40c2645",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "f43377fb",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f448e4bd",
+      "category": "geography",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "f46e8db9",
+      "category": "videogames",
+      "prob": 0.000739,
+      "label": 0
+    },
+    {
+      "qid": "f4c0efd3",
+      "category": "music",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "f4e85132",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f4f3d079",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "f533ea0c",
+      "category": "books",
+      "prob": 0.166588,
+      "label": 0
+    },
+    {
+      "qid": "f5a099a5",
+      "category": "books",
+      "prob": 0.204966,
+      "label": 0
+    },
+    {
+      "qid": "f626d544",
+      "category": "history",
+      "prob": 0.028587,
+      "label": 0
+    },
+    {
+      "qid": "f6ca0034",
+      "category": "geography",
+      "prob": 0.029513,
+      "label": 0
+    },
+    {
+      "qid": "f70de2c9",
+      "category": "sports",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "f77c3ff9",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "f7c30a3a",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "f92961a1",
+      "category": "sports",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "f9ef65c4",
+      "category": "history",
+      "prob": 0.000928,
+      "label": 0
+    },
+    {
+      "qid": "fa32cf79",
+      "category": "politics",
+      "prob": 0.221359,
+      "label": 0
+    },
+    {
+      "qid": "fa57903d",
+      "category": "music",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "fa6b0434",
+      "category": "politics",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "fa6b10b7",
+      "category": "politics",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "faf53b45",
+      "category": "politics",
+      "prob": 0.124409,
+      "label": 1
+    },
+    {
+      "qid": "fb2caf1b",
+      "category": "books",
+      "prob": 0.051546,
+      "label": 0
+    },
+    {
+      "qid": "fb2e19d7",
+      "category": "videogames",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "fbb8c5ee",
+      "category": "history",
+      "prob": 0.001354,
+      "label": 0
+    },
+    {
+      "qid": "fbba3583",
+      "category": "sports",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "fbc336c2",
+      "category": "books",
+      "prob": 0.242004,
+      "label": 0
+    },
+    {
+      "qid": "fbdcdd16",
+      "category": "geography",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "fc9899b4",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "fd513cf8",
+      "category": "videogames",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "fd777f4c",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "fdc4efee",
+      "category": "sports",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "fdc65ec0",
+      "category": "politics",
+      "prob": 0.001355,
+      "label": 0
+    },
+    {
+      "qid": "fdd80f87",
+      "category": "history",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "fdeb3713",
+      "category": "videogames",
+      "prob": 0.001287,
+      "label": 0
+    },
+    {
+      "qid": "ff3ffc24",
+      "category": "sports",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "ff443248",
+      "category": "politics",
+      "prob": 0.0017,
+      "label": 0
+    },
+    {
+      "qid": "ff750c8f",
+      "category": "politics",
+      "prob": 0.001464,
+      "label": 0
+    },
+    {
+      "qid": "ff7fe570",
+      "category": "politics",
+      "prob": 0.132441,
+      "label": 0
+    },
+    {
+      "qid": "ffbfd02a",
+      "category": "geography",
+      "prob": 0.030752,
+      "label": 0
+    }
+  ]
+}

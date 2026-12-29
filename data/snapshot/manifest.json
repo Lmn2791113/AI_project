@@ -1,0 +1,257 @@
+{
+  "manifest_version": "1.2.0",
+  "project": "hi-wikidata-multihop-qa",
+  "source": {
+    "name": "qlever-wikidata",
+    "endpoint": "https://qlever.dev/api/wikidata",
+    "spec_endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+    "index_id": "wikidata-dump-2026-11-23-git024e571",
+    "index_description": "Wikidata dump 2026-11-23（latest-all.ttl.bz2 2026-11-23 + latest-lexemes.ttl.bz2 2026-11-27），18,002,750,367 triples（index_observed_at 观测），索引标注 updated LIVE",
+    "index_observed_at": "2026-12-27T13:17:41.607+08:00",
+    "index_num_triples": 18002750367,
+    "index_num_triples_latest": 18004042837,
+    "index_latest_observed_at": "2026-12-27T15:30:05.138+08:00",
+    "stats_url": "https://qlever.dev/api/wikidata?cmd=stats",
+    "index_name": "Complete Wikidata, TTL from https://dumps.wikimedia.org/wikidatawiki/entities (latest-all.ttl.bz2 from 23.11.2026 munged, latest-lexemes.ttl.bz2 from 27.11.2026), updated LIVE",
+    "index_git_hash": "024e571",
+    "note": "第三方全量 Wikidata 索引（QLever 公共实例），非官方 query.wikidata.org 端点。规格登记地址 spec_endpoint 对 /api/wikidata 返回 308 永久重定向至 endpoint，抓取直接请求 endpoint。index_id/index_description/index_observed_at 取自抓取窗口内的一次 stats 读数并锁定（data/snapshot/index_observation.json）；索引标注 updated LIVE，后续读数的三元组数见 index_num_triples_latest。论文表 2 引用 fetch_window，不得引用装配时间。"
+  },
+  "params": {
+    "offline": true,
+    "max_hops": 2,
+    "qps": 1,
+    "min_interval_s": 1.0,
+    "max_retries": 3,
+    "backoff_s": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "backoff_jitter_s": 0.5,
+    "cooldown_429_s": 15.0,
+    "budget_window_s": 60.0,
+    "budget_max_window_s": 26.0,
+    "user_agent": "hi-wikidata-multihop-qa/0.1 (AI course project; contact: project-owner@example.invalid)",
+    "timeout_s": [
+      10,
+      60
+    ],
+    "accept": "text/tab-separated-values",
+    "hop1_row_limit": 5000,
+    "hop2_row_limit": 2000,
+    "hop2_max_mids": 80,
+    "hop1_order_by": false,
+    "hop2_order_by": false,
+    "label_batch": 200,
+    "label_langs": [
+      "hi",
+      "en",
+      "mul"
+    ],
+    "label_max_nodes": 60000,
+    "truncation_policy": "truncated = hop2 响应行数达到 hop2_row_limit（可能截断）；neighbor_capped = 参与展开的邻居数 < 一键邻居总数；truncated_by ∈ {rows, neighbors, both, none} 为二者四分类；hop1_order_by/hop2_order_by 均为 false，达上限时返回子集取决于执行计划与索引状态（索引 updated LIVE）"
+  },
+  "data_version": {
+    "processed_files": {
+      "dev": "5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26",
+      "test": "bc54b0ff9a5178336fbf3464c382c7c6251dced6f4b6aa9885d6b68b938ad282",
+      "train": "017e180a29dc620994deac9cfc3ede3408ad983d65d9fad685d37c9eda2022ca"
+    },
+    "raw_files": {
+      "mintaka_train.json": "c417cdb0631ae075ff366ec814a7c09bf8542c3aeb0d2a5483e33c7a50f1dff7",
+      "mintaka_dev.json": "2970c155e656d3d869afa79137c67ba7b6c07ec17c40cdd0ffc4eacf00488148",
+      "mintaka_test.json": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+      "evaluate.py": "383e470ebe2cd37ad19d4ecd09991c413249a5c0d928c60f7cc6b9e6d094369b"
+    }
+  },
+  "fetch_window": {
+    "first": "2026-12-27T11:38:29.469+08:00",
+    "last": "2026-12-27T14:51:03.373+08:00"
+  },
+  "assembly_window": {
+    "started_at": "2026-12-27T16:30:30.391+08:00",
+    "finished_at": "2026-12-27T16:30:35.680+08:00"
+  },
+  "labels_refresh_window": {
+    "first": "2026-12-27T14:51:03.460+08:00",
+    "last": "2026-12-27T15:17:41.662+08:00",
+    "requests": 287,
+    "rounds": [
+      {
+        "requests": 278,
+        "first": "2026-12-27T14:51:03.460+08:00",
+        "last": "2026-12-27T15:05:35.352+08:00"
+      },
+      {
+        "requests": 9,
+        "first": "2026-12-27T15:17:31.855+08:00",
+        "last": "2026-12-27T15:17:41.662+08:00"
+      }
+    ],
+    "note": "标签在子图抓取完成后单独抓取/刷新，因此晚于 fetch_window；labels.fetched_this_run 只统计本轮装配新取的标签，与子图抓取无关。"
+  },
+  "truncated_records": {
+    "dev": 41,
+    "test": 94,
+    "train": 332,
+    "total": 467
+  },
+  "truncated_by": {
+    "both": 346,
+    "rows": 121,
+    "neighbors": 18,
+    "none": 605
+  },
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "records": 98,
+      "expected": 98,
+      "failed": 0,
+      "sha256": "b977c3dcf93a4c18fcfc0f61c379c303aea73718e5a69e48dc8f6aae27aae2d5",
+      "bytes": 5297421,
+      "started_at": "2026-12-27T11:38:29.469+08:00",
+      "finished_at": "2026-12-27T12:04:51.686+08:00",
+      "fetch_window": {
+        "first": "2026-12-27T11:38:29.469+08:00",
+        "last": "2026-12-27T12:04:51.686+08:00"
+      },
+      "assembly_window": {
+        "started_at": "2026-12-27T16:30:30.391+08:00",
+        "finished_at": "2026-12-27T16:30:30.898+08:00"
+      },
+      "hop_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 98
+      },
+      "unreachable": 0,
+      "truncated_records": 41,
+      "neighbor_capped_records": 30,
+      "truncation": {
+        "rows": 12,
+        "neighbors": 1,
+        "both": 29,
+        "none": 56,
+        "total_records": 98,
+        "truncated_records": 41,
+        "any_truncated": 42
+      },
+      "avg_triples": 1613.4
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 220,
+      "expected": 220,
+      "failed": 0,
+      "sha256": "b1c188028fb9ebc912cb120d487c5b74efefbd790d358818648e92262224e6c1",
+      "bytes": 11883493,
+      "started_at": "2026-12-27T11:41:21.078+08:00",
+      "finished_at": "2026-12-27T12:47:43.953+08:00",
+      "fetch_window": {
+        "first": "2026-12-27T11:41:21.078+08:00",
+        "last": "2026-12-27T12:47:43.953+08:00"
+      },
+      "assembly_window": {
+        "started_at": "2026-12-27T16:30:30.391+08:00",
+        "finished_at": "2026-12-27T16:30:31.913+08:00"
+      },
+      "hop_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 220
+      },
+      "unreachable": 0,
+      "truncated_records": 94,
+      "neighbor_capped_records": 72,
+      "truncation": {
+        "rows": 27,
+        "neighbors": 5,
+        "both": 67,
+        "none": 121,
+        "total_records": 220,
+        "truncated_records": 94,
+        "any_truncated": 99
+      },
+      "avg_triples": 1622.2
+    },
+    "train": {
+      "file": "train.jsonl",
+      "records": 772,
+      "expected": 772,
+      "failed": 0,
+      "sha256": "c5e57a6c5610363203808c5e3c1f5cacfff7e513155e03c7d1fb5fa14b576162",
+      "bytes": 41116894,
+      "started_at": "2026-12-27T11:40:02.038+08:00",
+      "finished_at": "2026-12-27T14:51:03.373+08:00",
+      "fetch_window": {
+        "first": "2026-12-27T11:40:02.038+08:00",
+        "last": "2026-12-27T14:51:03.373+08:00"
+      },
+      "assembly_window": {
+        "started_at": "2026-12-27T16:30:30.391+08:00",
+        "finished_at": "2026-12-27T16:30:35.575+08:00"
+      },
+      "hop_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 772
+      },
+      "unreachable": 0,
+      "truncated_records": 332,
+      "neighbor_capped_records": 262,
+      "truncation": {
+        "rows": 82,
+        "neighbors": 12,
+        "both": 250,
+        "none": 428,
+        "total_records": 772,
+        "truncated_records": 332,
+        "any_truncated": 344
+      },
+      "avg_triples": 1587.9
+    }
+  },
+  "totals": {
+    "requests": 1683,
+    "requests_attempts": 1691,
+    "retries": 8,
+    "http_429": 2,
+    "response_bytes": 119231526,
+    "requests_scope": "cumulative：fetch_log.jsonl 全量累计（含 probe 与各补抓轮次）",
+    "this_round": {
+      "requests": 0,
+      "attempts": 0,
+      "retries": 0,
+      "http_429": 0,
+      "bytes": 0,
+      "scope": "本轮装配期间新发的请求（缓存命中不计；含标签补抓与索引统计）"
+    },
+    "records": 1090,
+    "failed": 0
+  },
+  "labels": {
+    "nodes": 60000,
+    "hi": 15403,
+    "en_fallback": 42943,
+    "mul_fallback": 801,
+    "missing": 853,
+    "fetched_this_run": 0,
+    "scope": "seed + 1-hop + 2-hop nodes（上限内，按此优先级）",
+    "source": "qlever:rdfs:label（lang=hi 优先，缺失回退 en，再回退 mul）",
+    "file": "labels.jsonl",
+    "sha256": "f2de3adf6196030d8d6a5ba7273fd94e518f7d6540bdbcbb92d23e34b2c22054",
+    "records": 60000,
+    "bytes": 14100838,
+    "window": {
+      "first": "2026-12-27T11:39:30.695+08:00",
+      "last": "2026-12-27T15:17:41.668+08:00"
+    },
+    "fetched_this_assembly": 0,
+    "window_note": "window 为标签条目 fetched_at 的全跨度（含 11:39 的 5 种子 probe 轮次）；子图抓取结束后的标签抓取/刷新见 labels_refresh_window",
+    "counted_note": "fetched_this_run 只统计本轮装配新取的标签（子图抓取不计入）；标签实际抓取/刷新发生在 labels_refresh_window，晚于子图 fetch_window。"
+  },
+  "status": "complete",
+  "created_at": "2026-12-27T16:30:35.890+08:00",
+  "generated_by": "src/snapshot/fetch_subgraph.py@v1.1.3 (git unversioned)"
+}

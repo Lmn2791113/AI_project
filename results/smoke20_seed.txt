@@ -1,0 +1,10 @@
+node3 smoke sample
+seed = 20261227
+sample_n = 20
+method = random.Random(seed).sample(sorted(dev, key=qid), 20) -> 结果再按 qid 升序
+source = data/processed/mintaka_dev_hi_multihop_entity.jsonl
+source_records = 98
+source_sha256 = 5f4e0a138ec4e49869e8fec8e413c1a1c3415c83968379101c51391bb4297f26
+output = data/smoke/dev_smoke20.jsonl
+output_sha256 = d40346722b2f2f756c0a960507354135d7f7dd6228560367ffa29b5113b8c4d3
+reproduce = python3 src/data/make_smoke_and_spotcheck.py

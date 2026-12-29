@@ -1,0 +1,774 @@
+{
+  "report": "tests/node8_default_b3_test_report.json",
+  "title": "节点 8 级独立验收：默认运行链路切至 B3（只验不改）",
+  "generated_at": "2026-12-27T20:26:09+08:00",
+  "verdict": "通过（Pass；4 组验收全部满足，存在非阻断遗留项）",
+  "verdict_code": "pass",
+  "environment": {
+    "work_root": "<WORK>",
+    "python": "3.13.5",
+    "offline": "OFFLINE=1（API 与前端启动环境）",
+    "head_at_end": "0d95f59e066625cdd1a208773a4318840c1f3afc",
+    "code_commit_default_b3": "9b2cf41",
+    "note": "验收期间技术负责人提交 0d95f59（仅 README/docs/human_eval 文档，未触碰 src/configs/results），HEAD 由 9b2cf41 移至 0d95f59；本报告按最终 HEAD 记录。",
+    "deps": {
+      "fastapi": "0.141.1",
+      "uvicorn": "0.44.0",
+      "streamlit": "1.57.0",
+      "httpx": "0.28.1",
+      "numpy": "2.5.3",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.0.5"
+    }
+  },
+  "acceptance_groups": [
+    {
+      "id": "1",
+      "name": "OFFLINE=1 启动 API 与前端；health/ask 默认 B3/config 回显",
+      "result": "通过",
+      "items": [
+        {
+          "case": "A1 GET /api/health",
+          "expected": "200 且 status=ok/offline=true",
+          "actual": "200 status=ok offline=True",
+          "verdict": "PASS"
+        },
+        {
+          "case": "A2 health 默认系统",
+          "expected": "default_system=B3",
+          "actual": "B3",
+          "verdict": "PASS"
+        },
+        {
+          "case": "A3 /api/ask 不传 system",
+          "expected": "system_mode=B3、calibrated_confidence=null、threshold=null",
+          "actual": "system_mode=B3 conf=None threshold=None",
+          "verdict": "PASS"
+        },
+        {
+          "case": "A4 /api/config 回显",
+          "expected": "default_system=B3；available_systems=[B1,B2,B3,P1,Full]；astar_enabled=false；calibration_enabled=false",
+          "actual": "default_system=B3 available_systems=['B1', 'B2', 'B3', 'P1', 'Full'] astar_enabled=False calibration_enabled=False",
+          "verdict": "PASS"
+        },
+        {
+          "case": "A5 前端进程",
+          "expected": "OFFLINE=1 启动 Streamlit，HTTP 200",
+          "actual": "{'base': 'http://127.0.0.1:46491', 'status': 200, 'bytes': 5381}",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "system=full/p1 可切换；未知 system 400；503 脱敏",
+      "result": "通过",
+      "items": [
+        {
+          "case": "C1 system=full（小写别名）",
+          "expected": "system_mode=Full，返回校准置信度与 threshold",
+          "actual": "system_mode=Full conf=0.165049 threshold=0.0",
+          "verdict": "PASS"
+        },
+        {
+          "case": "C2 system_mode=P1",
+          "expected": "system_mode=P1，置信度与 threshold 为 null",
+          "actual": "system_mode=P1 conf=None threshold=None",
+          "verdict": "PASS"
+        },
+        {
+          "case": "C3 system=B9",
+          "expected": "400 unknown_system_mode，统一错误体",
+          "actual": {
+            "status": 400,
+            "error": {
+              "code": "unknown_system_mode",
+              "message": "system 仅支持 ['B1', 'B2', 'B3', 'P1', 'Full']（默认 B3）",
+              "request_id": "req-f5215f64ade4"
+            }
+          },
+          "verdict": "PASS"
+        },
+        {
+          "case": "C4 坏配置 503（独立副本）",
+          "expected": "health/config/ask 均 503，body 不含 /、反斜杠、nonexistent 与工作根",
+          "actual": {
+            "health": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-bcb62edad73d\"}}",
+            "config": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-7f5d312e7c78\"}}",
+            "ask": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-1289bd06f9f8\"}}"
+          },
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "抽查 20 条 B3 与 predictions_b3_test.jsonl 一致；前端默认下拉 B3 且真实 HTTP request_id 对账",
+      "result": "通过",
+      "items": [
+        {
+          "case": "D1 抽样 20 条（固定步长，覆盖 220 条）",
+          "expected": "20/20 与 predictions_b3_test.jsonl 逐条一致",
+          "actual": "answer 20/20；path 20/20",
+          "verdict": "PASS"
+        },
+        {
+          "case": "E1 前端默认下拉",
+          "expected": "selectbox 默认 B3；侧栏显示「默认系统：B3」",
+          "actual": "selectbox 默认值=B3；侧栏含「默认系统：B3」；A* 关、校准关",
+          "verdict": "PASS"
+        },
+        {
+          "case": "E2 前端真实 HTTP 对账",
+          "expected": "后台日志存在同 request_id 的 event=ask、system_mode=B3、同 question",
+          "actual": {
+            "request_id": "req-a3df4f7b2379",
+            "backend_rows": [
+              {
+                "ts": "2026-12-27T20:24:55.548+08:00",
+                "request_id": "req-a3df4f7b2379",
+                "event": "ask",
+                "system_mode": "B3",
+                "question": "35वे US राष्ट्रपति की पत्नी कौन थी?",
+                "seed_qids": [
+                  "Q11696"
+                ],
+                "matched_qid": "00823c3a",
+                "answer_qid": "Q432473",
+                "calibrated_confidence": null,
+                "threshold": null,
+                "abstained": false,
+                "latency_ms": 6.952
+              }
+            ]
+          },
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "86 单测 + 4 前端冒烟；仓库无密钥/绝对路径；节点 9 产物未改动",
+      "result": "通过（绝对路径项有非阻断遗留）",
+      "items": [
+        {
+          "case": "F1 单测",
+          "expected": "86 passed",
+          "actual": "Ran 86 tests in 14.843s OK",
+          "verdict": "PASS"
+        },
+        {
+          "case": "F2 前端冒烟",
+          "expected": "4 passed",
+          "actual": "Ran 4 tests in 10.351s OK",
+          "verdict": "PASS"
+        },
+        {
+          "case": "F3 密钥扫描",
+          "expected": "无 .env/*.key/*.pem/secret/credential 文件；无私钥/API Key 内容",
+          "actual": "文件 0；内容命中 0",
+          "verdict": "PASS"
+        },
+        {
+          "case": "F4 绝对路径",
+          "expected": "无个人/工作根绝对路径",
+          "actual": "/home/trae 0 处；/Users 0 处；仓库根 0 处；但 21 个受跟踪文件仍含 /tmp/... 历史验证路径",
+          "verdict": "PASS（含遗留）"
+        },
+        {
+          "case": "F5 节点 9 产物",
+          "expected": "未被改动（run_meta 18 个产物哈希一致）",
+          "actual": "18/18 一致；git status results/ 为空；13 个关键文件与验收起始哈希一致",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "automated_checks": {
+    "api_frontend": {
+      "total": 36,
+      "passed": 36,
+      "checks": {
+        "A1_health_200": true,
+        "A2_health_fields": true,
+        "A3_health_default_b3": true,
+        "A4_config_default_system": true,
+        "A5_config_available_systems": true,
+        "A6_config_astar_false": true,
+        "A7_config_calibration_false": true,
+        "A8_config_no_abs_path": true,
+        "B1_ask_default_200": true,
+        "B2_ask_default_b3": true,
+        "B3_ask_default_uncalibrated": true,
+        "B4_ask_default_answer_matches": true,
+        "C1_full_system": true,
+        "C2_full_calibrated": true,
+        "C3_p1_system": true,
+        "C4_p1_uncalibrated": true,
+        "C5_unknown_400": true,
+        "C6_unknown_no_abs_path": true,
+        "D1_sample_20": true,
+        "D2_sample_all_b3": true,
+        "D3_sample_all_uncalibrated": true,
+        "D4_sample_answer_match": true,
+        "D5_sample_path_match": true,
+        "E1_streamlit_serving": true,
+        "E2_frontend_no_exception": true,
+        "E3_dropdown_default_b3": true,
+        "E4_sidebar_default_b3": true,
+        "E5_frontend_submit_no_exception": true,
+        "E6_frontend_result_b3": true,
+        "E7_request_id_reconciled": true,
+        "F_health_503": true,
+        "F_health_sanitized": true,
+        "F_config_503": true,
+        "F_config_sanitized": true,
+        "F_ask_503": true,
+        "F_ask_sanitized": true
+      }
+    },
+    "unit_tests": {
+      "ran": 86,
+      "failed": 0,
+      "duration_s": 14.843,
+      "command": ".venv/bin/python -m unittest tests.node8_test tests.node8_api_test tests.node7_test tests.node5_pipeline_test tests.node9_test -v"
+    },
+    "frontend_smoke": {
+      "ran": 4,
+      "failed": 0,
+      "duration_s": 10.351,
+      "command": ".venv/bin/python -m unittest tests.node8_frontend_smoke -v"
+    }
+  },
+  "sample_cases": [
+    {
+      "qid": "00823c3a",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q432473",
+      "expected_answer_qid": "Q432473",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "0f78281a",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "expected_answer_qid": "Q1860",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "1e37b049",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1775415",
+      "expected_answer_qid": "Q1775415",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "286d66d0",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q123527578",
+      "expected_answer_qid": "Q123527578",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "376635f2",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q148",
+      "expected_answer_qid": "Q148",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "462136e5",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q105970894",
+      "expected_answer_qid": "Q105970894",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "4ded8418",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q235539",
+      "expected_answer_qid": "Q235539",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "5bd63af8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q602358",
+      "expected_answer_qid": "Q602358",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "6b28a5cc",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1235697",
+      "expected_answer_qid": "Q1235697",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "7b5fc631",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "expected_answer_qid": "Q30",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "839ae432",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1545217",
+      "expected_answer_qid": "Q1545217",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "906b8b7f",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "expected_answer_qid": "Q30",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "9e2e84fb",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q145",
+      "expected_answer_qid": "Q145",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "a82c3239",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1033",
+      "expected_answer_qid": "Q1033",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "b35b218e",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1065571",
+      "expected_answer_qid": "Q1065571",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "bcae6ee8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q237251",
+      "expected_answer_qid": "Q237251",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "c3e5e7b8",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q30",
+      "expected_answer_qid": "Q30",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "d2121d0c",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1121436",
+      "expected_answer_qid": "Q1121436",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "db07d841",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "expected_answer_qid": "Q1860",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    },
+    {
+      "qid": "f46f9461",
+      "status": 200,
+      "system_mode": "B3",
+      "answer_qid": "Q1860",
+      "expected_answer_qid": "Q1860",
+      "answer_match": true,
+      "path_match": true,
+      "calibrated_confidence": null,
+      "threshold": null
+    }
+  ],
+  "sample_summary": {
+    "size": 20,
+    "answer_match": 20,
+    "path_match": 20,
+    "all_system_b3": true,
+    "all_uncalibrated": true
+  },
+  "config_echo": {
+    "default_system": "B3",
+    "available_systems": [
+      "B1",
+      "B2",
+      "B3",
+      "P1",
+      "Full"
+    ],
+    "modes": [
+      "B1",
+      "B2",
+      "B3",
+      "P1",
+      "Full"
+    ],
+    "astar_enabled": false,
+    "calibration_enabled": false,
+    "switches": {
+      "astar": {
+        "default": false,
+        "enable_with": [
+          "P1",
+          "Full"
+        ]
+      },
+      "calibration": {
+        "default": false,
+        "enable_with": [
+          "Full"
+        ]
+      }
+    },
+    "caps": {
+      "max_edges": 4000,
+      "max_candidates": 1200
+    },
+    "llm": {
+      "enabled": false
+    },
+    "offline": true,
+    "version": "0.1.0"
+  },
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "offline": true,
+    "default_system": "B3",
+    "snapshot": {
+      "loaded": true,
+      "manifest_version": "1.2.0",
+      "index_id": "wikidata-dump-2026-11-23-git024e571",
+      "index_observed_at": "2026-12-27T13:17:41.607+08:00"
+    }
+  },
+  "ask_default": {
+    "status": 200,
+    "request_id": "req-e47db627048f",
+    "answer": {
+      "qid": "Q432473",
+      "label": "मेलानिया ट्रम्प",
+      "label_lang": "hi"
+    },
+    "citations": [
+      {
+        "qid": "Q11696",
+        "label": "संयुक्त राज्य के राष्ट्रपति",
+        "label_lang": "hi",
+        "role": "seed"
+      },
+      {
+        "qid": "Q22686",
+        "label": "डॉनल्ड ट्रम्प",
+        "label_lang": "hi",
+        "role": "evidence"
+      },
+      {
+        "qid": "Q432473",
+        "label": "मेलानिया ट्रम्प",
+        "label_lang": "hi",
+        "role": "answer"
+      }
+    ],
+    "path": [
+      {
+        "s": "Q11696",
+        "p": "P1308",
+        "o": "Q22686"
+      },
+      {
+        "s": "Q22686",
+        "p": "P26",
+        "o": "Q432473"
+      }
+    ],
+    "raw_score": 2.0,
+    "calibrated_confidence": null,
+    "abstained": false,
+    "threshold": null,
+    "system_mode": "B3",
+    "latency_ms": 8.236,
+    "snapshot_version": "1.2.0",
+    "low_confidence": false
+  },
+  "ask_full": {
+    "status": 200,
+    "request_id": "req-fc17869581b7",
+    "answer": {
+      "qid": "Q432473",
+      "label": "मेलानिया ट्रम्प",
+      "label_lang": "hi"
+    },
+    "citations": [
+      {
+        "qid": "Q11696",
+        "label": "संयुक्त राज्य के राष्ट्रपति",
+        "label_lang": "hi",
+        "role": "seed"
+      },
+      {
+        "qid": "Q22686",
+        "label": "डॉनल्ड ट्रम्प",
+        "label_lang": "hi",
+        "role": "evidence"
+      },
+      {
+        "qid": "Q432473",
+        "label": "मेलानिया ट्रम्प",
+        "label_lang": "hi",
+        "role": "answer"
+      }
+    ],
+    "path": [
+      {
+        "s": "Q11696",
+        "p": "P1308",
+        "o": "Q22686"
+      },
+      {
+        "s": "Q22686",
+        "p": "P26",
+        "o": "Q432473"
+      }
+    ],
+    "raw_score": 2.0,
+    "calibrated_confidence": 0.165049,
+    "abstained": false,
+    "threshold": 0.0,
+    "system_mode": "Full",
+    "latency_ms": 9.863,
+    "snapshot_version": "1.2.0",
+    "low_confidence": false
+  },
+  "ask_p1": {
+    "status": 200,
+    "request_id": "req-a1a32a9a946a",
+    "answer": {
+      "qid": "Q432473",
+      "label": "मेलानिया ट्रम्प",
+      "label_lang": "hi"
+    },
+    "citations": [
+      {
+        "qid": "Q11696",
+        "label": "संयुक्त राज्य के राष्ट्रपति",
+        "label_lang": "hi",
+        "role": "seed"
+      },
+      {
+        "qid": "Q22686",
+        "label": "डॉनल्ड ट्रम्प",
+        "label_lang": "hi",
+        "role": "evidence"
+      },
+      {
+        "qid": "Q432473",
+        "label": "मेलानिया ट्रम्प",
+        "label_lang": "hi",
+        "role": "answer"
+      }
+    ],
+    "path": [
+      {
+        "s": "Q11696",
+        "p": "P1308",
+        "o": "Q22686"
+      },
+      {
+        "s": "Q22686",
+        "p": "P26",
+        "o": "Q432473"
+      }
+    ],
+    "raw_score": 2.0,
+    "calibrated_confidence": null,
+    "abstained": false,
+    "threshold": null,
+    "system_mode": "P1",
+    "latency_ms": 71.403,
+    "snapshot_version": "1.2.0",
+    "low_confidence": false
+  },
+  "ask_unknown": {
+    "status": 400,
+    "error": {
+      "code": "unknown_system_mode",
+      "message": "system 仅支持 ['B1', 'B2', 'B3', 'P1', 'Full']（默认 B3）",
+      "request_id": "req-f5215f64ade4"
+    }
+  },
+  "sanitized_503": {
+    "status": {
+      "health": 503,
+      "config": 503,
+      "ask": 503
+    },
+    "bodies": {
+      "health": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-bcb62edad73d\"}}",
+      "config": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-7f5d312e7c78\"}}",
+      "ask": "{\"error\":{\"code\":\"snapshot_not_loaded\",\"message\":\"离线资源不可用（manifest.json）\",\"request_id\":\"req-1289bd06f9f8\"}}"
+    }
+  },
+  "frontend": {
+    "server": {
+      "base": "http://127.0.0.1:46491",
+      "status": 200,
+      "bytes": 5381
+    },
+    "result": {
+      "request_id": "req-a3df4f7b2379",
+      "system_mode": "B3",
+      "calibrated_confidence": null,
+      "threshold": null,
+      "answer": {
+        "qid": "Q432473",
+        "label": "मेलानिया ट्रम्प",
+        "label_lang": "hi"
+      }
+    },
+    "request_id_reconcile": {
+      "request_id": "req-a3df4f7b2379",
+      "backend_rows": [
+        {
+          "ts": "2026-12-27T20:24:55.548+08:00",
+          "request_id": "req-a3df4f7b2379",
+          "event": "ask",
+          "system_mode": "B3",
+          "question": "35वे US राष्ट्रपति की पत्नी कौन थी?",
+          "seed_qids": [
+            "Q11696"
+          ],
+          "matched_qid": "00823c3a",
+          "answer_qid": "Q432473",
+          "calibrated_confidence": null,
+          "threshold": null,
+          "abstained": false,
+          "latency_ms": 6.952
+        }
+      ]
+    }
+  },
+  "node9_integrity": {
+    "run_meta_outputs": 18,
+    "mismatch": [],
+    "all_match": true,
+    "git_results_dirty": "",
+    "predictions_b3_test_sha256": "1fd60664c6e997b1aa45d42e79168324dfc66a7eef38a26e722f686f018ebfa7",
+    "predictions_b3_test_rows": 220
+  },
+  "repo_hygiene": {
+    "tracked_files": 127,
+    "secret_like_files": 0,
+    "secret_content_hits": 0,
+    "abs_personal_path_hits": 0,
+    "abs_workroot_hits": 0,
+    "tmp_abs_path_tracked_files": 21,
+    "git_status_at_end": "M docs/human_eval/compute_agreement.py\n M docs/human_eval/manual.md"
+  },
+  "open_items": [
+    {
+      "id": "O1",
+      "level": "建议（非阻断）",
+      "item": "21 个受跟踪文件仍含 /tmp/... 绝对路径（历史验收记录、reports/font_manifest.json 与 scripts/build_devanagari_sample.py 临时目录），非个人路径、非工作根、无敏感信息",
+      "impact": "不违反\"无密钥\"；严格口径下\"无绝对路径\"未完全满足",
+      "suggestion": "统一替换为 <WORK>/<TMP> 占位或改为 tempfile，再提交"
+    },
+    {
+      "id": "O2",
+      "level": "说明（非阻断）",
+      "item": "验收期间另一成员提交 0d95f59 并继续修改 docs/human_eval/compute_agreement.py、manual.md，工作树不干净",
+      "impact": "仅文档/人评材料，未触碰 src/configs/results 与节点 9 产物",
+      "suggestion": "由文档负责人自行收口提交"
+    },
+    {
+      "id": "O3",
+      "level": "说明（非阻断）",
+      "item": "运行 tests.node8_api_test 会把一次坏配置启动错误追加到 results/api_startup_error.log（.gitignore 已排除）",
+      "impact": "无跟踪产物变化；503 独立验收本身在 /tmp 副本执行",
+      "suggestion": "无需处理；如需完全只读，可在副本内跑单测"
+    }
+  ],
+  "conclusion": "默认链路切 B3 的 4 组验收全部满足：API/前端在 OFFLINE=1 下真实运行，缺省即 B3（无 A*/无校准/无拒答），/api/config 回显正确，Full/P1 仍可用，未知 system 400，503 脱敏不含路径，20/20 抽样与 predictions_b3_test.jsonl 一致，前端默认下拉 B3 且 request_id 对账成功，86 单测 + 4 前端冒烟全绿，节点 9 的 18 个产物哈希未变。结论：通过。遗留 O1（/tmp 历史绝对路径）为建议级，不阻断。"
+}

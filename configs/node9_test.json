@@ -1,0 +1,87 @@
+{
+  "config_version": "1.0.0",
+  "node": 9,
+  "name": "node9_test_evaluation_and_ablation",
+  "system_id": "n9-test",
+  "offline": true,
+  "seed": 20261227,
+  "paths": {
+    "test_processed": "data/processed/mintaka_test_hi_multihop_entity.jsonl",
+    "test_snapshot": "data/snapshot/test.jsonl",
+    "train_processed": "data/processed/mintaka_train_hi_multihop_entity.jsonl",
+    "train_snapshot": "data/snapshot/train.jsonl",
+    "dev_processed": "data/processed/mintaka_dev_hi_multihop_entity.jsonl",
+    "dev_snapshot": "data/snapshot/dev.jsonl",
+    "manifest": "data/snapshot/manifest.json",
+    "labels": "data/snapshot/labels.jsonl",
+    "official_evaluate": "data/raw/mintaka/evaluate.py",
+    "official_train": "data/raw/mintaka/mintaka_train.json",
+    "official_dev": "data/raw/mintaka/mintaka_dev.json",
+    "official_test": "data/raw/mintaka/mintaka_test.json",
+    "cues_source_config": "configs/node5_smoke.json",
+    "systems_config": "configs/node7_systems.json",
+    "full_model": "results/node8_calibration_model.json",
+    "full_dev_metrics": "results/node8_dev_metrics.json",
+    "results_dir": "results"
+  },
+  "systems": ["B0", "B1", "B2", "B3", "P1", "Full", "Abl-1", "Abl-2"],
+  "features": {
+    "w_len": 1.0,
+    "w_rel": 1.0,
+    "margin_epsilon": 1e-09,
+    "qa_sim": {
+      "mode": "char_ngram_jaccard_plus_cue_hit",
+      "ngram": 3,
+      "label_langs": ["hi", "en", "mul"],
+      "weight_label": 0.5,
+      "weight_cue": 0.5,
+      "normalize": "lowercase_strip_whitespace"
+    }
+  },
+  "abl1": {
+    "label": "Full 去路径：候选池同 P1 的 depth2，无 A* 路径；B3 cue→support→hop 排序；2 特征校准",
+    "features": ["margin_rel", "qa_sim"],
+    "candidate_pool": "depth2_then_depth1",
+    "ranking": ["cue_score_desc", "support_desc", "hop_asc", "qid_asc"],
+    "calibration": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "stratify_by": "category",
+      "C": [0.01, 0.1, 1.0, 10.0],
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "scoring": "neg_log_loss",
+      "ece_bins": 5,
+      "ece_threshold": 0.05,
+      "platt_C": 1.0
+    },
+    "tau": {
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01,
+      "min_coverage": 0.6,
+      "objective": "min_answered_error",
+      "tie_break": "higher_coverage_then_lower_tau"
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 20261227,
+    "ci": [2.5, 97.5],
+    "method": "percentile",
+    "paired_by": "qid",
+    "note": "按 qid 配对重采样 1,000 次；差值 CI 跨 0 只能写“未见显著差异”。"
+  },
+  "outputs": {
+    "metrics": "node9_metrics.json",
+    "bootstrap": "node9_bootstrap.json",
+    "efficiency": "node9_efficiency.json",
+    "latency": "node9_latency.jsonl",
+    "main_table": "node9_main_table.md",
+    "summary": "node9_summary.md",
+    "failure_cases": "node9_failure_cases.md",
+    "run_meta": "node9_run_meta.json",
+    "abl1_model": "node9_abl1_calibration_model.json",
+    "abl1_dev_metrics": "node9_abl1_dev_metrics.json"
+  }
+}
